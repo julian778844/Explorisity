@@ -24,7 +24,15 @@ export default function HomePage() {
     }
   };
 
-  const topSchools = [...universities].sort((a, b) => a.ranking - b.ranking).slice(0, 6);
+  const topSchools = [...universities]
+    .sort((a, b) => {
+      const d = b.prestigeScore - a.prestigeScore;
+      if (d !== 0) return d;
+      const acc = a.acceptanceRate - b.acceptanceRate;
+      if (acc !== 0) return acc;
+      return b.careerOutcomes.medianSalary - a.careerOutcomes.medianSalary;
+    })
+    .slice(0, 6);
 
   return (
     <div className="min-h-screen">

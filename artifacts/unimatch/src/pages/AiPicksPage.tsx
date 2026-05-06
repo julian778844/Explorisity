@@ -24,7 +24,7 @@ const goalOptions: { key: Goal; label: string; emoji: string }[] = [
 ];
 
 const priorityOptions: { key: Priority; label: string; desc: string }[] = [
-  { key: "roi", label: "Maximum ROI", desc: "Salary vs. tuition" },
+  { key: "roi", label: "Best Value", desc: "Salary relative to cost" },
   { key: "prestige", label: "Brand Prestige", desc: "Global name recognition" },
   { key: "social", label: "Best Social Life", desc: "Culture & community" },
   { key: "cost", label: "Lowest Cost", desc: "Tuition & affordability" },
@@ -47,8 +47,8 @@ function scoreForProfile(uni: typeof universities[0], profile: Profile): number 
   if (profile.goal === "arts") score += (uni.scores.social + uni.scores.diversity + uni.scores.academics) / 3;
   if (profile.goal === "research") score += (uni.research.prestige + uni.scores.research) / 2;
 
-  if (profile.priority === "roi") score += uni.annualROI;
-  if (profile.priority === "prestige") score += 100 - uni.ranking;
+  if (profile.priority === "roi") score += uni.valueScore;
+  if (profile.priority === "prestige") score += uni.prestigeScore;
   if (profile.priority === "social") score += uni.scores.social;
   if (profile.priority === "cost") score += 100 - (uni.tuition / 70000 * 100);
   if (profile.priority === "research") score += uni.research.prestige;
@@ -222,7 +222,7 @@ export default function AiPicksPage() {
                     <div className="flex flex-wrap gap-3 text-xs">
                       <span className="text-emerald-400 font-mono">${(uni.careerOutcomes.medianSalary / 1000).toFixed(0)}k median</span>
                       <span className="text-muted-foreground">{uni.acceptanceRate}% accept</span>
-                      <span className="text-violet-400">ROI {uni.annualROI}/100</span>
+                      <span className="text-violet-500">Value {uni.valueScore}/100</span>
                     </div>
                   </div>
                   <div className="flex flex-col gap-2 flex-shrink-0">

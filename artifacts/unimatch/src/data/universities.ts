@@ -27,6 +27,8 @@ export interface University {
   preferencePercent: number;
   studentSatisfaction: number;
   annualROI: number;
+  prestigeScore: number;
+  valueScore: number;
 }
 
 interface Raw {
@@ -155,6 +157,36 @@ function build(d: Raw): University {
   const researchPrestige = Math.min(100, Math.max(20, base + (t === 1 ? 4 : 0) + ((n >> 2) % 16) - 8));
   const annualSpend = parseFloat(((t === 1 ? 0.85 : t === 2 ? 0.35 : t === 3 ? 0.12 : 0.04) * (1 + (n % 60) / 100)).toFixed(2));
 
+  // ── Real-signal scoring ─────────────────────────────────────
+  // PRESTIGE: selectivity (30%) + salary (20%) + research (20%) + tier (20%) + employment (10%)
+  const tierPrestige: Record<number, number> = { 1: 100, 2: 82, 3: 64, 4: 46, 5: 30 };
+  const selectivityPts = Math.max(0, 100 - d.accept);              // 0 (open) → 100 (3% accept)
+  const salaryPts = Math.max(0, Math.min(100, ((salary - 35000) / 95000) * 100)); // 35k→130k mapped 0→100
+  const employmentPts = Math.max(0, Math.min(100, ((employmentRate - 65) / 33) * 100));
+  const prestigeScore = Math.round(
+    selectivityPts * 0.30 +
+    salaryPts * 0.20 +
+    researchPrestige * 0.20 +
+    tierPrestige[t] * 0.20 +
+    employmentPts * 0.10
+  );
+
+  // VALUE: salary-per-dollar-of-tuition (50%) + employment (20%) + affordability (20%) + tier floor (10%)
+  // Public-school in-state discount (~15%) applied ONCE, to the salary-to-cost ratio only,
+  // so it isn't double-counted via the affordability term (which uses sticker tuition).
+  const effectiveTuition = d.pub ? d.tuition * 0.85 : d.tuition;
+  const salaryToCost = effectiveTuition > 0 ? salary / effectiveTuition : 0; // ~0.6 (worst) → ~6.0 (best)
+  const salaryToCostPts = Math.max(0, Math.min(100, ((salaryToCost - 0.5) / 4.5) * 100));
+  const affordabilityPts = Math.max(0, Math.min(100, 100 - (d.tuition / 65000) * 100));
+  // Light tier floor so genuinely cheap-but-mid schools can still rank as top-value.
+  const tierValueFloor: Record<number, number> = { 1: 70, 2: 65, 3: 60, 4: 55, 5: 50 };
+  const valueScore = Math.round(
+    salaryToCostPts * 0.50 +
+    employmentPts * 0.20 +
+    affordabilityPts * 0.20 +
+    tierValueFloor[t] * 0.10
+  );
+
   const shortName = d.short || (() => {
     let s = d.name;
     s = s.replace(/^(The University of |University of )/, "");
@@ -205,7 +237,9 @@ function build(d: Raw): University {
     color: d.color || gc(d.id),
     preferencePercent: Math.min(99, Math.max(25, base - 5 + ((n >> 7) % 22) - 11)),
     studentSatisfaction: Math.min(99, Math.max(45, base + ((n >> 8) % 18) - 9)),
-    annualROI: Math.min(100, Math.max(35, base + (d.pub ? 5 : 0) + ((n >> 9) % 14) - 7)),
+    annualROI: valueScore,
+    prestigeScore,
+    valueScore,
   };
 }
 

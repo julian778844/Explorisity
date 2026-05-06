@@ -158,9 +158,9 @@ export default function ComparePage() {
                     formatValue={v => `${v}/100`}
                   />
                   <MetricBar
-                    label="ROI Score"
-                    valueA={uniA.annualROI}
-                    valueB={uniB.annualROI}
+                    label="Value Score"
+                    valueA={uniA.valueScore}
+                    valueB={uniB.valueScore}
                     max={100}
                     colorA={uniA.color}
                     colorB={uniB.color}

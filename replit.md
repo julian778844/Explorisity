@@ -29,6 +29,7 @@ A premium university comparison platform — data-driven head-to-head comparison
 - Wouter used instead of React Router for lightweight routing with `base` path support
 - ComparePage reads `?a=` and `?b=` URL params so matchup cards can deep-link directly
 - AiPicks uses a local scoring function to rank universities by user-selected goal/priority/location
+- **Rankings use computed `prestigeScore` and `valueScore` (0–100), built in `build()`** from real signals (selectivity 30%, salary 20%, research 20%, tier 20%, employment 10% for prestige; salary-to-cost 40%, employment 20%, affordability 20%, tier floor 20% for value). The raw `ranking` field is kept for legacy/profile display but is NOT used for sorting — composite scores avoid mixing national/regional/LAC scales. Tiebreakers cascade: selectivity → salary → research.
 
 ## Product
 

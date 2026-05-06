@@ -54,8 +54,8 @@ export default function UniversityCard({ university, rank }: { university: Unive
             <div className="font-mono text-lg font-bold">{university.acceptanceRate}%</div>
           </div>
           <div>
-            <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">ROI Score</div>
-            <div className="font-mono text-lg font-bold text-emerald-400">{university.annualROI}/100</div>
+            <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">Value Score</div>
+            <div className="font-mono text-lg font-bold text-emerald-500">{university.valueScore}/100</div>
           </div>
         </div>
         <div className="bg-muted/50 rounded-lg p-3 flex items-center justify-between">

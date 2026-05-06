@@ -103,8 +103,8 @@ export default function UniversityPage() {
                 <div className="text-xs text-muted-foreground mt-1">Employment Rate</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-muted/50">
-                <div className="text-2xl font-black text-violet-400">{uni.annualROI}/100</div>
-                <div className="text-xs text-muted-foreground mt-1">ROI Score</div>
+                <div className="text-2xl font-black text-violet-500">{uni.valueScore}/100</div>
+                <div className="text-xs text-muted-foreground mt-1">Value Score</div>
               </div>
             </div>
             <div>
