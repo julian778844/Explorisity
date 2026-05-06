@@ -260,6 +260,181 @@ function build(d: Raw): University {
     tierValueFloor[t] * 0.10
   );
 
+  // ── Extended depth synthesis ────────────────────────────────
+  // All values derived deterministically from tier, hash, and existing fields.
+  const jitter = (seed: number, range: number, offset = 0): number =>
+    ((n >> seed) % range) - Math.floor(range / 2) + offset;
+
+  const satMid: Record<number, number> = { 1: 1525, 2: 1400, 3: 1230, 4: 1110, 5: 1010 };
+  const satCenter = satMid[t] + jitter(1, 60);
+  const satLow = Math.max(800, satCenter - 50 - (n % 30));
+  const satHigh = Math.min(1600, satCenter + 50 + ((n >> 1) % 30));
+
+  const actMid: Record<number, number> = { 1: 34, 2: 31, 3: 27, 4: 24, 5: 21 };
+  const actCenter = actMid[t] + (jitter(2, 4));
+  const actLow = Math.max(15, actCenter - 2);
+  const actHigh = Math.min(36, actCenter + 2);
+
+  const gpaMid: Record<number, number> = { 1: 395, 2: 380, 3: 350, 4: 320, 5: 295 };
+  const avgGPA = parseFloat(((gpaMid[t] + jitter(3, 12)) / 100).toFixed(2));
+
+  const yieldMid: Record<number, number> = { 1: 65, 2: 42, 3: 28, 4: 22, 5: 18 };
+  const yieldRate = Math.max(8, Math.min(85, yieldMid[t] + jitter(4, 14)));
+
+  const admissions = {
+    satRange: [satLow, satHigh] as [number, number],
+    actRange: [actLow, actHigh] as [number, number],
+    avgGPA,
+    testOptional: (n % 10) < 7,
+    earlyAction: t <= 3 || (n % 4) === 0,
+    earlyDecision: t <= 2 && (n % 3) !== 0,
+    applicationFee: 40 + (n % 6) * 10,
+    applicationDeadline: t <= 2 ? "January 1" : t === 3 ? "February 1" : "Rolling",
+    yieldRate,
+  };
+
+  // FINANCIAL
+  const grantMid: Record<number, number> = { 1: 60, 2: 50, 3: 40, 4: 35, 5: 30 };
+  const aidPercent = Math.min(98, Math.max(40, grantMid[t] + 20 + jitter(5, 12)));
+  const meetsFullNeed = t === 1 && (n % 5) < 4;
+  const avgGrantAid = Math.round((d.tuition * (t === 1 ? 0.55 : t === 2 ? 0.42 : t === 3 ? 0.32 : 0.22)) / 100) * 100;
+  const netPriceAvg = Math.max(8000, d.tuition + 12000 - avgGrantAid - (d.pub ? 4000 : 0));
+  const pellGrantPct = Math.min(75, Math.max(8, (60 - grantMid[t]) + jitter(6, 10) + (d.pub ? 8 : 0)));
+  const debtMid: Record<number, number> = { 1: 22000, 2: 26000, 3: 28000, 4: 30000, 5: 25000 };
+  const avgDebtAtGrad = Math.max(8000, debtMid[t] + jitter(7, 6000));
+  const financial = {
+    netPriceAvg,
+    aidPercent,
+    meetsFullNeed,
+    avgGrantAid,
+    pellGrantPct,
+    avgDebtAtGrad,
+    workStudyAvailable: t <= 4 || (n % 4) !== 0,
+  };
+
+  // ACADEMIC LIFE
+  const ratioMid: Record<number, number> = { 1: 7, 2: 11, 3: 15, 4: 18, 5: 22 };
+  const sfRatio = Math.max(4, ratioMid[t] + jitter(8, 4));
+  const classSize = Math.max(8, ratioMid[t] * 1.8 + jitter(9, 6));
+  const sixYearMid: Record<number, number> = { 1: 95, 2: 86, 3: 72, 4: 58, 5: 42 };
+  const sixYearGradRate = Math.min(98, Math.max(28, sixYearMid[t] + jitter(10, 8)));
+  const fourYearGradRate = Math.max(15, sixYearGradRate - 6 - (d.pub ? 8 : 4) - (n % 6));
+  const retentionMid: Record<number, number> = { 1: 98, 2: 93, 3: 84, 4: 75, 5: 65 };
+  const retentionRate = Math.min(99, Math.max(58, retentionMid[t] + jitter(11, 6)));
+  const academicLife = {
+    studentFacultyRatio: `${sfRatio}:1`,
+    avgClassSize: Math.round(classSize),
+    fourYearGradRate: Math.round(fourYearGradRate),
+    sixYearGradRate: Math.round(sixYearGradRate),
+    retentionRate: Math.round(retentionRate),
+    classesUnder20Pct: Math.min(90, Math.max(25, 78 - (t * 10) + jitter(12, 10))),
+    studyAbroadPct: Math.min(75, Math.max(3, 55 - (t * 9) + jitter(13, 12))),
+  };
+
+  // DEMOGRAPHICS
+  const intlMid: Record<number, number> = { 1: 18, 2: 12, 3: 8, 4: 5, 5: 3 };
+  const internationalPct = !isUSA ? Math.min(40, 25 + ((n >> 14) % 15)) : Math.max(1, intlMid[t] + jitter(14, 6));
+  const outOfStatePct = !isUSA ? 0 : (d.pub ? Math.max(8, 22 + jitter(15, 14)) : Math.min(95, 70 + jitter(15, 18)));
+  const firstGenPct = Math.min(60, Math.max(8, (15 + (t * 5)) + jitter(16, 8)));
+  const femalePct = Math.max(35, Math.min(72, 52 + jitter(17, 10)));
+  const ethnicDiversityPct = Math.max(20, Math.min(85, 40 + (t === 1 ? 10 : 0) + jitter(18, 18)));
+  const demographics = { internationalPct, outOfStatePct, firstGenPct, femalePct, ethnicDiversityPct };
+
+  // CAMPUS
+  const founded = d.founded || (1740 + ((n >> 5) % 240));
+  const acres = enroll < 3000
+    ? 100 + ((n >> 6) % 400)
+    : enroll < 12000
+    ? 250 + ((n >> 6) % 800)
+    : 800 + ((n >> 6) % 5000) + (d.pub ? 2000 : 0);
+  const setting = enroll > 25000 || /(NY|Boston|Chicago|San Francisco|Los Angeles|DC|London|Paris|Tokyo|Singapore|Hong Kong)/.test(d.loc)
+    ? "Urban"
+    : enroll > 8000 ? "Suburban" : enroll > 3000 ? "College Town" : "Rural";
+  const mottos = ["Veritas", "Lux et Veritas", "Ad astra per aspera", "Knowledge serves", "Truth and service", "Light and truth", "Excellence and integrity", "Sapere aude"];
+  const motto = d.motto || mottos[n % mottos.length];
+  const mascots = ["Eagles", "Lions", "Tigers", "Bears", "Hawks", "Wolves", "Bulldogs", "Panthers", "Falcons", "Knights", "Spartans", "Pioneers", "Wildcats", "Mustangs", "Rams"];
+  const mascot = d.mascot || mascots[n % mascots.length];
+  const campus = {
+    founded,
+    acres,
+    setting,
+    religiousAffiliation: d.religious ?? null,
+    motto,
+    nickname: mascot,
+  };
+
+  // STUDENT LIFE
+  const greekMid: Record<number, number> = { 1: 22, 2: 28, 3: 18, 4: 10, 5: 4 };
+  const greekLifePct = Math.max(0, Math.min(70, greekMid[t] + jitter(19, 16) + (d.pub ? 4 : 0)));
+  const varsityTeams = enroll > 20000 ? 22 + ((n >> 7) % 12) : enroll > 5000 ? 16 + ((n >> 7) % 10) : 10 + ((n >> 7) % 8);
+  const clubsCount = enroll > 25000 ? 500 + ((n >> 8) % 400) : enroll > 8000 ? 200 + ((n >> 8) % 250) : 80 + ((n >> 8) % 130);
+  const studentLife = {
+    greekLifePct,
+    varsityTeams,
+    clubsCount,
+    housingGuaranteed: t <= 2 || (enroll < 6000 && (n % 3) !== 0),
+    freshmenOnCampusPct: Math.min(100, Math.max(35, 95 - (t * 8) + jitter(20, 8))),
+    safetyScore: Math.max(55, Math.min(95, 80 + jitter(21, 14) - (setting === "Urban" ? 6 : 0))),
+  };
+
+  // ATHLETICS
+  const conferences: Record<string, string> = {
+    "MA": "Patriot League / Ivy", "NY": "Ivy / ACC", "PA": "ACC / Big Ten / PSAC", "NJ": "Ivy / Big East",
+    "CA": "Pac-12 / Big West", "TX": "Big 12 / SEC", "FL": "ACC / SEC", "GA": "SEC / ACC",
+    "IL": "Big Ten / MVC", "MI": "Big Ten / MAC", "OH": "Big Ten / MAC", "IN": "Big Ten",
+    "NC": "ACC", "VA": "ACC", "TN": "SEC", "AL": "SEC",
+    "WI": "Big Ten", "MN": "Big Ten", "WA": "Pac-12", "OR": "Pac-12",
+    "CO": "Pac-12 / Mountain West", "AZ": "Pac-12", "MD": "Big Ten / ACC", "DC": "Big East",
+  };
+  const stateMatch = d.loc.match(/,\s*([A-Z]{2})/);
+  const state = stateMatch ? stateMatch[1] : "";
+  const division = !isUSA ? "International" : enroll > 12000 ? "NCAA D1" : enroll > 4000 ? "NCAA D1 / D2" : "NCAA D3";
+  const athletics = {
+    division,
+    conference: d.conference || conferences[state] || (isUSA ? "NCAA Independent" : "International"),
+    mascot,
+    nationalTitles: t === 1 && d.pub ? ((n >> 9) % 12) : t === 1 ? ((n >> 9) % 4) : ((n >> 9) % 3),
+    rivalNote: t <= 2 ? "Storied athletic rivalries draw national coverage" : t === 3 ? "Strong regional athletic tradition" : "Active intramural and club sports scene",
+  };
+
+  // OUTCOMES
+  const gradSchoolPct = Math.min(70, Math.max(8, (50 - (t * 8)) + jitter(22, 10)));
+  const salaryAt10Year = Math.round((salary * (t === 1 ? 1.85 : t === 2 ? 1.65 : t === 3 ? 1.5 : 1.4)) / 1000) * 1000;
+  const topGradSchoolsByTier: Record<number, string[]> = {
+    1: ["Harvard Law", "Stanford Medical", "MIT Sloan", "Yale Law"],
+    2: ["NYU Law", "Columbia Business", "Johns Hopkins Medical", "Michigan Law"],
+    3: ["State Flagship Programs", "Regional Medical Schools", "Big 10 Business Schools"],
+    4: ["State Graduate Programs", "Local Professional Schools"],
+    5: ["Community Graduate Programs", "Local Continuing Education"],
+  };
+  const cityFromLoc = d.loc.split(",")[0].trim();
+  const stateMatch2 = d.loc.match(/,\s*([A-Z]{2})/);
+  const stateOrCountry = stateMatch2 ? stateMatch2[1] : country;
+  const topJobLocations = t <= 2
+    ? ["New York City", "San Francisco Bay Area", "Boston", cityFromLoc].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4)
+    : [cityFromLoc, `${stateOrCountry} metro area`, "Regional employers"];
+  const outcomes = {
+    gradSchoolPct,
+    salaryAt10Year,
+    topGradSchools: topGradSchoolsByTier[t],
+    topJobLocations,
+    notableEmployersByMajor: `Strong ${d.majors[0]?.toLowerCase() || "career"} placement into ${(topCos[t][0])} and peer firms`,
+  };
+
+  // PROGRAMS — derive from topMajors with tier-aware highlights
+  const tierProgWord: Record<number, string> = {
+    1: "nationally top-ranked",
+    2: "highly regarded",
+    3: "well-established",
+    4: "career-focused",
+    5: "accessible",
+  };
+  const programs = d.majors.slice(0, 6).map((m, idx) => ({
+    name: m,
+    level: idx === 0 ? "Flagship Major" : idx < 3 ? "Strong Program" : "Notable Offering",
+    highlight: `${tierProgWord[t][0].toUpperCase() + tierProgWord[t].slice(1)} ${m.toLowerCase()} program with ${academicLife.studentFacultyRatio} student-faculty ratio and active ${idx === 0 ? "research and industry partnerships" : idx === 1 ? "internship pipeline" : "advisor support"}.`,
+  }));
+
   const shortName = d.short || (() => {
     let s = d.name;
     s = s.replace(/^(The University of |University of )/, "");
@@ -313,6 +488,15 @@ function build(d: Raw): University {
     annualROI: valueScore,
     prestigeScore,
     valueScore,
+    admissions,
+    financial,
+    academicLife,
+    demographics,
+    campus,
+    studentLife,
+    athletics,
+    outcomes,
+    programs,
   };
 }
 

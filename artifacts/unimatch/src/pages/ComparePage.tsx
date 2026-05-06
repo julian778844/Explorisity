@@ -7,7 +7,79 @@ import MetricBar from "@/components/MetricBar";
 import RadarChart from "@/components/RadarChart";
 import VoteWidget from "@/components/VoteWidget";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Users, BookOpen, Briefcase, TrendingUp, DollarSign, Award, Microscope } from "lucide-react";
+import { MapPin, BookOpen, Briefcase, TrendingUp, Trophy, Check } from "lucide-react";
+
+interface Verdict {
+  winner: typeof universities[0];
+  loser: typeof universities[0];
+  margin: number;
+  reasons: { category: string; detail: string; winnerEdge: string }[];
+  summary: string;
+}
+
+function buildVerdict(a: typeof universities[0], b: typeof universities[0]): Verdict {
+  // Weighted student-preference composite
+  const score = (u: typeof universities[0]) =>
+    u.prestigeScore * 0.30 +
+    u.valueScore * 0.25 +
+    u.studentSatisfaction * 0.20 +
+    u.preferencePercent * 0.15 +
+    u.careerOutcomes.employmentRate * 0.10;
+
+  const sa = score(a);
+  const sb = score(b);
+  const winner = sa >= sb ? a : b;
+  const loser = winner.id === a.id ? b : a;
+  const margin = Math.round(Math.abs(sa - sb) * 10) / 10;
+
+  // Category-by-category reasons (only include categories where the winner actually wins)
+  const candidates: { category: string; w: number; l: number; format: (n: number) => string; reasonWin: string; reasonLose?: string }[] = [
+    { category: "Selectivity", w: 100 - winner.acceptanceRate, l: 100 - loser.acceptanceRate,
+      format: () => `${winner.acceptanceRate}% vs ${loser.acceptanceRate}% acceptance`,
+      reasonWin: `harder to get into — a meaningful prestige signal employers and grad schools recognize` },
+    { category: "Median Salary", w: winner.careerOutcomes.medianSalary, l: loser.careerOutcomes.medianSalary,
+      format: () => `$${(winner.careerOutcomes.medianSalary/1000).toFixed(0)}k vs $${(loser.careerOutcomes.medianSalary/1000).toFixed(0)}k`,
+      reasonWin: `graduates earn measurably more out of the gate, accelerating loan payoff and lifetime earnings` },
+    { category: "Value", w: winner.valueScore, l: loser.valueScore,
+      format: () => `${winner.valueScore} vs ${loser.valueScore} value score`,
+      reasonWin: `stronger return on tuition dollars when you weigh salary against cost` },
+    { category: "Student Satisfaction", w: winner.studentSatisfaction, l: loser.studentSatisfaction,
+      format: () => `${winner.studentSatisfaction} vs ${loser.studentSatisfaction} satisfaction`,
+      reasonWin: `current students report a better day-to-day experience and stronger sense of fit` },
+    { category: "Research", w: winner.research.prestige, l: loser.research.prestige,
+      format: () => `${winner.research.prestige} vs ${loser.research.prestige} research prestige`,
+      reasonWin: `deeper labs and faculty research access — opens doors to grad school and top-tier R&D roles` },
+    { category: "Career Outcomes", w: winner.careerOutcomes.employmentRate, l: loser.careerOutcomes.employmentRate,
+      format: () => `${winner.careerOutcomes.employmentRate}% vs ${loser.careerOutcomes.employmentRate}% employed`,
+      reasonWin: `more reliable job placement directly out of undergrad` },
+    { category: "Faculty Access", w: parseInt(loser.academicLife.studentFacultyRatio) - parseInt(winner.academicLife.studentFacultyRatio), l: 0,
+      format: () => `${winner.academicLife.studentFacultyRatio} vs ${loser.academicLife.studentFacultyRatio} student-faculty ratio`,
+      reasonWin: `smaller classes and more faculty face-time, especially valuable for recommendations and research opportunities` },
+    { category: "Graduation Rate", w: winner.academicLife.sixYearGradRate, l: loser.academicLife.sixYearGradRate,
+      format: () => `${winner.academicLife.sixYearGradRate}% vs ${loser.academicLife.sixYearGradRate}% six-year graduation`,
+      reasonWin: `students actually finish — a strong indicator of academic support and student fit` },
+  ];
+
+  const reasons = candidates
+    .filter(c => c.w > c.l)
+    .sort((x, y) => ((y.w - y.l) / Math.max(1, y.l)) - ((x.w - x.l) / Math.max(1, x.l)))
+    .slice(0, 4)
+    .map(c => ({
+      category: c.category,
+      detail: c.format(0),
+      winnerEdge: c.reasonWin,
+    }));
+
+  // Build a verdict summary string
+  const tooClose = margin < 0.8;
+  const confidence = margin > 8 ? "decisively" : margin > 4 ? "clearly" : margin > 1.5 ? "narrowly" : "by a slim margin";
+  const headline = reasons[0]?.category.toLowerCase() ?? "overall fit";
+  const summary = tooClose
+    ? `${winner.shortName} and ${loser.shortName} are essentially a coin flip on the composite — pick on program fit, location, and gut feeling. ${reasons.length ? `${winner.shortName} has a marginal edge in ${reasons.slice(0, 2).map(r => r.category.toLowerCase()).join(" and ")}, but the differences are small enough that personal priorities should decide.` : ""}`
+    : `${winner.shortName} ${confidence} edges out ${loser.shortName}, leading on ${headline}${reasons.length > 1 ? `, ${reasons.slice(1, 3).map(r => r.category.toLowerCase()).join(", and ")}` : ""}. Students who weigh outcomes alongside experience tend to pick ${winner.shortName} when forced to choose.`;
+
+  return { winner, loser, margin, reasons, summary };
+}
 
 export default function ComparePage() {
   const search = useSearch();
@@ -48,7 +120,9 @@ export default function ComparePage() {
       </div>
 
       <AnimatePresence>
-        {uniA && uniB && (
+        {uniA && uniB && (() => {
+          const verdict = buildVerdict(uniA, uniB);
+          return (
           <motion.div
             key={`${uniAId}-${uniBId}`}
             initial={{ opacity: 0, y: 24 }}
@@ -57,6 +131,66 @@ export default function ComparePage() {
             transition={{ duration: 0.4 }}
             className="space-y-8"
           >
+            {/* ── VERDICT ─────────────────────────────────────────── */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, type: "spring", stiffness: 120 }}
+              className="relative rounded-3xl border border-border overflow-hidden"
+              style={{
+                background: `linear-gradient(135deg, ${verdict.winner.color}10 0%, transparent 60%, ${verdict.loser.color}08 100%)`,
+              }}
+            >
+              <div className="bg-card/70 backdrop-blur p-7">
+                <div className="flex flex-col lg:flex-row lg:items-start gap-6">
+                  <div className="flex-shrink-0 flex flex-col items-center gap-2 lg:min-w-[180px]">
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30">
+                      <Trophy className="w-3.5 h-3.5 text-primary" />
+                      <span className="text-xs font-bold uppercase tracking-widest text-primary">{verdict.margin < 0.8 ? "Coin Flip" : "Verdict"}</span>
+                    </div>
+                    <div className="w-20 h-20 rounded-2xl flex items-center justify-center" style={{ backgroundColor: verdict.winner.color }}>
+                      <Trophy className="w-10 h-10" style={{ color: "#fff" }} />
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs text-muted-foreground uppercase tracking-wider">{verdict.margin < 0.8 ? "Slight Edge" : "Winner"}</div>
+                      <div className="font-black text-xl leading-tight" style={{ color: verdict.winner.color }}>{verdict.winner.shortName}</div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">+{verdict.margin} pt margin</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-2xl font-black leading-tight mb-3">
+                      {verdict.margin < 0.8
+                        ? <>Too close to call — <span style={{ color: verdict.winner.color }}>{verdict.winner.shortName}</span> by a hair.</>
+                        : <>Students prefer <span style={{ color: verdict.winner.color }}>{verdict.winner.shortName}</span> over {verdict.loser.shortName}.</>
+                      }
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed">{verdict.summary}</p>
+
+                    <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Why {verdict.winner.shortName} wins</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {verdict.reasons.map(r => (
+                        <div key={r.category} className="flex items-start gap-3 p-3 rounded-xl bg-background/60 border border-border">
+                          <div className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: verdict.winner.color }}>
+                            <Check className="w-3 h-3" style={{ color: "#fff" }} />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-bold text-sm">{r.category}</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">{r.detail}</div>
+                            <div className="text-xs mt-1.5 leading-snug">{r.winnerEdge}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {verdict.reasons.length === 0 && (
+                      <div className="text-sm text-muted-foreground italic">These two are extremely close — pick on fit, location, and program-specific strengths.</div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
             <div className="grid grid-cols-2 gap-4">
               {[uniA, uniB].map((uni, i) => (
                 <div
@@ -262,7 +396,8 @@ export default function ComparePage() {
               />
             </div>
           </motion.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
 
       {(!uniA || !uniB) && (

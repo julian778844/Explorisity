@@ -34,12 +34,15 @@ A premium university comparison platform — data-driven head-to-head comparison
 ## Product
 
 - Homepage: hero with quick-compare widget, trending matchups, top schools preview
-- Compare: head-to-head radar chart, metric bars (salary, tuition, ROI, etc.), strengths/weaknesses, vote widget
-- Rankings: sortable/filterable table of 20 universities by 7 criteria
+- Compare: **Verdict banner picks a clear winner** with margin + 4 weighted reasons (selectivity, salary, value, satisfaction, research, employment, faculty access, grad rate); winner picked from composite of prestige 30% + value 25% + satisfaction 20% + preference 15% + employment 10%. Then radar, metric bars, strengths/weaknesses, vote widget.
+- Rankings: sortable/filterable table by 7 criteria, default `prestigeScore` desc
 - Trending: live vote widget on hot matchup + 10 matchup cards
-- University Profile: full stats, score breakdown, career outcomes, alumni, campus life
+- **University Profile (deep)**: hero, Quick Facts strip, Admissions Profile (SAT/ACT/GPA/yield/EA/ED), Financial Aid (net price, % aid, Pell, debt, meets-full-need), Notable Programs cards, Academic Life (ratio, class size, grad/retention rates), Research+Internships, Career Outcomes (10-yr salary, top employers/markets/grad schools), Demographics, Student Life, Athletics (division/conference/titles), Campus & Lifestyle, Strengths/Weaknesses, Alumni, Score radar
 - AI Picks: 3-question wizard → personalized ranked school list
 - Dashboard: saved schools, recent comparisons, quick actions
+
+### Extended depth fields (synthesized in `build()`)
+Every university gets: `admissions`, `financial`, `academicLife`, `demographics`, `campus`, `studentLife`, `athletics`, `outcomes`, `programs`. Values derived **deterministically** from tier + id-hash + existing fields (so stable across renders). Realistic ranges per tier; public schools get demographic adjustments (more in-state, more Pell), international schools skip NCAA division. Optional Raw overrides supported: `founded`, `mascot`, `motto`, `conference`, `religious` — set on flagship entries when accuracy matters; otherwise hash-synthesized.
 
 ## User preferences
 

@@ -1,9 +1,57 @@
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { universities } from "@/data/universities";
-import { MapPin, Users, Building2, TrendingUp, Briefcase, BookOpen, Star, Globe, DollarSign, Microscope, Zap, ArrowLeft } from "lucide-react";
+import {
+  MapPin, Users, TrendingUp, Briefcase, BookOpen, Star, Globe, DollarSign, Microscope, Zap, ArrowLeft,
+  GraduationCap, Trophy, Heart, Home, Shield, Award, FileText, PieChart, Landmark,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import RadarChart from "@/components/RadarChart";
+
+function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
+  return (
+    <div className="p-3 rounded-xl bg-muted/40 border border-border/60">
+      <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">{label}</div>
+      <div className="font-mono font-bold text-base leading-tight">{value}</div>
+      {sub && <div className="text-[10px] text-muted-foreground mt-0.5">{sub}</div>}
+    </div>
+  );
+}
+
+function Section({ icon: Icon, title, eyebrow, children }: { icon: React.ElementType; title: string; eyebrow?: string; children: React.ReactNode }) {
+  return (
+    <div className="bg-card border border-border rounded-2xl p-6">
+      <div className="flex items-baseline justify-between mb-5">
+        <h2 className="font-bold text-base flex items-center gap-2">
+          <Icon className="w-4 h-4 text-muted-foreground" /> {title}
+        </h2>
+        {eyebrow && <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{eyebrow}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Bar({ label, value, max = 100, color, format }: { label: string; value: number; max?: number; color: string; format?: (v: number) => string }) {
+  const pct = Math.min(100, (value / max) * 100);
+  return (
+    <div className="mb-3">
+      <div className="flex justify-between text-xs mb-1">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="font-mono font-bold">{format ? format(value) : value}</span>
+      </div>
+      <div className="h-1.5 bg-muted/50 rounded-full overflow-hidden">
+        <motion.div
+          className="h-full rounded-full"
+          style={{ backgroundColor: color }}
+          initial={{ width: 0 }}
+          animate={{ width: `${pct}%` }}
+          transition={{ duration: 0.8 }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function UniversityPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,6 +81,9 @@ export default function UniversityPage() {
   ];
 
   const otherUnis = universities.filter(u => u.id !== uni.id).slice(0, 4);
+  const a = uni.admissions, f = uni.financial, ac = uni.academicLife,
+        dem = uni.demographics, c = uni.campus, sl = uni.studentLife,
+        at = uni.athletics, oc = uni.outcomes;
 
   return (
     <div className="min-h-screen px-4 py-10 max-w-7xl mx-auto">
@@ -40,36 +91,37 @@ export default function UniversityPage() {
         <ArrowLeft className="w-4 h-4" /> Back to Rankings
       </Link>
 
-      <div className="relative rounded-3xl border border-border bg-card overflow-hidden mb-8 p-8">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{ background: `radial-gradient(circle at top left, ${uni.color}, transparent 60%)` }}
-        />
+      {/* HERO */}
+      <div className="relative rounded-3xl border border-border bg-card overflow-hidden mb-6 p-8">
+        <div className="absolute inset-0 opacity-10" style={{ background: `radial-gradient(circle at top left, ${uni.color}, transparent 60%)` }} />
         <div className="relative z-10">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-5 h-5 rounded-full" style={{ backgroundColor: uni.color }} />
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Badge variant="outline" className="border-border text-xs">{uni.type}</Badge>
                   <Badge variant="outline" className="border-border text-xs">{uni.country}</Badge>
+                  <Badge variant="outline" className="border-border text-xs">Founded {c.founded}</Badge>
+                  <Badge variant="outline" className="border-border text-xs">{c.setting}</Badge>
+                  {c.religiousAffiliation && <Badge variant="outline" className="border-border text-xs">{c.religiousAffiliation}</Badge>}
                 </div>
               </div>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-2">{uni.name}</h1>
-              <p className="text-muted-foreground flex items-center gap-2 mb-4">
-                <MapPin className="w-4 h-4" /> {uni.location}
+              <p className="text-muted-foreground flex items-center gap-2 mb-3">
+                <MapPin className="w-4 h-4" /> {uni.location} · {at.mascot} · "{c.motto}"
               </p>
               <p className="text-muted-foreground/80 max-w-2xl leading-relaxed">{uni.description}</p>
               <div className="flex flex-wrap gap-2 mt-4">
-                {uni.campusCulture.map(c => (
-                  <Badge key={c} variant="secondary" className="bg-muted/50 text-xs">{c}</Badge>
+                {uni.campusCulture.map(cc => (
+                  <Badge key={cc} variant="secondary" className="bg-muted/50 text-xs">{cc}</Badge>
                 ))}
               </div>
             </div>
 
             <div className="flex flex-col gap-3 min-w-[200px]">
               {[
-                { label: "Global Ranking", value: `#${uni.ranking}`, icon: Award },
+                { label: "Prestige Score", value: `${uni.prestigeScore}/100`, icon: Award },
                 { label: "Acceptance Rate", value: `${uni.acceptanceRate}%`, icon: Zap },
                 { label: "Enrollment", value: uni.enrollment.toLocaleString(), icon: Users },
                 { label: "Annual Tuition", value: `$${(uni.tuition / 1000).toFixed(0)}k`, icon: DollarSign },
@@ -87,236 +139,302 @@ export default function UniversityPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4" /> Career Outcomes
-            </h2>
-            <div className="grid grid-cols-3 gap-4 mb-6">
-              <div className="text-center p-4 rounded-xl bg-muted/50">
-                <div className="text-2xl font-black text-emerald-400">${(uni.careerOutcomes.medianSalary / 1000).toFixed(0)}k</div>
-                <div className="text-xs text-muted-foreground mt-1">Median Salary</div>
+      {/* QUICK FACTS STRIP */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-8">
+        <Stat label="Founded" value={c.founded} />
+        <Stat label="Campus" value={`${c.acres.toLocaleString()} ac`} sub={c.setting} />
+        <Stat label="Mascot" value={at.mascot} />
+        <Stat label="Division" value={at.division} sub={at.conference} />
+        <Stat label="Stu/Fac" value={ac.studentFacultyRatio} sub="ratio" />
+        <Stat label="Avg Class" value={ac.avgClassSize} sub="students" />
+        <Stat label="6yr Grad" value={`${ac.sixYearGradRate}%`} />
+        <Stat label="Retention" value={`${ac.retentionRate}%`} />
+      </div>
+
+      {/* ADMISSIONS PROFILE */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <Section icon={FileText} title="Admissions Profile" eyebrow="Class Stats">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <Stat label="SAT Range" value={`${a.satRange[0]}–${a.satRange[1]}`} sub="middle 50%" />
+            <Stat label="ACT Range" value={`${a.actRange[0]}–${a.actRange[1]}`} sub="middle 50%" />
+            <Stat label="Avg GPA" value={a.avgGPA.toFixed(2)} sub="weighted" />
+            <Stat label="Yield" value={`${a.yieldRate}%`} sub="admits enrolling" />
+            <Stat label="App Fee" value={`$${a.applicationFee}`} />
+            <Stat label="Deadline" value={a.applicationDeadline} sub="regular" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge variant={a.testOptional ? "default" : "outline"} className={a.testOptional ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" : ""}>
+              {a.testOptional ? "✓" : "✕"} Test-optional
+            </Badge>
+            <Badge variant={a.earlyAction ? "default" : "outline"} className={a.earlyAction ? "bg-violet-500/15 text-violet-700 border-violet-500/30" : ""}>
+              {a.earlyAction ? "✓" : "✕"} Early Action
+            </Badge>
+            <Badge variant={a.earlyDecision ? "default" : "outline"} className={a.earlyDecision ? "bg-cyan-500/15 text-cyan-700 border-cyan-500/30" : ""}>
+              {a.earlyDecision ? "✓" : "✕"} Early Decision
+            </Badge>
+          </div>
+        </Section>
+
+        <Section icon={DollarSign} title="Financial Aid" eyebrow="Cost & Support">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <Stat label="Net Price" value={`$${(f.netPriceAvg/1000).toFixed(1)}k`} sub="avg after aid" />
+            <Stat label="Sticker" value={`$${(uni.tuition/1000).toFixed(0)}k`} sub="tuition only" />
+            <Stat label="Avg Grant" value={`$${(f.avgGrantAid/1000).toFixed(1)}k`} sub="institutional" />
+            <Stat label="Get Aid" value={`${f.aidPercent}%`} sub="of students" />
+            <Stat label="Pell" value={`${f.pellGrantPct}%`} sub="receive Pell" />
+            <Stat label="Avg Debt" value={`$${(f.avgDebtAtGrad/1000).toFixed(1)}k`} sub="at graduation" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge variant={f.meetsFullNeed ? "default" : "outline"} className={f.meetsFullNeed ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" : ""}>
+              {f.meetsFullNeed ? "✓" : "✕"} Meets full demonstrated need
+            </Badge>
+            <Badge variant={f.workStudyAvailable ? "default" : "outline"} className={f.workStudyAvailable ? "bg-blue-500/15 text-blue-700 border-blue-500/30" : ""}>
+              {f.workStudyAvailable ? "✓" : "✕"} Federal work-study
+            </Badge>
+          </div>
+        </Section>
+      </div>
+
+      {/* PROGRAMS */}
+      <div className="mb-6">
+        <Section icon={GraduationCap} title="Notable Programs" eyebrow={`${uni.programs.length} highlighted`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {uni.programs.map(p => (
+              <div key={p.name} className="p-4 rounded-xl bg-muted/30 border border-border/60 hover:border-border transition-colors">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="font-bold text-sm">{p.name}</div>
+                  <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: uni.color }} />
+                </div>
+                <div className="text-[10px] uppercase tracking-wider text-primary/70 font-bold mb-2">{p.level}</div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{p.highlight}</p>
               </div>
-              <div className="text-center p-4 rounded-xl bg-muted/50">
-                <div className="text-2xl font-black text-blue-400">{uni.careerOutcomes.employmentRate}%</div>
-                <div className="text-xs text-muted-foreground mt-1">Employment Rate</div>
+            ))}
+          </div>
+        </Section>
+      </div>
+
+      {/* ACADEMIC LIFE */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <div className="lg:col-span-2">
+          <Section icon={BookOpen} title="Academic Life" eyebrow="Inside the Classroom">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+              <Stat label="Stu/Fac Ratio" value={ac.studentFacultyRatio} />
+              <Stat label="Avg Class" value={ac.avgClassSize} sub="students" />
+              <Stat label="< 20 Students" value={`${ac.classesUnder20Pct}%`} sub="of classes" />
+              <Stat label="Study Abroad" value={`${ac.studyAbroadPct}%`} sub="participate" />
+            </div>
+            <Bar label="Freshman Retention" value={ac.retentionRate} color={uni.color} format={v => `${v}%`} />
+            <Bar label="4-Year Graduation Rate" value={ac.fourYearGradRate} color={uni.color} format={v => `${v}%`} />
+            <Bar label="6-Year Graduation Rate" value={ac.sixYearGradRate} color={uni.color} format={v => `${v}%`} />
+          </Section>
+        </div>
+
+        <Section icon={Microscope} title="Research" eyebrow="R&D">
+          <div className="space-y-3">
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="text-muted-foreground">Research Prestige</span>
+                <span className="font-mono font-bold">{uni.research.prestige}/100</span>
               </div>
-              <div className="text-center p-4 rounded-xl bg-muted/50">
-                <div className="text-2xl font-black text-violet-500">{uni.valueScore}/100</div>
-                <div className="text-xs text-muted-foreground mt-1">Value Score</div>
+              <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
+                <motion.div className="h-full rounded-full" style={{ backgroundColor: uni.color }}
+                  initial={{ width: 0 }} animate={{ width: `${uni.research.prestige}%` }} transition={{ duration: 1 }} />
+              </div>
+            </div>
+            <Stat label="Annual Research Spend" value={`$${uni.research.annualSpend}B`} />
+            <div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Internship Score</div>
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-2 bg-muted/50 rounded-full overflow-hidden">
+                  <motion.div className="h-full rounded-full bg-cyan-500" initial={{ width: 0 }} animate={{ width: `${uni.internships.score}%` }} transition={{ duration: 1, delay: 0.3 }} />
+                </div>
+                <span className="font-mono text-sm font-bold">{uni.internships.score}</span>
+              </div>
+            </div>
+          </div>
+        </Section>
+      </div>
+
+      {/* CAREER OUTCOMES */}
+      <div className="mb-6">
+        <Section icon={TrendingUp} title="Career Outcomes" eyebrow="Where Grads Land">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <Stat label="Median Salary" value={`$${(uni.careerOutcomes.medianSalary/1000).toFixed(0)}k`} sub="early career" />
+            <Stat label="At 10 Years" value={`$${(oc.salaryAt10Year/1000).toFixed(0)}k`} sub="mid-career" />
+            <Stat label="Employed" value={`${uni.careerOutcomes.employmentRate}%`} sub="within 6 months" />
+            <Stat label="Grad School" value={`${oc.gradSchoolPct}%`} sub="continue" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Top Employers</div>
+              <div className="flex flex-wrap gap-1.5">
+                {uni.careerOutcomes.topCompanies.map(co => (
+                  <Badge key={co} variant="outline" className="border-border text-xs">{co}</Badge>
+                ))}
               </div>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Top Employers</div>
-              <div className="flex flex-wrap gap-2">
-                {uni.careerOutcomes.topCompanies.map(c => (
-                  <Badge key={c} variant="outline" className="border-border text-xs">{c}</Badge>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Top Job Markets</div>
+              <div className="flex flex-wrap gap-1.5">
+                {oc.topJobLocations.map(l => (
+                  <Badge key={l} variant="outline" className="border-border text-xs">{l}</Badge>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Top Grad Destinations</div>
+              <div className="flex flex-wrap gap-1.5">
+                {oc.topGradSchools.map(g => (
+                  <Badge key={g} variant="outline" className="border-border text-xs">{g}</Badge>
                 ))}
               </div>
             </div>
           </div>
+          <p className="text-xs text-muted-foreground mt-4 italic">{oc.notableEmployersByMajor}</p>
+        </Section>
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-card border border-border rounded-2xl p-6">
-              <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-                <BookOpen className="w-4 h-4" /> Top Majors
-              </h2>
-              <ul className="space-y-2">
-                {uni.topMajors.map(m => (
-                  <li key={m} className="text-sm flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: uni.color }} />
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* DEMOGRAPHICS + STUDENT LIFE + ATHLETICS */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <Section icon={PieChart} title="Demographics" eyebrow="Class Mix">
+          <Bar label="International" value={dem.internationalPct} color={uni.color} format={v => `${v}%`} />
+          <Bar label="Out of State" value={dem.outOfStatePct} color={uni.color} format={v => `${v}%`} />
+          <Bar label="First Generation" value={dem.firstGenPct} color={uni.color} format={v => `${v}%`} />
+          <Bar label="Female" value={dem.femalePct} color={uni.color} format={v => `${v}%`} />
+          <Bar label="Ethnic Diversity Index" value={dem.ethnicDiversityPct} color={uni.color} />
+        </Section>
 
-            <div className="bg-card border border-border rounded-2xl p-6">
-              <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-                <Microscope className="w-4 h-4" /> Research
-              </h2>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Prestige Score</span>
-                  <span className="font-mono font-bold">{uni.research.prestige}/100</span>
-                </div>
-                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ backgroundColor: uni.color }}
-                    initial={{ width: 0 }}
-                    animate={{ width: `${uni.research.prestige}%` }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                  />
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Annual Spend</span>
-                  <span className="font-mono font-bold">${uni.research.annualSpend}B</span>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground mb-2">Internship Score</div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1 h-2 bg-muted/50 rounded-full overflow-hidden">
-                      <motion.div
-                        className="h-full rounded-full bg-cyan-400"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${uni.internships.score}%` }}
-                        transition={{ duration: 1, delay: 0.5 }}
-                      />
-                    </div>
-                    <span className="font-mono text-sm">{uni.internships.score}</span>
-                  </div>
-                </div>
-              </div>
+        <Section icon={Heart} title="Student Life" eyebrow="On Campus">
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            <Stat label="Greek Life" value={`${sl.greekLifePct}%`} sub="participate" />
+            <Stat label="Varsity Teams" value={sl.varsityTeams} />
+            <Stat label="Student Clubs" value={sl.clubsCount.toLocaleString()} />
+            <Stat label="Frosh on Campus" value={`${sl.freshmenOnCampusPct}%`} />
+          </div>
+          <div className="flex flex-wrap gap-2 mb-3">
+            <Badge variant={sl.housingGuaranteed ? "default" : "outline"} className={sl.housingGuaranteed ? "bg-violet-500/15 text-violet-700 border-violet-500/30" : ""}>
+              <Home className="w-3 h-3 mr-1" /> {sl.housingGuaranteed ? "Housing guaranteed" : "Housing not guaranteed"}
+            </Badge>
+          </div>
+          <Bar label="Campus Safety" value={sl.safetyScore} color={uni.color} />
+        </Section>
+
+        <Section icon={Trophy} title="Athletics" eyebrow={at.division}>
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            <Stat label="Conference" value={at.conference} />
+            <Stat label="Mascot" value={at.mascot} />
+            <Stat label="Varsity Teams" value={sl.varsityTeams} />
+            <Stat label="Nat'l Titles" value={at.nationalTitles} />
+          </div>
+          <p className="text-xs text-muted-foreground italic">{at.rivalNote}</p>
+        </Section>
+      </div>
+
+      {/* CAMPUS & LIFESTYLE */}
+      <div className="mb-6">
+        <Section icon={Globe} title="Campus & Lifestyle" eyebrow={`${c.acres.toLocaleString()} acres · ${c.setting}`}>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+            <Stat label="Setting" value={c.setting} />
+            <Stat label="Founded" value={c.founded} />
+            <Stat label="Campus Size" value={`${c.acres.toLocaleString()} ac`} />
+            <Stat label="Weather" value={uni.lifestyle.weather} />
+            <Stat label="City Type" value={uni.lifestyle.city} />
+            <Stat label="Housing Cost" value={uni.lifestyle.housingCost} />
+          </div>
+          <div className="mt-4 p-4 rounded-xl bg-muted/30 border border-border/60 flex items-center gap-3">
+            <Landmark className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+            <div>
+              <div className="text-xs text-muted-foreground">Motto</div>
+              <div className="font-medium text-sm italic">"{c.motto}"</div>
             </div>
           </div>
+        </Section>
+      </div>
 
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-              <Globe className="w-4 h-4" /> Campus Life
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { label: "Weather", value: uni.lifestyle.weather },
-                { label: "City Type", value: uni.lifestyle.city },
-                { label: "Housing Cost", value: uni.lifestyle.housingCost },
-                { label: "Campus Size", value: uni.lifestyle.campusSize },
-              ].map(({ label, value }) => (
-                <div key={label} className="p-3 rounded-xl bg-muted/50">
-                  <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">{label}</div>
-                  <div className="text-sm font-medium">{value}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-card border border-border rounded-2xl p-6">
-              <h2 className="font-bold text-sm uppercase tracking-widest text-emerald-400/80 mb-4">Strengths</h2>
+      {/* SCORES + STRENGTHS + ALUMNI */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div className="lg:col-span-2 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <Section icon={TrendingUp} title="Strengths">
               <ul className="space-y-2">
                 {uni.strengths.map(s => (
                   <li key={s} className="text-sm flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">+</span>
+                    <span className="text-emerald-500 mt-0.5 font-bold">+</span>
                     <span className="text-muted-foreground">{s}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="bg-card border border-border rounded-2xl p-6">
-              <h2 className="font-bold text-sm uppercase tracking-widest text-red-400/80 mb-4">Watch Out</h2>
+            </Section>
+            <Section icon={Shield} title="Watch Out">
               <ul className="space-y-2">
                 {uni.weaknesses.map(w => (
                   <li key={w} className="text-sm flex items-start gap-2">
-                    <span className="text-red-400 mt-0.5">−</span>
+                    <span className="text-red-500 mt-0.5 font-bold">−</span>
                     <span className="text-muted-foreground">{w}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Section>
           </div>
 
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-              <Star className="w-4 h-4" /> Famous Alumni
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {uni.famousAlumni.map(a => (
-                <Badge key={a} variant="secondary" className="bg-muted/50 text-sm">{a}</Badge>
-              ))}
-            </div>
-          </div>
+          {uni.famousAlumni.length > 0 && (
+            <Section icon={Star} title="Famous Alumni">
+              <div className="flex flex-wrap gap-2">
+                {uni.famousAlumni.map(al => (
+                  <Badge key={al} variant="secondary" className="bg-muted/50 text-sm">{al}</Badge>
+                ))}
+              </div>
+            </Section>
+          )}
         </div>
 
         <div className="space-y-6">
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Score Breakdown</h2>
-            <div className="h-[280px]">
-              <RadarChart
-                data={radarData}
-                keys={[uni.shortName]}
-                colors={[uni.color]}
-              />
+          <Section icon={PieChart} title="Score Breakdown">
+            <div className="h-[260px]">
+              <RadarChart data={radarData} keys={[uni.shortName]} colors={[uni.color]} />
             </div>
             <div className="mt-4 space-y-2">
               {Object.entries(uni.scores).map(([key, val]) => (
                 <div key={key} className="flex items-center gap-3">
                   <div className="text-xs text-muted-foreground capitalize w-20 flex-shrink-0">{key}</div>
                   <div className="flex-1 h-1.5 bg-muted/50 rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full"
-                      style={{ backgroundColor: uni.color }}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${val}%` }}
-                      transition={{ duration: 0.8, delay: 0.1 }}
-                    />
+                    <motion.div className="h-full rounded-full" style={{ backgroundColor: uni.color }}
+                      initial={{ width: 0 }} animate={{ width: `${val}%` }} transition={{ duration: 0.8 }} />
                   </div>
                   <div className="text-xs font-mono w-8 text-right">{val}</div>
                 </div>
               ))}
             </div>
-          </div>
+          </Section>
 
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Internship Access</h2>
-            <div className="text-3xl font-black mb-2" style={{ color: uni.color }}>{uni.internships.score}/100</div>
+          <Section icon={Briefcase} title="Internship Industries">
+            <div className="text-3xl font-black mb-3" style={{ color: uni.color }}>{uni.internships.score}/100</div>
             <div className="flex flex-wrap gap-2">
               {uni.internships.topIndustries.map(ind => (
                 <Badge key={ind} variant="outline" className="border-border text-xs">{ind}</Badge>
               ))}
             </div>
-          </div>
-
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Student Pulse</h2>
-            <div className="space-y-3">
-              <div>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-muted-foreground">Satisfaction</span>
-                  <span className="font-mono">{uni.studentSatisfaction}/100</span>
-                </div>
-                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-emerald-400"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${uni.studentSatisfaction}%` }}
-                    transition={{ duration: 0.8 }}
-                  />
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-muted-foreground">Preference Rate</span>
-                  <span className="font-mono">{uni.preferencePercent}%</span>
-                </div>
-                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-violet-400"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${uni.preferencePercent}%` }}
-                    transition={{ duration: 0.8, delay: 0.1 }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          </Section>
 
           <Link
             href={`/compare?a=${uni.id}`}
-            className="block w-full text-center px-6 py-3 rounded-xl border border-primary/50 text-primary hover:bg-primary/10 font-semibold text-sm transition-all"
+            className="block w-full text-center px-6 py-3 rounded-xl bg-primary text-primary-foreground hover:opacity-90 font-semibold text-sm transition-all"
           >
             Compare {uni.shortName} →
           </Link>
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-primary/10 via-white/[0.02] to-accent/10 border border-border rounded-2xl p-6 mb-10">
+      {/* AI ASSESSMENT */}
+      <div className="bg-gradient-to-br from-primary/10 via-transparent to-accent/10 border border-border rounded-2xl p-6 mb-8">
         <h2 className="font-bold mb-3 flex items-center gap-2">
-          <Zap className="w-4 h-4 text-violet-400" /> AI Assessment
+          <Zap className="w-4 h-4 text-violet-500" /> The Bottom Line
         </h2>
         <p className="text-muted-foreground leading-relaxed">{uni.aiSummary}</p>
       </div>
 
+      {/* COMPARE WITH OTHERS */}
       <div>
         <h2 className="text-xl font-bold mb-4">Compare with Others</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -336,10 +454,7 @@ export default function UniversityPage() {
           ))}
         </div>
       </div>
+
     </div>
   );
-}
-
-function Award({ className }: { className?: string }) {
-  return <TrendingUp className={className} />;
 }
