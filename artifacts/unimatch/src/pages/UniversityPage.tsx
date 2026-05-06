@@ -1,4 +1,5 @@
 import { useParams, Link } from "wouter";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { universities } from "@/data/universities";
 import {
@@ -8,6 +9,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import RadarChart from "@/components/RadarChart";
 import { useFollows } from "@/lib/follows";
+import SchoolLogo from "@/components/SchoolLogo";
+import { getHeroPhoto } from "@/lib/schoolPhotos";
 
 function FollowButton({ id }: { id: string }) {
   const { isFollowing, toggle } = useFollows();
@@ -101,11 +104,27 @@ export default function UniversityPage() {
         dem = uni.demographics, c = uni.campus, sl = uni.studentLife,
         at = uni.athletics, oc = uni.outcomes;
 
+  const [photoBannerFailed, setPhotoBannerFailed] = useState(false);
+  const heroBannerSrc = photoBannerFailed
+    ? `https://picsum.photos/seed/${encodeURIComponent(uni.id)}/1200/400`
+    : getHeroPhoto(uni.id);
+
   return (
     <div className="min-h-screen px-4 py-10 max-w-7xl mx-auto">
-      <Link href="/rankings" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
+      <Link href="/rankings" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Rankings
       </Link>
+
+      {/* CAMPUS PHOTO BANNER */}
+      <div className="relative rounded-3xl overflow-hidden mb-4 h-52 md:h-64 border border-border">
+        <img
+          src={heroBannerSrc}
+          alt={`${uni.name} campus`}
+          className="w-full h-full object-cover"
+          onError={() => setPhotoBannerFailed(true)}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/60" />
+      </div>
 
       {/* HERO */}
       <div className="relative rounded-3xl border border-border bg-card overflow-hidden mb-6 p-8">
@@ -114,7 +133,7 @@ export default function UniversityPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-5 h-5 rounded-full" style={{ backgroundColor: uni.color }} />
+                <SchoolLogo id={uni.id} name={uni.name} color={uni.color} size={36} rounded="md" />
                 <div className="flex flex-wrap gap-2">
                   <Badge variant="outline" className="border-border text-xs">{uni.type}</Badge>
                   <Badge variant="outline" className="border-border text-xs">{uni.country}</Badge>

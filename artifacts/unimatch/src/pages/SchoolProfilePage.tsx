@@ -1,4 +1,5 @@
 import { useParams, Link } from "wouter";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, MapPin, Heart, ExternalLink, Award, DollarSign, Users, GraduationCap, Briefcase, Stethoscope, Scale, Wrench } from "lucide-react";
 import { lawSchools } from "@/data/lawSchools";
@@ -49,12 +50,21 @@ function Hero({ id, name, kind, color, loc, icon: Icon, backHref, backLabel, typ
   id: string; name: string; kind: string; color: string; loc: string;
   icon: React.ElementType; backHref: string; backLabel: string; type: SchoolType;
 }) {
-  const photo = getHeroPhoto(id);
+  const [failed, setFailed] = useState(false);
+  const photo = failed
+    ? `https://picsum.photos/seed/${encodeURIComponent(id)}/1200/600`
+    : getHeroPhoto(id);
   const domain = getDomain(id);
   return (
     <div className="relative rounded-3xl overflow-hidden border border-border mb-6">
       <div className="absolute inset-0">
-        <img src={photo} alt={`${name} campus`} loading="lazy" className="w-full h-full object-cover" />
+        <img
+          src={photo}
+          alt={`${name} campus`}
+          loading="lazy"
+          className="w-full h-full object-cover"
+          onError={() => setFailed(true)}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30" />
       </div>
       <div className="relative p-8 md:p-10 text-white min-h-[320px] flex flex-col justify-end">

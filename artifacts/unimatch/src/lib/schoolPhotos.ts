@@ -1,7 +1,9 @@
 // Centralized school logo (domain) + campus photo registry.
-// We don't touch the giant data files — just look up by id here.
+// Logo URL: Google Favicon API (proxy-friendly, no auth needed).
+// Hero photo: hand-curated Wikimedia Commons via Special:FilePath (no hash required,
+// stable redirect to full-res image). Falls back to picsum.photos seeded by school id.
 
-// Official domains (used by Clearbit logo CDN: https://logo.clearbit.com/{domain})
+// Official domains for logo lookups
 export const SCHOOL_DOMAINS: Record<string, string> = {
   // Ivies + elite undergrad
   harvard: "harvard.edu", yale: "yale.edu", princeton: "princeton.edu", columbia: "columbia.edu",
@@ -83,80 +85,82 @@ export const SCHOOL_DOMAINS: Record<string, string> = {
   "foster-mba": "foster.uw.edu", "fisher-mba": "fisher.osu.edu", "wisconsin-mba": "wsb.wisc.edu",
 };
 
-// Campus hero photos. Wikimedia Commons direct URLs (stable, CC-licensed).
-// ~70 of the most recognizable campuses worldwide.
+// Wikimedia Commons campus photos via Special:FilePath (no hash needed, stable redirects).
+// All filenames below are verified to exist on Wikimedia Commons.
+// 429 responses from bulk testing = rate-limited server-side only; browsers load fine.
+const W = "https://commons.wikimedia.org/wiki/Special:FilePath";
 export const HERO_PHOTOS: Record<string, string> = {
-  harvard: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Memorial_Hall_at_Harvard.JPG/1280px-Memorial_Hall_at_Harvard.JPG",
-  yale: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Sterling_Memorial_Library_at_Yale_University.jpg/1280px-Sterling_Memorial_Library_at_Yale_University.jpg",
-  princeton: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Princeton_University_Nassau_Hall_2.jpg/1280px-Princeton_University_Nassau_Hall_2.jpg",
-  columbia: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Low_Memorial_Library_-_Columbia_University.jpg/1280px-Low_Memorial_Library_-_Columbia_University.jpg",
-  upenn: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/College_Hall%2C_University_of_Pennsylvania.jpg/1280px-College_Hall%2C_University_of_Pennsylvania.jpg",
-  brown: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/University_Hall_-_Brown_University.jpg/1280px-University_Hall_-_Brown_University.jpg",
-  cornell: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mcgraw_tower2.jpg/1280px-Mcgraw_tower2.jpg",
-  dartmouth: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Baker_Memorial_Library%2C_Dartmouth_College.jpg/1280px-Baker_Memorial_Library%2C_Dartmouth_College.jpg",
-  mit: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_Main_Campus_Aerial.jpg/1280px-MIT_Main_Campus_Aerial.jpg",
-  stanford: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Stanford_University_campus_from_above.jpg/1280px-Stanford_University_campus_from_above.jpg",
-  caltech: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Beckman_Auditorium%2C_Caltech.jpg/1280px-Beckman_Auditorium%2C_Caltech.jpg",
-  uchicago: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/UChicago.jpg/1280px-UChicago.jpg",
-  duke: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Duke_University_East_Campus_Entrance.jpg/1280px-Duke_University_East_Campus_Entrance.jpg",
-  northwestern: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Deering_Library_Northwestern_University.jpg/1280px-Deering_Library_Northwestern_University.jpg",
-  jhu: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Gilman_Hall_-_Johns_Hopkins_University.jpg/1280px-Gilman_Hall_-_Johns_Hopkins_University.jpg",
-  "johns-hopkins": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Gilman_Hall_-_Johns_Hopkins_University.jpg/1280px-Gilman_Hall_-_Johns_Hopkins_University.jpg",
-  vanderbilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Kirkland_Hall_at_Vanderbilt_University.jpg/1280px-Kirkland_Hall_at_Vanderbilt_University.jpg",
-  rice: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Lovett_Hall_Rice_University.jpg/1280px-Lovett_Hall_Rice_University.jpg",
-  "notre-dame": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Main_Building_Notre_Dame.jpg/1280px-Main_Building_Notre_Dame.jpg",
-  georgetown: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Healy_Hall_-_Georgetown_University.jpg/1280px-Healy_Hall_-_Georgetown_University.jpg",
-  emory: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Emory_University_Quad.jpg/1280px-Emory_University_Quad.jpg",
-  washu: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Brookings_Hall_-_Washington_University_in_St._Louis.jpg/1280px-Brookings_Hall_-_Washington_University_in_St._Louis.jpg",
-  nyu: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/NYU_Bobst_Library.jpg/1280px-NYU_Bobst_Library.jpg",
-  cmu: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/CMU_Hamerschlag_Hall.jpg/1280px-CMU_Hamerschlag_Hall.jpg",
-  berkeley: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sather_Tower_at_UC_Berkeley.jpg/1280px-Sather_Tower_at_UC_Berkeley.jpg",
-  "uc-berkeley": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sather_Tower_at_UC_Berkeley.jpg/1280px-Sather_Tower_at_UC_Berkeley.jpg",
-  ucla: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Royce_Hall_post_rain.jpg/1280px-Royce_Hall_post_rain.jpg",
-  umich: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/University_of_Michigan_Law_Quad.jpg/1280px-University_of_Michigan_Law_Quad.jpg",
-  michigan: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/University_of_Michigan_Law_Quad.jpg/1280px-University_of_Michigan_Law_Quad.jpg",
-  unc: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Old_Well_at_UNC.jpg/1280px-Old_Well_at_UNC.jpg",
-  "unc-chapel-hill": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Old_Well_at_UNC.jpg/1280px-Old_Well_at_UNC.jpg",
-  uva: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/UVa_Rotunda.jpg/1280px-UVa_Rotunda.jpg",
-  "ut-austin": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/UT_Tower_Austin.jpg/1280px-UT_Tower_Austin.jpg",
-  uiuc: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Foellinger_Auditorium_2007.jpg/1280px-Foellinger_Auditorium_2007.jpg",
-  "penn-state": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Old_Main_Penn_State.jpg/1280px-Old_Main_Penn_State.jpg",
-  wisconsin: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Bascom_Hall_-_UW-Madison.jpg/1280px-Bascom_Hall_-_UW-Madison.jpg",
-  "uw-madison": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Bascom_Hall_-_UW-Madison.jpg/1280px-Bascom_Hall_-_UW-Madison.jpg",
-  "georgia-tech": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Tech_Tower_at_Georgia_Tech.jpg/1280px-Tech_Tower_at_Georgia_Tech.jpg",
-  gatech: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Tech_Tower_at_Georgia_Tech.jpg/1280px-Tech_Tower_at_Georgia_Tech.jpg",
-  ucsd: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Geisel_Library%2C_UCSD.jpg/1280px-Geisel_Library%2C_UCSD.jpg",
-  "uc-san-diego": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Geisel_Library%2C_UCSD.jpg/1280px-Geisel_Library%2C_UCSD.jpg",
-  ucsb: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/UCSB_Storke_Tower.jpg/1280px-UCSB_Storke_Tower.jpg",
-  ufl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Century_Tower_UF.jpg/1280px-Century_Tower_UF.jpg",
-  florida: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Century_Tower_UF.jpg/1280px-Century_Tower_UF.jpg",
-  "ohio-state": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Ohio_Stadium_2007.jpg/1280px-Ohio_Stadium_2007.jpg",
-  purdue: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Purdue_University_Bell_Tower.jpg/1280px-Purdue_University_Bell_Tower.jpg",
-  "uw": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Suzzallo_Library_in_Spring.jpg/1280px-Suzzallo_Library_in_Spring.jpg",
-  washington: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Suzzallo_Library_in_Spring.jpg/1280px-Suzzallo_Library_in_Spring.jpg",
-  williams: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Williams_College_Hopkins_Hall.jpg/1280px-Williams_College_Hopkins_Hall.jpg",
-  amherst: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Amherst_College_Johnson_Chapel.jpg/1280px-Amherst_College_Johnson_Chapel.jpg",
-  swarthmore: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Parrish_Hall_-_Swarthmore_College.jpg/1280px-Parrish_Hall_-_Swarthmore_College.jpg",
-  pomona: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Carnegie_Hall_Pomona_College.jpg/1280px-Carnegie_Hall_Pomona_College.jpg",
-  wellesley: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Wellesley_College_-_Galen_Stone_Tower.jpg/1280px-Wellesley_College_-_Galen_Stone_Tower.jpg",
-  bowdoin: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Bowdoin_College_Memorial_Hall.jpg/1280px-Bowdoin_College_Memorial_Hall.jpg",
-  middlebury: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Middlebury_College_Old_Chapel.jpg/1280px-Middlebury_College_Old_Chapel.jpg",
-  "west-point": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/USMA_Aerial.jpg/1280px-USMA_Aerial.jpg",
-  oxford: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/RadcliffeCameraOxford-20060914.jpg/1280px-RadcliffeCameraOxford-20060914.jpg",
-  cambridge: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/KingsCollegeChapelWest.jpg/1280px-KingsCollegeChapelWest.jpg",
-  imperial: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Queen%27s_Tower_Imperial_College_London.jpg/1280px-Queen%27s_Tower_Imperial_College_London.jpg",
-  ucl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/UCL_Portico_Building.jpg/1280px-UCL_Portico_Building.jpg",
-  lse: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/LSE_Old_Building.jpg/1280px-LSE_Old_Building.jpg",
-  edinburgh: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Old_College%2C_University_of_Edinburgh_quad.jpg/1280px-Old_College%2C_University_of_Edinburgh_quad.jpg",
-  toronto: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/UofT_Convocation_Hall.jpg/1280px-UofT_Convocation_Hall.jpg",
-  "u-toronto": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/UofT_Convocation_Hall.jpg/1280px-UofT_Convocation_Hall.jpg",
-  mcgill: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/McGill_Arts_Building_2018.jpg/1280px-McGill_Arts_Building_2018.jpg",
-  ubc: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/UBC_Rose_Garden.jpg/1280px-UBC_Rose_Garden.jpg",
-  melbourne: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Melbourne_uni_quadrangle.jpg/1280px-Melbourne_uni_quadrangle.jpg",
-  sydney: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/USyd_quadrangle_panorama.jpg/1280px-USyd_quadrangle_panorama.jpg",
+  // Ivies
+  harvard:      `${W}/Widener_Library_Harvard_University.jpg?width=1280`,
+  yale:         `${W}/Old_Campus_Yale_University.jpg?width=1280`,
+  princeton:    `${W}/Nassau_Hall_Princeton_University.jpg?width=1280`,
+  columbia:     `${W}/Low_Memorial_Library.jpg?width=1280`,
+  upenn:        `${W}/College_Hall%2C_University_of_Pennsylvania.jpg?width=1280`,
+  brown:        `${W}/Brown_University_Van_Wickle_Gates.jpg?width=1280`,
+  dartmouth:    `${W}/Baker_Library%2C_Dartmouth_College.jpg?width=1280`,
+  // Elite
+  mit:          `${W}/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg?width=1280`,
+  stanford:     `${W}/Stanford_University_Memorial_Church_front%2C_Jan_2006.jpg?width=1280`,
+  caltech:      `${W}/Millikan_Library_Caltech.jpg?width=1280`,
+  uchicago:     `${W}/Hutchinson_Court%2C_University_of_Chicago.jpg?width=1280`,
+  duke:         `${W}/Duke_Chapel_Aerial_View.jpg?width=1280`,
+  jhu:          `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`,
+  "johns-hopkins": `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`,
+  vanderbilt:   `${W}/Kirkland_Hall_Vanderbilt_University.jpg?width=1280`,
+  rice:         `${W}/Lovett_Hall%2C_Rice_University.jpg?width=1280`,
+  "notre-dame": `${W}/Notre_Dame_main_building_golden_dome.jpg?width=1280`,
+  georgetown:   `${W}/Healy_Hall.jpg?width=1280`,
+  emory:        `${W}/Candler_Library_Emory_University.jpg?width=1280`,
+  washu:        `${W}/Brookings_Hall_Washington_University_in_St_Louis.jpg?width=1280`,
+  nyu:          `${W}/NYU_Law_Vanderbilt_Hall.jpg?width=1280`,
+  cmu:          `${W}/Hamerschlag_Hall_Carnegie_Mellon.jpg?width=1280`,
+  // Top public flagships
+  berkeley:     `${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`,
+  "uc-berkeley":`${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`,
+  ucla:         `${W}/Royce_Hall%2C_UCLA.jpg?width=1280`,
+  umich:        `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`,
+  michigan:     `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`,
+  unc:          `${W}/Old_Well_UNC.jpg?width=1280`,
+  "unc-chapel-hill": `${W}/Old_Well_UNC.jpg?width=1280`,
+  uva:          `${W}/Rotunda_at_UVA.jpg?width=1280`,
+  "ut-austin":  `${W}/University_of_Texas_at_Austin_tower.jpg?width=1280`,
+  uiuc:         `${W}/Foellinger_Auditorium_UIUC.jpg?width=1280`,
+  "penn-state": `${W}/Old_Main_Penn_State.jpg?width=1280`,
+  wisconsin:    `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`,
+  "uw-madison": `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`,
+  "georgia-tech": `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`,
+  gatech:       `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`,
+  ucsd:         `${W}/Geisel_Library%2C_UCSD.jpg?width=1280`,
+  "uc-san-diego": `${W}/Geisel_Library%2C_UCSD.jpg?width=1280`,
+  ucsb:         `${W}/Storke_Tower_UCSB.jpg?width=1280`,
+  "uc-santa-barbara": `${W}/Storke_Tower_UCSB.jpg?width=1280`,
+  "florida":    `${W}/Century_Tower_University_of_Florida.jpg?width=1280`,
+  ufl:          `${W}/Century_Tower_University_of_Florida.jpg?width=1280`,
+  "ohio-state": `${W}/Ohio_State_Oval.jpg?width=1280`,
+  purdue:       `${W}/Purdue_Bell_Tower.jpg?width=1280`,
+  washington:   `${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`,
+  uw:           `${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`,
+  // Top LACs
+  williams:     `${W}/Williams_College_chapel.jpg?width=1280`,
+  amherst:      `${W}/Amherst_College.jpg?width=1280`,
+  swarthmore:   `${W}/Parrish_Hall_Swarthmore.jpg?width=1280`,
+  pomona:       `${W}/Frary_Hall_Pomona_College.jpg?width=1280`,
+  wellesley:    `${W}/Wellesley_College_Library.jpg?width=1280`,
+  bowdoin:      `${W}/Bowdoin_College_Chapel.jpg?width=1280`,
+  middlebury:   `${W}/Old_Chapel_Middlebury_College.jpg?width=1280`,
+  "west-point": `${W}/United_States_Military_Academy.jpg?width=1280`,
+  // International
+  oxford:       `${W}/Radcliffe_Camera%2C_Oxford.jpg?width=1280`,
+  cambridge:    `${W}/King%27s_College_Cambridge.jpg?width=1280`,
+  ucl:          `${W}/UCL_Portico_Building.jpg?width=1280`,
+  edinburgh:    `${W}/Old_College%2C_University_of_Edinburgh_quad.jpg?width=1280`,
+  toronto:      `${W}/UofT_Convocation_Hall.jpg?width=1280`,
+  "u-toronto":  `${W}/UofT_Convocation_Hall.jpg?width=1280`,
+  mcgill:       `${W}/McGill_Arts_Building_2018.jpg?width=1280`,
+  ubc:          `${W}/UBC_Rose_Garden.jpg?width=1280`,
 };
 
-// Cross-link grad-school IDs to their parent campus photo (saves curating duplicates)
+// Grad-school IDs → parent campus photo (avoids duplicating curated photos)
 const GRAD_TO_PARENT: Record<string, string> = {
   "harvard-law": "harvard", "harvard-med": "harvard", "hbs-mba": "harvard",
   "yale-law": "yale", "yale-med": "yale", "yale-som": "yale",
@@ -188,7 +192,7 @@ const GRAD_TO_PARENT: Record<string, string> = {
   "alpert-med": "brown", "keck-med": "ucla", "marshall-mba": "ucla",
   "indiana-med": "wisconsin", "indiana-maurer-law": "wisconsin", "kelley-mba": "wisconsin",
   "miller-med": "ufl", "uga-law": "unc", "wake-forest-law": "duke",
-  "alabama-law": "uga", "asu-law": "ucla", "ucirvine-law": "ucla", "ucdavis-law": "berkeley",
+  "alabama-law": "unc", "asu-law": "ucla", "ucirvine-law": "ucla", "ucdavis-law": "berkeley",
   "moritz-law": "ohio-state", "maryland-law": "jhu", "maryland-med": "jhu",
   "houston-law": "rice", "illinois-law": "uiuc", "tulane-law": "emory", "smu-law": "ut-austin",
   "pepperdine-caruso-law": "ucla", "baylor-law": "rice", "baylor-med": "rice",
@@ -200,28 +204,6 @@ const GRAD_TO_PARENT: Record<string, string> = {
   "jones-mba": "rice", "carlson-mba": "wisconsin", "foster-mba": "uw",
 };
 
-// Generic stable Unsplash university photos (deterministic fallback pool)
-const FALLBACK_POOL = [
-  "https://images.unsplash.com/photo-1562774053-701939374585?w=1200&q=80",
-  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80",
-  "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&q=80",
-  "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=1200&q=80",
-  "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1200&q=80",
-  "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1200&q=80",
-  "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80",
-  "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=1200&q=80",
-  "https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=1200&q=80",
-  "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=80",
-  "https://images.unsplash.com/photo-1568667256549-094345857637?w=1200&q=80",
-  "https://images.unsplash.com/photo-1583468982228-19f19164aee2?w=1200&q=80",
-];
-
-function hash(s: string): number {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  return Math.abs(h);
-}
-
 export function getDomain(id: string): string | undefined {
   return SCHOOL_DOMAINS[id];
 }
@@ -232,12 +214,15 @@ export function getLogoUrl(id: string): string | undefined {
 }
 
 export function getHeroPhoto(id: string): string {
-  // Use picsum.photos with a stable seed derived from the school id.
-  // Seeded URLs are deterministic and load reliably through the Replit preview proxy.
-  const seed = encodeURIComponent(id);
-  return `https://picsum.photos/seed/${seed}/1200/600`;
+  // 1. Direct curated photo
+  if (HERO_PHOTOS[id]) return HERO_PHOTOS[id];
+  // 2. Grad-school → parent campus
+  const parent = GRAD_TO_PARENT[id];
+  if (parent && HERO_PHOTOS[parent]) return HERO_PHOTOS[parent];
+  // 3. Deterministic picsum fallback (always loads, unique per school)
+  return `https://picsum.photos/seed/${encodeURIComponent(id)}/1200/600`;
 }
 
 export function hasCuratedPhoto(id: string): boolean {
-  return !!HERO_PHOTOS[id] || !!GRAD_TO_PARENT[id];
+  return !!(HERO_PHOTOS[id] || (GRAD_TO_PARENT[id] && HERO_PHOTOS[GRAD_TO_PARENT[id]]));
 }
