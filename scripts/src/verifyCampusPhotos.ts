@@ -55,15 +55,15 @@ const UA = "ExplorisityPhotoVerifier/1.0 (https://explorisity.app; ops@explorisi
 async function check(url: string, attempt = 0): Promise<{ ok: boolean; status: number }> {
   try {
     const res = await fetch(url, {
-      method: "HEAD",
-      headers: { "User-Agent": UA, "Accept": "image/*" },
+      method: "GET",
+      headers: { "User-Agent": UA, Range: "bytes=0-127", Accept: "image/*" },
       redirect: "follow",
     });
     if (res.status === 429 && attempt < 3) {
       await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
       return check(url, attempt + 1);
     }
-    return { ok: res.ok, status: res.status };
+    return { ok: res.ok || res.status === 206, status: res.status };
   } catch {
     return { ok: false, status: 0 };
   }
@@ -83,9 +83,8 @@ async function main() {
   console.log(`Checking ${urls.length} unique URLs (from ${entries.length} references)…\n`);
 
   const broken: { url: string; status: number; owners: string[] }[] = [];
-  // Concurrency 3 with stagger — descriptive UA + retries handle Wikimedia's
-  // 429 rate-limit; pure serial is too slow for ~150 URLs.
-  const CONC = 3;
+  // Concurrency 2 with retries keeps Wikimedia happy and avoids false 404s.
+  const CONC = 2;
   let i = 0;
   async function worker() {
     while (i < urls.length) {
