@@ -1,5 +1,4 @@
 import { useParams, Link } from "wouter";
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { universities } from "@/data/universities";
 import {
@@ -10,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import RadarChart from "@/components/RadarChart";
 import { useFollows } from "@/lib/follows";
 import SchoolLogo from "@/components/SchoolLogo";
-import { getHeroPhoto } from "@/lib/schoolPhotos";
+import { getHeroPhotos } from "@/lib/schoolPhotos";
+import CampusCarousel from "@/components/CampusCarousel";
 
 function FollowButton({ id }: { id: string }) {
   const { isFollowing, toggle } = useFollows();
@@ -104,10 +104,7 @@ export default function UniversityPage() {
         dem = uni.demographics, c = uni.campus, sl = uni.studentLife,
         at = uni.athletics, oc = uni.outcomes;
 
-  const [photoBannerFailed, setPhotoBannerFailed] = useState(false);
-  const heroBannerSrc = photoBannerFailed
-    ? `https://picsum.photos/seed/${encodeURIComponent(uni.id)}/1200/400`
-    : getHeroPhoto(uni.id);
+  const heroPhotos = getHeroPhotos(uni.id);
 
   return (
     <div className="min-h-screen px-4 py-10 max-w-7xl mx-auto">
@@ -116,15 +113,12 @@ export default function UniversityPage() {
       </Link>
 
       {/* CAMPUS PHOTO BANNER */}
-      <div className="relative rounded-3xl overflow-hidden mb-4 h-52 md:h-64 border border-border">
-        <img
-          src={heroBannerSrc}
-          alt={`${uni.name} campus`}
-          className="w-full h-full object-cover"
-          onError={() => setPhotoBannerFailed(true)}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/60" />
-      </div>
+      <CampusCarousel
+        images={heroPhotos}
+        alt={`${uni.name} campus`}
+        overlay="full"
+        className="rounded-3xl mb-4 h-52 md:h-64 border border-border"
+      />
 
       {/* HERO */}
       <div className="relative rounded-3xl border border-border bg-card overflow-hidden mb-6 p-8">

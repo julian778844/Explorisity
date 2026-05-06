@@ -183,7 +183,7 @@ export default function Nav() {
               )}
 
               <div className="mt-6 px-3 py-3 rounded-xl bg-muted/40 text-xs text-muted-foreground">
-                Got feedback? Email us at <a href="mailto:xjuju2k22@gmail.com" className="text-primary hover:underline">xjuju2k22@gmail.com</a>
+                Got feedback? Email us at <a href="mailto:findyournext4@gmail.com" className="text-primary hover:underline">findyournext4@gmail.com</a>
               </div>
             </div>
           </aside>
