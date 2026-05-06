@@ -22,18 +22,19 @@ type Props<T extends Row> = {
   defaultSortKey?: string;
   searchKeys?: (keyof T)[];
   filters?: { label: string; key: string; options: { value: string; label: string }[]; getValue: (row: T) => string }[];
+  defaultFilters?: Record<string, string>;
   schoolType: SchoolType;
   rowHref?: (row: T) => string;
 };
 
 export default function RankingsTable<T extends Row>(
-  { rows, columns, defaultSortKey, searchKeys = ["name" as keyof T], filters = [], schoolType, rowHref }: Props<T>
+  { rows, columns, defaultSortKey, searchKeys = ["name" as keyof T], filters = [], defaultFilters = {}, schoolType, rowHref }: Props<T>
 ) {
   const { isFollowing, toggle } = useFollows();
   const [sortKey, setSortKey] = useState<string>(defaultSortKey ?? "rank");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [query, setQuery] = useState("");
-  const [filterValues, setFilterValues] = useState<Record<string, string>>({});
+  const [filterValues, setFilterValues] = useState<Record<string, string>>(defaultFilters);
 
   const handleSort = (key: string) => {
     if (sortKey === key) setSortDir((d) => (d === "asc" ? "desc" : "asc"));

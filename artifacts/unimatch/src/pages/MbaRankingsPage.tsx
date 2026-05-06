@@ -28,7 +28,7 @@ export default function MbaRankingsPage() {
         <div>
           <h1 className="text-4xl font-black tracking-tight mb-1">MBA Program Rankings</h1>
           <p className="text-muted-foreground max-w-2xl">
-            {mbaPrograms.length} elite MBA programs across 4 regions. Compare GMAT medians, post-MBA salaries, and industry placement (consulting / finance / tech). Ranks are within each market — US programs use the US ranking, European/Asian/Canadian programs use their regional ranking.
+            {mbaPrograms.length} elite MBA programs across 4 regions. US schools shown by default — switch the region filter to compare global MBA programs. Ranks follow US News (US) and Financial Times (international) ordering.
           </p>
         </div>
       </div>
@@ -53,6 +53,7 @@ export default function MbaRankingsPage() {
         defaultSortKey="rank"
         searchKeys={["name", "school"]}
         schoolType="mba"
+        defaultFilters={{ region: "US" }}
         filters={[
           {
             label: "Regions",

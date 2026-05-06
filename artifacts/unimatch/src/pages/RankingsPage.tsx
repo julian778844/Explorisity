@@ -34,13 +34,24 @@ function getValue(uni: typeof universities[0], key: SortKey): number {
 
 export default function RankingsPage() {
   const [sortKey, setSortKey] = useState<SortKey>("prestigeScore");
-  const [filterType, setFilterType] = useState<string>("All");
+  // Default to US-only — international schools surface only when the user opts in
+  const [filterType, setFilterType] = useState<string>("US");
 
-  const types = ["All", "Private", "Public", "International"];
+  const types: { value: string; label: string }[] = [
+    { value: "US", label: "US Only" },
+    { value: "Private", label: "Private" },
+    { value: "Public", label: "Public" },
+    { value: "International", label: "International" },
+    { value: "All", label: "All (incl. International)" },
+  ];
 
   const sorted = useMemo(() => {
     return [...universities]
-      .filter(u => filterType === "All" || u.type === filterType)
+      .filter(u => {
+        if (filterType === "All") return true;
+        if (filterType === "US") return u.type !== "International";
+        return u.type === filterType;
+      })
       .sort((a, b) => {
         // Selectivity: lower acceptance rate ranks first
         if (sortKey === "acceptanceRate") {
@@ -110,15 +121,15 @@ export default function RankingsPage() {
         <div className="flex gap-2">
           {types.map(t => (
             <button
-              key={t}
-              onClick={() => setFilterType(t)}
+              key={t.value}
+              onClick={() => setFilterType(t.value)}
               className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
-                filterType === t
+                filterType === t.value
                   ? "bg-accent/20 text-foreground border-accent/50"
                   : "bg-card text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground"
               }`}
             >
-              {t}
+              {t.label}
             </button>
           ))}
         </div>

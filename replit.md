@@ -45,6 +45,8 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 - Light theme is the only theme. Buttons sitting on `bg-primary` use `text-primary-foreground` (white) for contrast.
 - Wouter `base` lets the app live under `/unimatch` without code knowing.
 - **Rankings use computed `prestigeScore` and `valueScore`** for undergrad (selectivity 30% / salary 20% / research 20% / tier 20% / employment 10% for prestige; salary-to-cost 40% / employment 20% / affordability 20% / tier floor 20% for value).
+- **US-only by default**: undergrad rankings default to `filterType: "US"` (everything except `type === "International"`); MBA rankings pass `defaultFilters={{ region: "US" }}` to RankingsTable. International schools surface only when the user explicitly opts in. International MBA programs are renumbered to ranks 46–62 so the global rank list has no duplicates (US 1–45 follows US News, international 46+ follows Financial Times order).
+- **Logo fallback chain (SchoolLogo)** tries each source until one loads, then falls back to a colored monogram: `LOGO_OVERRIDES` (Wikipedia thumbnail) → `logo.clearbit.com/{domain}` → `google.com/s2/favicons?domain={domain}&sz=128` → monogram. The Google Favicon CDN catches schools where Clearbit/Wikipedia is blocked or 404s.
 
 ## Product
 

@@ -15,54 +15,38 @@ const ROUND: Record<NonNullable<Props["rounded"]>, string> = {
 };
 
 export default function SchoolLogo({ id, name, color = "#7C3AED", size = 32, rounded = "lg", className = "" }: Props) {
-  const primaryUrl = getLogoUrl(id);
+  // Build a deterministic fallback chain. Try each URL in order; on error advance.
+  const overrideUrl = getLogoUrl(id);
+  const isOverride = overrideUrl && !overrideUrl.startsWith("https://logo.clearbit.com/");
   const domain = getDomain(id);
-  const clearbitUrl = domain ? `https://logo.clearbit.com/${domain}` : undefined;
+  const sources: string[] = [];
+  if (isOverride && overrideUrl) sources.push(overrideUrl);
+  if (domain) {
+    sources.push(`https://logo.clearbit.com/${domain}`);
+    // Google's favicon CDN is the most reliable third fallback (rarely blocked, always returns
+    // *something* — even for tiny .edu sites — and the high-res 128px size renders cleanly).
+    sources.push(`https://www.google.com/s2/favicons?domain=${domain}&sz=128`);
+  }
 
-  const [failedPrimary, setFailedPrimary] = useState(false);
-  const [failedClearbit, setFailedClearbit] = useState(false);
-
+  const [idx, setIdx] = useState(0);
   const initial = (name || "?").trim().charAt(0).toUpperCase();
   const dim = { width: size, height: size };
 
-  const isClearbitPrimary = primaryUrl?.startsWith("https://logo.clearbit.com/");
-
-  const showPrimary = primaryUrl && !failedPrimary;
-  const showClearbitFallback = !showPrimary && !isClearbitPrimary && clearbitUrl && !failedClearbit;
-
-  if (showPrimary) {
+  if (idx < sources.length) {
     return (
       <div
         className={`${ROUND[rounded]} flex-shrink-0 bg-white border border-border/60 overflow-hidden flex items-center justify-center ${className}`}
         style={dim}
       >
         <img
-          src={primaryUrl}
+          src={sources[idx]}
           alt={`${name} logo`}
           width={size}
           height={size}
           loading="lazy"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-contain p-1"
-          onError={() => setFailedPrimary(true)}
-        />
-      </div>
-    );
-  }
-
-  if (showClearbitFallback) {
-    return (
-      <div
-        className={`${ROUND[rounded]} flex-shrink-0 bg-white border border-border/60 overflow-hidden flex items-center justify-center ${className}`}
-        style={dim}
-      >
-        <img
-          src={clearbitUrl}
-          alt={`${name} logo`}
-          width={size}
-          height={size}
-          loading="lazy"
-          className="w-full h-full object-contain p-1"
-          onError={() => setFailedClearbit(true)}
+          onError={() => setIdx((i) => i + 1)}
         />
       </div>
     );
