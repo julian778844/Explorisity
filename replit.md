@@ -42,7 +42,9 @@ A premium university comparison platform — data-driven head-to-head comparison
 - Dashboard: saved schools, recent comparisons, quick actions
 
 ### Extended depth fields (synthesized in `build()`)
-Every university gets: `admissions`, `financial`, `academicLife`, `demographics`, `campus`, `studentLife`, `athletics`, `outcomes`, `programs`. Values derived **deterministically** from tier + id-hash + existing fields (so stable across renders). Realistic ranges per tier; public schools get demographic adjustments (more in-state, more Pell), international schools skip NCAA division. Optional Raw overrides supported: `founded`, `mascot`, `motto`, `conference`, `religious` — set on flagship entries when accuracy matters; otherwise hash-synthesized.
+Every university gets: `admissions`, `financial`, `academicLife`, `demographics`, `campus`, `studentLife`, `athletics`, `outcomes`, `programs`. Values derived **deterministically** from tier + id-hash + existing fields (so stable across renders). Realistic ranges per tier; public schools get demographic adjustments (more in-state, more Pell), international schools skip NCAA division. Optional Raw overrides supported: `founded`, `mascot`, `motto`, `conference`, `religious`.
+
+**59 famous schools have hand-verified `founded`, `mascot`, `motto`, `conference` (and `religious` where applicable)** set inline in `universities.ts` raw[]: all 8 Ivies, MIT/Stanford/Caltech/CMU/JHU, Duke/Northwestern/Vanderbilt/Rice/UChicago/WashU/Emory/Georgetown/NYU/Notre Dame, top public flagships (Berkeley/UCLA/Michigan/UNC/UVA-tier/UT Austin/UIUC/Penn State/Wisconsin/Georgia Tech + 3 UCs), top LACs (Williams/Amherst/Swarthmore/Pomona/Wellesley/Bowdoin/Middlebury/Harvey Mudd/Trinity-CT), service academies (West Point/Annapolis), Minerva, and 12 international (Oxford/Cambridge/Imperial/UCL/LSE/Edinburgh/Toronto/McGill/UBC/Melbourne/Sydney/ANU). All other ~1000 schools fall back to deterministic hash synthesis (defensible per-tier ranges, not real-world values).
 
 ## User preferences
 
