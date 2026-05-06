@@ -1,45 +1,56 @@
-# [Project name]
+# UniMatch
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium university comparison platform — data-driven head-to-head comparisons, rankings, trending matchups, AI picks, and student profiles.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/unimatch run dev` — run the frontend (port 22972)
+- No backend required — fully static, hardcoded data
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- React 18 + Vite, TypeScript, Wouter routing
+- Tailwind v4 (dark mode via `document.documentElement.classList.add("dark")` in main.tsx — NOT `@apply dark`)
+- Framer Motion animations, Recharts radar chart, shadcn/ui components
+- lucide-react icons
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/unimatch/src/data/universities.ts` — 20 universities with full data schema
+- `artifacts/unimatch/src/data/matchups.ts` — trending matchup definitions
+- `artifacts/unimatch/src/pages/` — 7 pages: Home, Compare, Rankings, Trending, University, AiPicks, Dashboard
+- `artifacts/unimatch/src/components/` — Nav, UniversitySelector, RadarChart, VoteWidget, MatchupCard, MetricBar, UniversityCard
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Pure frontend, no API calls — all data is hardcoded TypeScript objects
+- Tailwind v4 dark mode applied via JS class, not CSS `@apply dark` (which is invalid in v4)
+- Wouter used instead of React Router for lightweight routing with `base` path support
+- ComparePage reads `?a=` and `?b=` URL params so matchup cards can deep-link directly
+- AiPicks uses a local scoring function to rank universities by user-selected goal/priority/location
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Homepage: hero with quick-compare widget, trending matchups, top schools preview
+- Compare: head-to-head radar chart, metric bars (salary, tuition, ROI, etc.), strengths/weaknesses, vote widget
+- Rankings: sortable/filterable table of 20 universities by 7 criteria
+- Trending: live vote widget on hot matchup + 10 matchup cards
+- University Profile: full stats, score breakdown, career outcomes, alumni, campus life
+- AI Picks: 3-question wizard → personalized ranked school list
+- Dashboard: saved schools, recent comparisons, quick actions
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No AI-sounding phrasing in copy — keep it direct and data-forward
+- Dark mode only, premium/futuristic aesthetic
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Tailwind v4 does NOT support `@apply dark` inside `@layer base` — use JS instead
+- Port 22972 is assigned via workflow config; do not hard-code it in vite.config.ts
+- `@workspace/api-client-react` is in package.json but should NOT be used — no backend
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See `pnpm-workspace` skill for monorepo structure
+- See `react-vite` skill for Vite/React conventions
