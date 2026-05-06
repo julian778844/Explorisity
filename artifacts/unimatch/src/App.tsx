@@ -12,6 +12,11 @@ import TrendingPage from "@/pages/TrendingPage";
 import UniversityPage from "@/pages/UniversityPage";
 import AiPicksPage from "@/pages/AiPicksPage";
 import DashboardPage from "@/pages/DashboardPage";
+import LawRankingsPage from "@/pages/LawRankingsPage";
+import MbaRankingsPage from "@/pages/MbaRankingsPage";
+import MedRankingsPage from "@/pages/MedRankingsPage";
+import ContactPage from "@/pages/ContactPage";
+import ProfilePage from "@/pages/ProfilePage";
 
 const queryClient = new QueryClient();
 
@@ -21,9 +26,14 @@ function Router() {
       <Route path="/" component={HomePage} />
       <Route path="/compare" component={ComparePage} />
       <Route path="/rankings" component={RankingsPage} />
+      <Route path="/law" component={LawRankingsPage} />
+      <Route path="/med" component={MedRankingsPage} />
+      <Route path="/mba" component={MbaRankingsPage} />
       <Route path="/trending" component={TrendingPage} />
       <Route path="/university/:id" component={UniversityPage} />
       <Route path="/ai-picks" component={AiPicksPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/profile" component={ProfilePage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route component={NotFound} />
     </Switch>

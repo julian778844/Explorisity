@@ -1,6 +1,6 @@
-# UniMatch
+# Explorisity (formerly UniMatch)
 
-A premium university comparison platform — data-driven head-to-head comparisons, rankings, trending matchups, AI picks, and student profiles. 1000+ universities including a deep PA dataset (Catholic, PASSHE, Penn State branches).
+A premium college & graduate program discovery platform. Tagline: *Explore · Compare · Decide.* Includes 1000+ undergrad universities (PA-heavy: Catholic, PASSHE, Penn State branches), 60 top US law schools, 60 elite MBA programs (US + Europe + Asia + Canada), and 60 US medical schools. Local-only profiles + follow system (no backend).
 
 ## Run & Operate
 
@@ -19,8 +19,12 @@ A premium university comparison platform — data-driven head-to-head comparison
 - `artifacts/unimatch/src/data/universities.ts` — flagship universities (full schema) + `build()` that hydrates the lightweight `Raw` entries from `universitiesMore.ts`
 - `artifacts/unimatch/src/data/universitiesMore.ts` — 600+ raw university records (PA-heavy: PASSHE, Penn State branches, Catholic, etc.)
 - `artifacts/unimatch/src/data/matchups.ts` — trending matchup definitions
-- `artifacts/unimatch/src/pages/` — 7 pages: Home, Compare, Rankings, Trending, University, AiPicks, Dashboard
-- `artifacts/unimatch/src/components/` — Nav, UniversitySelector, RadarChart, VoteWidget, MatchupCard, MetricBar, UniversityCard
+- `artifacts/unimatch/src/data/lawSchools.ts` — 60 US law schools (T14 + extended), real LSAT/GPA/bar/BigLaw data
+- `artifacts/unimatch/src/data/mbaPrograms.ts` — 60 MBA programs (M7 + extended US, plus INSEAD/LBS/HEC/Oxford/Cambridge/IMD/IIM/ISB/CEIBS/HKUST/NUS)
+- `artifacts/unimatch/src/data/medSchools.ts` — 60 US MD programs with MCAT, NIH funding $, match rate, primary care %
+- `artifacts/unimatch/src/lib/userStore.ts` — localStorage-backed profile + followed schools/users with custom-event sync; `SUGGESTED_USERS` mock list
+- `artifacts/unimatch/src/pages/` — 12 pages: Home, Compare, Rankings, Trending, University, AiPicks, Dashboard, **LawRankings, MbaRankings, MedRankings, Profile, Contact**
+- `artifacts/unimatch/src/components/` — **Nav** (hamburger drawer + sign-in modal), **RankingsTable** (reusable sortable/filterable/searchable with follow heart), UniversitySelector, RadarChart, VoteWidget, MatchupCard, MetricBar, UniversityCard
 
 ## Architecture decisions
 
@@ -33,11 +37,19 @@ A premium university comparison platform — data-driven head-to-head comparison
 
 ## Product
 
+- **Nav**: hamburger drawer (3-bar menu) on the left opens a left-side panel with grouped links (Browse / Rankings / Discover / About) and Sign In / Sign Out. Brand: **Explorisity** logo (Compass icon, violet→fuchsia→cyan gradient).
+- **Sign in**: username-only modal — no password, no backend. Profile stored in localStorage.
+- **Profile** (`/profile`): edit display name, bio, email, avatar color (8 swatches). Lists followed schools (across all 4 datasets — undergrad/law/MBA/med) and lets you follow 8 mock community users (`SUGGESTED_USERS`). Sign-out clears local profile.
+- **Follow system**: heart button on every undergrad profile hero + every law/MBA/med ranking row. Pure-localStorage, per-browser. Custom event `explorisity:store` keeps multiple components in sync.
+- **Contact** (`/contact`): mailto card pointing to `xjuju2k22@gmail.com` + 3 channel cards (general / bugs / features).
 - Homepage: hero with quick-compare widget, trending matchups, top schools preview
-- Compare: **Verdict banner picks a clear winner** with margin + 4 weighted reasons (selectivity, salary, value, satisfaction, research, employment, faculty access, grad rate); winner picked from composite of prestige 30% + value 25% + satisfaction 20% + preference 15% + employment 10%. Then radar, metric bars, strengths/weaknesses, vote widget.
-- Rankings: sortable/filterable table by 7 criteria, default `prestigeScore` desc
+- Compare: Verdict banner picks a winner with margin + 4 weighted reasons; winner from composite (prestige 30% + value 25% + satisfaction 20% + preference 15% + employment 10%). Radar, metric bars, strengths/weaknesses, vote widget.
+- **Undergrad Rankings** (`/rankings`): sortable/filterable table by 7 criteria, default `prestigeScore` desc
+- **Law School Rankings** (`/law`): 60 schools, columns for LSAT/GPA/accept/tuition/bar/BigLaw/clerkship/salary; tier filter (T14 / 15-25 / 26+)
+- **Med School Rankings** (`/med`): 60 schools, columns for MCAT/GPA/accept/tuition/match/primary-care/NIH$/focus; filter by focus (Research / Primary Care / Balanced) + tier
+- **MBA Program Rankings** (`/mba`): 60 programs, columns for GMAT/GPA/work-exp/accept/tuition/salary/signing/consulting/finance/tech/intl%; filter by region (US/Europe/Asia/Canada) + tier
 - Trending: live vote widget on hot matchup + 10 matchup cards
-- **University Profile (deep)**: hero, Quick Facts strip, Admissions Profile (SAT/ACT/GPA/yield/EA/ED), Financial Aid (net price, % aid, Pell, debt, meets-full-need), Notable Programs cards, Academic Life (ratio, class size, grad/retention rates), Research+Internships, Career Outcomes (10-yr salary, top employers/markets/grad schools), Demographics, Student Life, Athletics (division/conference/titles), Campus & Lifestyle, Strengths/Weaknesses, Alumni, Score radar
+- **University Profile (deep)**: hero (with Follow School button), Quick Facts strip, Admissions Profile, Financial Aid, Notable Programs, Academic Life, Research+Internships, Career Outcomes, Demographics, Student Life, Athletics, Campus & Lifestyle, Strengths/Weaknesses, Alumni, Score radar
 - AI Picks: 3-question wizard → personalized ranked school list
 - Dashboard: saved schools, recent comparisons, quick actions
 

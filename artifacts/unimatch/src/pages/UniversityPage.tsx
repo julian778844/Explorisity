@@ -7,6 +7,22 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import RadarChart from "@/components/RadarChart";
+import { useFollowedSchools } from "@/lib/userStore";
+
+function FollowButton({ id }: { id: string }) {
+  const { isFollowing, toggle } = useFollowedSchools();
+  const following = isFollowing(id);
+  return (
+    <button
+      onClick={() => toggle(id)}
+      className={`inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${following ? "bg-primary/10 text-primary border border-primary/30" : "bg-primary text-primary-foreground hover-elevate shadow-md"}`}
+      data-testid={`button-follow-${id}`}
+    >
+      <Heart className={`w-4 h-4 ${following ? "fill-current" : ""}`} />
+      {following ? "Following" : "Follow School"}
+    </button>
+  );
+}
 
 function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
@@ -117,6 +133,7 @@ export default function UniversityPage() {
                   <Badge key={cc} variant="secondary" className="bg-muted/50 text-xs">{cc}</Badge>
                 ))}
               </div>
+              <FollowButton id={uni.id} />
             </div>
 
             <div className="flex flex-col gap-3 min-w-[200px]">
