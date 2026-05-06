@@ -50,6 +50,7 @@ export default function LawRankingsPage() {
         columns={columns}
         defaultSortKey="rank"
         searchKeys={["name", "school"]}
+        schoolType="law"
         filters={[
           {
             label: "Tiers",

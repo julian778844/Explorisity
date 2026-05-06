@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { universities } from "@/data/universities";
 import { TrendingUp, Award, DollarSign, Microscope, Users, ArrowUpDown, Gem } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import SchoolLogo from "@/components/SchoolLogo";
 
 type SortKey =
   | "prestigeScore"
@@ -141,7 +142,7 @@ export default function RankingsPage() {
                 {i + 1}
               </div>
 
-              <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: uni.color }} />
+              <SchoolLogo id={uni.id} name={uni.name} color={uni.color} size={44} rounded="lg" />
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 flex-wrap">

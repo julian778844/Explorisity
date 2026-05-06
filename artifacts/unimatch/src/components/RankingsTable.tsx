@@ -1,7 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowUpDown, ArrowUp, ArrowDown, Heart, Search } from "lucide-react";
-import { useFollowedSchools } from "@/lib/userStore";
+import { useFollows, type SchoolType } from "@/lib/follows";
+import SchoolLogo from "@/components/SchoolLogo";
 
 export type Column<T> = {
   key: keyof T | string;
@@ -12,18 +14,22 @@ export type Column<T> = {
   className?: string;
 };
 
-type Props<T extends { id: string; name: string; loc: string; color: string; rank: number }> = {
+type Row = { id: string; name: string; loc: string; color: string; rank: number };
+
+type Props<T extends Row> = {
   rows: T[];
   columns: Column<T>[];
   defaultSortKey?: string;
   searchKeys?: (keyof T)[];
   filters?: { label: string; key: string; options: { value: string; label: string }[]; getValue: (row: T) => string }[];
+  schoolType: SchoolType;
+  rowHref?: (row: T) => string;
 };
 
-export default function RankingsTable<T extends { id: string; name: string; loc: string; color: string; rank: number }>(
-  { rows, columns, defaultSortKey, searchKeys = ["name" as keyof T], filters = [] }: Props<T>
+export default function RankingsTable<T extends Row>(
+  { rows, columns, defaultSortKey, searchKeys = ["name" as keyof T], filters = [], schoolType, rowHref }: Props<T>
 ) {
-  const { isFollowing, toggle } = useFollowedSchools();
+  const { isFollowing, toggle } = useFollows();
   const [sortKey, setSortKey] = useState<string>(defaultSortKey ?? "rank");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [query, setQuery] = useState("");
@@ -61,6 +67,11 @@ export default function RankingsTable<T extends { id: string; name: string; loc:
     });
   }, [rows, query, sortKey, sortDir, filters, filterValues, columns, searchKeys]);
 
+  const hrefFor = (row: T) =>
+    rowHref ? rowHref(row) : schoolType === "undergrad" ? `/university/${row.id}` : `/school/${schoolType}/${row.id}`;
+
+  const stopFollowProp = (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
+
   return (
     <div>
       <div className="flex flex-col md:flex-row gap-3 mb-4">
@@ -88,7 +99,7 @@ export default function RankingsTable<T extends { id: string; name: string; loc:
         ))}
       </div>
 
-      <div className="text-xs text-muted-foreground mb-3">{filteredSorted.length} programs</div>
+      <div className="text-xs text-muted-foreground mb-3">{filteredSorted.length} programs · Click any row for the full profile</div>
 
       <div className="overflow-x-auto rounded-2xl border border-border bg-card">
         <table className="w-full text-sm">
@@ -117,24 +128,44 @@ export default function RankingsTable<T extends { id: string; name: string; loc:
           </thead>
           <tbody>
             {filteredSorted.map((row, i) => {
-              const followed = isFollowing(row.id);
+              const followed = isFollowing(schoolType, row.id);
+              const href = hrefFor(row);
               return (
                 <motion.tr
                   key={row.id}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: Math.min(i * 0.01, 0.4) }}
-                  className="border-b border-border/40 hover:bg-muted/30 transition-colors"
+                  className="border-b border-border/40 hover:bg-muted/30 transition-colors group cursor-pointer focus-within:bg-muted/50 outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                  tabIndex={0}
+                  role="link"
+                  aria-label={`Open ${row.name} profile`}
+                  onClick={() => { window.location.assign(href); }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      window.location.assign(href);
+                    }
+                  }}
+                  onMouseDown={(e) => {
+                    // middle-click → open in new tab
+                    if (e.button === 1) {
+                      e.preventDefault();
+                      window.open(href, "_blank", "noopener");
+                    }
+                  }}
                 >
-                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">#{row.rank}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                    <Link href={href} onClick={(e) => e.stopPropagation()} className="hover:underline">#{row.rank}</Link>
+                  </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-3 min-w-[240px]">
-                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: row.color }} />
+                    <Link href={href} onClick={(e) => e.stopPropagation()} className="flex items-center gap-3 min-w-[260px] group/name">
+                      <SchoolLogo id={row.id} name={row.name} color={row.color} size={36} rounded="lg" />
                       <div className="min-w-0">
-                        <div className="font-bold truncate">{row.name}</div>
+                        <div className="font-bold truncate group-hover/name:text-primary transition-colors">{row.name}</div>
                         <div className="text-xs text-muted-foreground truncate">{row.loc}</div>
                       </div>
-                    </div>
+                    </Link>
                   </td>
                   {columns.map((c) => {
                     const content = c.format ? c.format(row) : (row as unknown as Record<string, unknown>)[String(c.key)];
@@ -146,7 +177,7 @@ export default function RankingsTable<T extends { id: string; name: string; loc:
                   })}
                   <td className="px-4 py-3">
                     <button
-                      onClick={() => toggle(row.id)}
+                      onClick={(e) => { stopFollowProp(e); toggle(schoolType, row.id); }}
                       className={`p-2 rounded-lg transition-all ${followed ? "text-primary bg-primary/10" : "text-muted-foreground hover:text-primary hover:bg-primary/10"}`}
                       aria-label={followed ? "Unfollow" : "Follow"}
                       data-testid={`follow-${row.id}`}

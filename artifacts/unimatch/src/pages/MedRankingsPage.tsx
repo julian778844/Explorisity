@@ -52,6 +52,7 @@ export default function MedRankingsPage() {
         columns={columns}
         defaultSortKey="rank"
         searchKeys={["name", "school"]}
+        schoolType="med"
         filters={[
           {
             label: "Focus",

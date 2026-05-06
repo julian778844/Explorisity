@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Nav from "@/components/Nav";
+import { AuthProvider } from "@/lib/auth";
 
 import HomePage from "@/pages/HomePage";
 import ComparePage from "@/pages/ComparePage";
@@ -15,10 +16,14 @@ import DashboardPage from "@/pages/DashboardPage";
 import LawRankingsPage from "@/pages/LawRankingsPage";
 import MbaRankingsPage from "@/pages/MbaRankingsPage";
 import MedRankingsPage from "@/pages/MedRankingsPage";
+import TradeRankingsPage from "@/pages/TradeRankingsPage";
+import SchoolProfilePage from "@/pages/SchoolProfilePage";
 import ContactPage from "@/pages/ContactPage";
 import ProfilePage from "@/pages/ProfilePage";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
+});
 
 function Router() {
   return (
@@ -29,8 +34,10 @@ function Router() {
       <Route path="/law" component={LawRankingsPage} />
       <Route path="/med" component={MedRankingsPage} />
       <Route path="/mba" component={MbaRankingsPage} />
+      <Route path="/trade" component={TradeRankingsPage} />
       <Route path="/trending" component={TrendingPage} />
       <Route path="/university/:id" component={UniversityPage} />
+      <Route path="/school/:type/:id" component={SchoolProfilePage} />
       <Route path="/ai-picks" component={AiPicksPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/profile" component={ProfilePage} />
@@ -45,13 +52,15 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <div className="min-h-[100dvh] bg-background text-foreground flex flex-col relative overflow-x-hidden selection:bg-primary/30">
-            <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
-            <Nav />
-            <main className="flex-1 relative z-10 w-full">
-              <Router />
-            </main>
-          </div>
+          <AuthProvider>
+            <div className="min-h-[100dvh] bg-background text-foreground flex flex-col relative overflow-x-hidden selection:bg-primary/30">
+              <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
+              <Nav />
+              <main className="flex-1 relative z-10 w-full">
+                <Router />
+              </main>
+            </div>
+          </AuthProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

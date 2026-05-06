@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, Compass, Scale, Stethoscope, Briefcase, GraduationCap, Mail, LogIn, LogOut, User, X } from "lucide-react";
+import { Menu, Compass, Scale, Stethoscope, Briefcase, GraduationCap, Mail, LogIn, LogOut, User, X, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useProfile, makeProfileFromUsername } from "@/lib/userStore";
+import { useAuth } from "@/lib/auth";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Compass, group: "Browse" },
@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/law", label: "Law School Rankings", icon: Scale, group: "Rankings" },
   { href: "/med", label: "Med School Rankings", icon: Stethoscope, group: "Rankings" },
   { href: "/mba", label: "MBA Program Rankings", icon: Briefcase, group: "Rankings" },
+  { href: "/trade", label: "Trade & Technical", icon: Wrench, group: "Rankings" },
   { href: "/trending", label: "Trending Matchups", icon: Compass, group: "Discover" },
   { href: "/ai-picks", label: "AI Picks", icon: Compass, group: "Discover" },
   { href: "/contact", label: "Contact Us", icon: Mail, group: "About" },
@@ -19,40 +20,20 @@ const NAV_LINKS = [
 export default function Nav() {
   const [location, navigate] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [signInOpen, setSignInOpen] = useState(false);
-  const [signInName, setSignInName] = useState("");
-  const [profile, setProfile] = useProfile();
+  const { user, openSignIn, signOut } = useAuth();
 
-  // Close menu when route changes
   useEffect(() => { setMenuOpen(false); }, [location]);
 
-  // Lock body scroll + Escape-to-close when drawer or modal open
   useEffect(() => {
-    const anyOpen = menuOpen || signInOpen;
-    if (anyOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (signInOpen) setSignInOpen(false);
-        else if (menuOpen) setMenuOpen(false);
-      }
-    };
-    if (anyOpen) window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen, signInOpen]);
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [menuOpen]);
 
   const groups = Array.from(new Set(NAV_LINKS.map((l) => l.group)));
-
-  const handleSignIn = () => {
-    if (!signInName.trim()) return;
-    setProfile(makeProfileFromUsername(signInName));
-    setSignInName("");
-    setSignInOpen(false);
-    navigate("/profile");
-  };
 
   return (
     <>
@@ -86,7 +67,7 @@ export default function Nav() {
           </div>
 
           <div className="flex items-center gap-2">
-            {profile ? (
+            {user ? (
               <Link
                 href="/profile"
                 className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card hover-elevate transition-all"
@@ -94,15 +75,15 @@ export default function Nav() {
               >
                 <div
                   className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-black"
-                  style={{ backgroundColor: profile.avatarColor }}
+                  style={{ backgroundColor: user.avatarColor }}
                 >
-                  {profile.displayName.charAt(0).toUpperCase()}
+                  {user.displayName.charAt(0).toUpperCase()}
                 </div>
-                <span className="hidden sm:inline text-sm font-bold">{profile.displayName}</span>
+                <span className="hidden sm:inline text-sm font-bold">{user.displayName}</span>
               </Link>
             ) : (
               <button
-                onClick={() => setSignInOpen(true)}
+                onClick={() => openSignIn("signin")}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover-elevate transition-all"
                 data-testid="button-signin"
               >
@@ -114,7 +95,6 @@ export default function Nav() {
         </div>
       </nav>
 
-      {/* Drawer */}
       {menuOpen && (
         <>
           <div
@@ -148,20 +128,20 @@ export default function Nav() {
               </button>
             </div>
 
-            {profile && (
+            {user && (
               <Link
                 href="/profile"
                 className="flex items-center gap-3 p-4 mx-3 mt-3 rounded-xl bg-gradient-to-br from-primary/10 to-accent/5 border border-border/60 hover-elevate"
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black"
-                  style={{ backgroundColor: profile.avatarColor }}
+                  style={{ backgroundColor: user.avatarColor }}
                 >
-                  {profile.displayName.charAt(0).toUpperCase()}
+                  {user.displayName.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-bold text-sm truncate">{profile.displayName}</div>
-                  <div className="text-xs text-muted-foreground truncate">@{profile.username}</div>
+                  <div className="font-bold text-sm truncate">{user.displayName}</div>
+                  <div className="text-xs text-muted-foreground truncate">@{user.username}</div>
                 </div>
                 <User className="w-4 h-4 text-muted-foreground" />
               </Link>
@@ -194,14 +174,12 @@ export default function Nav() {
 
               <div className="border-t border-border my-3" />
 
-              {profile ? (
+              {user ? (
                 <button
-                  onClick={() => {
-                    if (confirm("Sign out and clear your local profile?")) {
-                      setProfile(null);
-                      setMenuOpen(false);
-                      navigate("/");
-                    }
+                  onClick={async () => {
+                    await signOut();
+                    setMenuOpen(false);
+                    navigate("/");
                   }}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-muted transition-all w-full"
                   data-testid="menu-signout"
@@ -210,7 +188,7 @@ export default function Nav() {
                 </button>
               ) : (
                 <button
-                  onClick={() => { setMenuOpen(false); setSignInOpen(true); }}
+                  onClick={() => { setMenuOpen(false); openSignIn("signin"); }}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-primary-foreground bg-primary w-full hover-elevate"
                   data-testid="menu-signin"
                 >
@@ -224,53 +202,6 @@ export default function Nav() {
             </div>
           </aside>
         </>
-      )}
-
-      {/* Sign-in modal */}
-      {signInOpen && (
-        <div
-          className="fixed inset-0 z-[80] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSignInOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="signin-title"
-            className="bg-card border border-border rounded-3xl p-8 max-w-sm w-full shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent text-primary-foreground mb-4 shadow-lg">
-              <LogIn className="w-7 h-7" />
-            </div>
-            <h2 id="signin-title" className="text-2xl font-black mb-1">Sign in to Explorisity</h2>
-            <p className="text-sm text-muted-foreground mb-5">Pick a username to follow schools, save comparisons, and connect with other students. No password required — your profile stays in your browser.</p>
-            <input
-              autoFocus
-              value={signInName}
-              onChange={(e) => setSignInName(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") handleSignIn(); if (e.key === "Escape") setSignInOpen(false); }}
-              placeholder="Username"
-              className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:outline-none text-sm mb-3"
-              data-testid="input-nav-signin-username"
-            />
-            <div className="flex gap-2">
-              <button
-                onClick={handleSignIn}
-                disabled={!signInName.trim()}
-                className="flex-1 py-3 rounded-xl bg-primary text-primary-foreground font-bold hover-elevate disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-                data-testid="button-nav-signin-submit"
-              >
-                Sign In
-              </button>
-              <button
-                onClick={() => setSignInOpen(false)}
-                className="px-5 py-3 rounded-xl bg-muted text-foreground font-bold hover-elevate"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
       )}
     </>
   );

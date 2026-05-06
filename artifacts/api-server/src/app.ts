@@ -37,7 +37,7 @@ if (!sessionSecret) {
 
 app.use(
   session({
-    store: new PgStore({ pool, createTableIfMissing: false, tableName: "user_sessions" }),
+    store: new PgStore({ pool, createTableIfMissing: true, tableName: "user_sessions" }),
     name: "explorisity.sid",
     secret: sessionSecret,
     resave: false,
@@ -51,6 +51,18 @@ app.use(
     },
   }),
 );
+
+// CSRF mitigation: require a non-simple custom header on all mutating requests.
+// Browsers cannot send custom headers on cross-origin form submissions without
+// triggering a CORS preflight (which our cors() will reject for unknown origins).
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+app.use("/api", (req, res, next) => {
+  if (SAFE_METHODS.has(req.method)) return next();
+  if (req.get("X-Requested-With") !== "explorisity") {
+    return res.status(403).json({ error: "Missing CSRF header" });
+  }
+  next();
+});
 
 app.use("/api", router);
 

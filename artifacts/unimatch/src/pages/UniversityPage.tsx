@@ -7,14 +7,14 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import RadarChart from "@/components/RadarChart";
-import { useFollowedSchools } from "@/lib/userStore";
+import { useFollows } from "@/lib/follows";
 
 function FollowButton({ id }: { id: string }) {
-  const { isFollowing, toggle } = useFollowedSchools();
-  const following = isFollowing(id);
+  const { isFollowing, toggle } = useFollows();
+  const following = isFollowing("undergrad", id);
   return (
     <button
-      onClick={() => toggle(id)}
+      onClick={() => toggle("undergrad", id)}
       className={`inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${following ? "bg-primary/10 text-primary border border-primary/30" : "bg-primary text-primary-foreground hover-elevate shadow-md"}`}
       data-testid={`button-follow-${id}`}
     >

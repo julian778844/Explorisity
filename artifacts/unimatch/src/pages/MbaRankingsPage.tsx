@@ -52,6 +52,7 @@ export default function MbaRankingsPage() {
         columns={columns}
         defaultSortKey="rank"
         searchKeys={["name", "school"]}
+        schoolType="mba"
         filters={[
           {
             label: "Regions",
