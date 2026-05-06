@@ -1,4 +1,5 @@
 /** Same as findCampusPhotos but only the last 6 schools. */
+export {};
 const UA = "ExplorisityPhotoVerifier/1.0 (https://explorisity.app; ops@explorisity.app)";
 const FP = "https://commons.wikimedia.org/wiki/Special:FilePath";
 const WANT = 3;
@@ -18,8 +19,8 @@ async function search(query: string, attempt = 0): Promise<string[]> {
   try {
     const r = await fetch(url, { headers: { "User-Agent": UA } });
     if (r.status === 429 && attempt < 4) { await sleep(1500 * (attempt + 1)); return search(query, attempt + 1); }
-    const j: any = await r.json();
-    return (j.query?.search ?? []).map((s: any) => String(s.title).replace(/^File:/, "").replace(/ /g, "_")).filter((t: string) => /\.(jpe?g|png)$/i.test(t));
+    const j = (await r.json()) as { query?: { search?: { title?: unknown }[] } };
+    return (j.query?.search ?? []).map((s) => String(s.title ?? "").replace(/^File:/, "").replace(/ /g, "_")).filter((t) => /\.(jpe?g|png)$/i.test(t));
   } catch { return []; }
 }
 const BAD = /seal|coat[_ ]?of[_ ]?arms|logo|portrait|map|diagram|book|signature|graph|chart|jersey|flag|recruit|head[_ ]?shot|profile[_ ]?photo|yearbook|football|basketball|baseball|cheerleader|mascot|protest|cake|food|menu|sketch|drawing|painting|woodcut|lithograph|coin|stamp|crest|bookplate|pdf$/i;

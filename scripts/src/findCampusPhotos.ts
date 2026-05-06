@@ -3,6 +3,7 @@
  * first, falls back to Commons search, verifies with GET+Range, returns the
  * first WANT working filenames per school. Outputs JSON to stdout.
  */
+export {};
 const UA =
   "ExplorisityPhotoVerifier/1.0 (https://explorisity.app; ops@explorisity.app)";
 const FP = "https://commons.wikimedia.org/wiki/Special:FilePath";
@@ -43,9 +44,9 @@ async function search(query: string, attempt = 0): Promise<string[]> {
       await sleep(1500 * (attempt + 1));
       return search(query, attempt + 1);
     }
-    const j: any = await r.json();
+    const j = (await r.json()) as { query?: { search?: { title?: unknown }[] } };
     return (j.query?.search ?? [])
-      .map((s: any) => String(s.title).replace(/^File:/, "").replace(/ /g, "_"))
+      .map((s) => String(s.title ?? "").replace(/^File:/, "").replace(/ /g, "_"))
       .filter((t: string) => /\.(jpe?g|png)$/i.test(t));
   } catch {
     return [];

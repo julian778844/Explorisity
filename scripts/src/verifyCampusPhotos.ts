@@ -58,13 +58,21 @@ async function check(url: string, attempt = 0): Promise<{ ok: boolean; status: n
       method: "GET",
       headers: { "User-Agent": UA, Range: "bytes=0-127", Accept: "image/*" },
       redirect: "follow",
+      signal: AbortSignal.timeout(15000),
     });
-    if (res.status === 429 && attempt < 3) {
-      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    if (res.status === 429 && attempt < 6) {
+      // Exponential backoff with jitter to be a polite citizen on Wikimedia.
+      const base = 2500 * Math.pow(1.7, attempt);
+      const jitter = Math.random() * 1500;
+      await new Promise((r) => setTimeout(r, base + jitter));
       return check(url, attempt + 1);
     }
     return { ok: res.ok || res.status === 206, status: res.status };
   } catch {
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 2000));
+      return check(url, attempt + 1);
+    }
     return { ok: false, status: 0 };
   }
 }
@@ -83,8 +91,10 @@ async function main() {
   console.log(`Checking ${urls.length} unique URLs (from ${entries.length} references)…\n`);
 
   const broken: { url: string; status: number; owners: string[] }[] = [];
-  // Concurrency 2 with retries keeps Wikimedia happy and avoids false 404s.
+  // Concurrency 2 + per-worker spacing + exponential backoff keeps Wikimedia
+  // happy and avoids false 429-as-404 results.
   const CONC = 2;
+  const PER_WORKER_SPACING_MS = 250;
   let i = 0;
   async function worker() {
     while (i < urls.length) {
@@ -93,7 +103,17 @@ async function main() {
       const r = await check(u);
       if (!r.ok) broken.push({ url: u, status: r.status, owners: byUrl.get(u)! });
       process.stdout.write(r.ok ? "." : "x");
+      await new Promise((r) => setTimeout(r, PER_WORKER_SPACING_MS));
     }
+  }
+  // Optional URL slice for split runs: VERIFY_SLICE="start:end" (zero-indexed).
+  const slice = process.env.VERIFY_SLICE;
+  if (slice) {
+    const [s, e] = slice.split(":").map(Number);
+    const sliced = urls.slice(s ?? 0, e ?? urls.length);
+    urls.length = 0;
+    urls.push(...sliced);
+    console.log(`(slice ${slice}: ${urls.length} URLs)`);
   }
   await Promise.all(Array.from({ length: CONC }, () => worker()));
   process.stdout.write("\n\n");

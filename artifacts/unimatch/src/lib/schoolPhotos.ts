@@ -344,7 +344,11 @@ export const HERO_PHOTOS: Record<string, HeroPhoto[]> = {
     { url: `${W}/Main_Building_at_the_University_of_Notre_Dame.jpg?width=1280`, caption: "Main Building" },
     { url: `${W}/Notre_Dame_Main_Building_II.jpg?width=1280`, caption: "Main Building" },
   ],
-  georgetown:   [{ url: `${W}/Healy_Hall.jpg?width=1280`, caption: "Healy Hall" }],
+  georgetown: [
+    { url: `${W}/Healy_Hall.jpg?width=1280`, caption: "Healy Hall" },
+    { url: `${W}/Healy_Hall_Georgetown.jpg?width=1280`, caption: "Healy Hall" },
+    { url: `${W}/Georgetown_University%2C_Washington%2C_D.C.4a11813v.jpg?width=1280`, caption: "Georgetown campus" },
+  ],
   emory: [
     { url: `${W}/Emory_Campus_Aerial_Image.jpg?width=1280`, caption: "Aerial view" },
     { url: `${W}/Plaque_on_The_Depot_at_Emory_University.jpg?width=1280`, caption: "The Depot" },
