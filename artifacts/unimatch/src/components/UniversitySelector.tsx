@@ -35,7 +35,7 @@ export default function UniversitySelector({ value, onChange, placeholder = "Sel
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between bg-black/40 border-white/10 hover:bg-black/60 hover:text-white"
+          className="w-full justify-between bg-card border-border hover:bg-muted hover:text-foreground"
         >
           {selectedUni ? (
             <div className="flex items-center gap-2">
@@ -51,7 +51,7 @@ export default function UniversitySelector({ value, onChange, placeholder = "Sel
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[300px] p-0 bg-card/95 backdrop-blur-xl border-white/10">
+      <PopoverContent className="w-[300px] p-0 bg-card/95 backdrop-blur-xl border-border">
         <Command className="bg-transparent">
           <CommandInput placeholder="Search university..." className="border-none focus:ring-0" />
           <CommandList>
@@ -65,7 +65,7 @@ export default function UniversitySelector({ value, onChange, placeholder = "Sel
                     onChange(uni.id);
                     setOpen(false);
                   }}
-                  className="cursor-pointer aria-selected:bg-white/5"
+                  className="cursor-pointer aria-selected:bg-muted/50"
                 >
                   <div 
                     className="w-2 h-2 rounded-full mr-2" 

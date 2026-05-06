@@ -43,7 +43,7 @@ export default function RankingsPage() {
     <div className="min-h-screen px-4 py-10 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-4xl font-black tracking-tight mb-2">Rankings</h1>
-        <p className="text-muted-foreground">Sort and filter 20+ universities by what matters to you.</p>
+        <p className="text-muted-foreground">Sort and filter {universities.length.toLocaleString()}+ universities by what matters to you.</p>
       </div>
 
       <div className="flex flex-wrap gap-4 mb-8">
@@ -56,8 +56,8 @@ export default function RankingsPage() {
                 onClick={() => setSortKey(opt.key)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   sortKey === opt.key
-                    ? "bg-primary text-white border-primary"
-                    : "bg-white/[0.03] text-muted-foreground border-white/10 hover:border-white/20 hover:text-white"
+                    ? "bg-primary text-primary-foreground border-primary shadow-md shadow-primary/20"
+                    : "bg-card text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -73,8 +73,8 @@ export default function RankingsPage() {
               onClick={() => setFilterType(t)}
               className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                 filterType === t
-                  ? "bg-accent/20 text-white border-accent/50"
-                  : "bg-white/[0.03] text-muted-foreground border-white/10 hover:border-white/20 hover:text-white"
+                  ? "bg-accent/20 text-foreground border-accent/50"
+                  : "bg-card text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground"
               }`}
             >
               {t}
@@ -93,7 +93,7 @@ export default function RankingsPage() {
           >
             <Link
               href={`/university/${uni.id}`}
-              className="group flex items-center gap-6 p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all"
+              className="group flex items-center gap-6 p-5 rounded-2xl border border-border/60 bg-card hover:bg-muted/60 hover:border-border transition-all"
             >
               <div className="text-3xl font-black font-mono w-12 text-center" style={{ color: uni.color }}>
                 {i + 1}
@@ -103,8 +103,8 @@ export default function RankingsPage() {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <span className="font-bold text-lg group-hover:text-white transition-colors">{uni.name}</span>
-                  <Badge variant="outline" className="border-white/10 text-xs text-muted-foreground hidden sm:inline-flex">{uni.type}</Badge>
+                  <span className="font-bold text-lg group-hover:text-foreground transition-colors">{uni.name}</span>
+                  <Badge variant="outline" className="border-border text-xs text-muted-foreground hidden sm:inline-flex">{uni.type}</Badge>
                 </div>
                 <div className="text-sm text-muted-foreground mt-0.5">{uni.location}</div>
               </div>

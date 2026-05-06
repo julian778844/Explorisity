@@ -683,7 +683,5 @@ const raw: Raw[] = [
   { id:"deakin", name:"Deakin University", short:"Deakin", loc:"Melbourne, Australia", cty:"Australia", rank:300, accept:75.0, tuition:29000, enroll:61000, tier:3, majors:["Business","Education","Health Sciences","CS"], color:"#009B77" },
 ];
 
-import { extraRaw } from './universitiesMore';
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const universities: University[] = ([...raw, ...(extraRaw as any[])] as Raw[]).map(build);

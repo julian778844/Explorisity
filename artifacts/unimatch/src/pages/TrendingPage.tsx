@@ -96,7 +96,7 @@ export default function TrendingPage() {
         ].map(s => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col gap-2">
+            <div key={s.label} className="p-5 rounded-2xl border border-border bg-card flex flex-col gap-2">
               <Icon className={`w-4 h-4 ${s.color}`} />
               <div className={`text-xl font-black font-mono ${s.color}`}>{s.value}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</div>
@@ -105,7 +105,7 @@ export default function TrendingPage() {
         })}
       </div>
 
-      <div className="relative mb-12 rounded-3xl border border-white/10 bg-white/[0.02] p-8 overflow-hidden">
+      <div className="relative mb-12 rounded-3xl border border-border bg-card p-8 overflow-hidden">
         <div className="absolute -top-20 -left-20 w-60 h-60 rounded-full blur-[100px] opacity-20" style={{ backgroundColor: hotA.color }} />
         <div className="absolute -bottom-20 -right-20 w-60 h-60 rounded-full blur-[100px] opacity-20" style={{ backgroundColor: hotB.color }} />
         <div className="relative z-10">

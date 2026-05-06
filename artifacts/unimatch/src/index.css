@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -68,60 +68,60 @@
 }
 
 :root {
-  --button-outline: rgba(255,255,255, .14);
-  --badge-outline: rgba(255,255,255, .08);
-  --opaque-button-border-intensity: 13;
-  --elevate-1: rgba(255,255,255, .06);
-  --elevate-2: rgba(255,255,255, .12);
+  --button-outline: rgba(15,23,42, .08);
+  --badge-outline: rgba(15,23,42, .06);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(15,23,42, .04);
+  --elevate-2: rgba(15,23,42, .07);
 
-  --background: 225 22% 8%;
-  --foreground: 220 20% 97%;
-  --border: 225 18% 19%;
-  --card: 225 20% 12%;
-  --card-foreground: 220 20% 97%;
-  --card-border: 225 18% 19%;
-  --sidebar: 225 22% 8%;
-  --sidebar-foreground: 220 20% 97%;
-  --sidebar-border: 225 18% 19%;
-  --sidebar-primary: 258 95% 70%;
-  --sidebar-primary-foreground: 220 20% 97%;
-  --sidebar-accent: 225 18% 19%;
-  --sidebar-accent-foreground: 220 20% 97%;
-  --sidebar-ring: 258 95% 70%;
-  --popover: 225 20% 12%;
-  --popover-foreground: 220 20% 97%;
-  --popover-border: 225 18% 19%;
-  --primary: 258 95% 70%;
+  --background: 220 30% 98%;
+  --foreground: 225 30% 12%;
+  --border: 225 18% 90%;
+  --card: 0 0% 100%;
+  --card-foreground: 225 30% 12%;
+  --card-border: 225 18% 90%;
+  --sidebar: 220 30% 98%;
+  --sidebar-foreground: 225 30% 12%;
+  --sidebar-border: 225 18% 90%;
+  --sidebar-primary: 258 84% 58%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 22% 94%;
+  --sidebar-accent-foreground: 225 30% 12%;
+  --sidebar-ring: 258 84% 58%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 225 30% 12%;
+  --popover-border: 225 18% 90%;
+  --primary: 258 84% 58%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 225 18% 19%;
-  --secondary-foreground: 220 20% 97%;
-  --muted: 225 18% 19%;
-  --muted-foreground: 220 15% 64%;
-  --accent: 190 100% 58%;
-  --accent-foreground: 0 0% 0%;
-  --destructive: 0 84% 60%;
+  --secondary: 225 22% 94%;
+  --secondary-foreground: 225 30% 18%;
+  --muted: 225 22% 94%;
+  --muted-foreground: 225 12% 45%;
+  --accent: 190 90% 45%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 78% 55%;
   --destructive-foreground: 0 0% 100%;
-  --input: 225 18% 22%;
-  --ring: 258 95% 70%;
-  --chart-1: 258 95% 70%;
-  --chart-2: 190 100% 58%;
-  --chart-3: 310 70% 50%;
-  --chart-4: 150 60% 50%;
-  --chart-5: 45 95% 60%;
+  --input: 225 18% 92%;
+  --ring: 258 84% 58%;
+  --chart-1: 258 84% 58%;
+  --chart-2: 190 90% 45%;
+  --chart-3: 322 80% 55%;
+  --chart-4: 150 60% 42%;
+  --chart-5: 32 95% 55%;
 
   --app-font-sans: 'Outfit', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.75rem;
+  --radius: 0.875rem;
   
-  --shadow-2xs: 0px 2px 0px 0px rgba(0,0,0,0.5);
-  --shadow-xs: 0px 2px 0px 0px rgba(0,0,0,0.5);
-  --shadow-sm: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 1px 2px -1px rgba(0,0,0,0.5);
-  --shadow: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 1px 2px -1px rgba(0,0,0,0.5);
-  --shadow-md: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 2px 4px -1px rgba(0,0,0,0.5);
-  --shadow-lg: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 4px 6px -1px rgba(0,0,0,0.5);
-  --shadow-xl: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 8px 10px -1px rgba(0,0,0,0.5);
-  --shadow-2xl: 0px 2px 0px 0px rgba(0,0,0,0.5);
+  --shadow-2xs: 0px 1px 2px 0px rgba(15,23,42,0.04);
+  --shadow-xs: 0px 1px 2px 0px rgba(15,23,42,0.04);
+  --shadow-sm: 0px 1px 2px 0px rgba(15,23,42,0.05), 0px 1px 3px -1px rgba(15,23,42,0.05);
+  --shadow: 0px 1px 3px 0px rgba(15,23,42,0.06), 0px 1px 2px -1px rgba(15,23,42,0.04);
+  --shadow-md: 0px 4px 6px -1px rgba(15,23,42,0.07), 0px 2px 4px -2px rgba(15,23,42,0.05);
+  --shadow-lg: 0px 10px 15px -3px rgba(15,23,42,0.08), 0px 4px 6px -4px rgba(15,23,42,0.05);
+  --shadow-xl: 0px 20px 25px -5px rgba(15,23,42,0.10), 0px 8px 10px -6px rgba(15,23,42,0.05);
+  --shadow-2xl: 0px 25px 50px -12px rgba(15,23,42,0.18);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -141,58 +141,6 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-.dark {
-  --button-outline: rgba(255,255,255, .14);
-  --badge-outline: rgba(255,255,255, .08);
-  --opaque-button-border-intensity: 13;
-  --elevate-1: rgba(255,255,255, .06);
-  --elevate-2: rgba(255,255,255, .12);
-
-  --background: 225 22% 8%;
-  --foreground: 220 20% 97%;
-  --border: 225 18% 19%;
-  --card: 225 20% 12%;
-  --card-foreground: 220 20% 97%;
-  --card-border: 225 18% 19%;
-  --sidebar: 225 22% 8%;
-  --sidebar-foreground: 220 20% 97%;
-  --sidebar-border: 225 18% 19%;
-  --sidebar-primary: 258 95% 70%;
-  --sidebar-primary-foreground: 220 20% 97%;
-  --sidebar-accent: 225 18% 19%;
-  --sidebar-accent-foreground: 220 20% 97%;
-  --sidebar-ring: 258 95% 70%;
-  --popover: 225 20% 12%;
-  --popover-foreground: 220 20% 97%;
-  --popover-border: 225 18% 19%;
-  --primary: 258 95% 70%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 225 18% 19%;
-  --secondary-foreground: 220 20% 97%;
-  --muted: 225 18% 19%;
-  --muted-foreground: 220 15% 64%;
-  --accent: 190 100% 58%;
-  --accent-foreground: 0 0% 0%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-  --input: 225 18% 22%;
-  --ring: 258 95% 70%;
-  --chart-1: 258 95% 70%;
-  --chart-2: 190 100% 58%;
-  --chart-3: 310 70% 50%;
-  --chart-4: 150 60% 50%;
-  --chart-5: 45 95% 60%;
-
-  --shadow-2xs: 0px 2px 0px 0px rgba(0,0,0,0.5);
-  --shadow-xs: 0px 2px 0px 0px rgba(0,0,0,0.5);
-  --shadow-sm: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 1px 2px -1px rgba(0,0,0,0.5);
-  --shadow: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 1px 2px -1px rgba(0,0,0,0.5);
-  --shadow-md: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 2px 4px -1px rgba(0,0,0,0.5);
-  --shadow-lg: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 4px 6px -1px rgba(0,0,0,0.5);
-  --shadow-xl: 0px 2px 0px 0px rgba(0,0,0,0.5), 0px 8px 10px -1px rgba(0,0,0,0.5);
-  --shadow-2xl: 0px 2px 0px 0px rgba(0,0,0,0.5);
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -200,6 +148,11 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(258 84% 58% / 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 0%, hsl(190 90% 45% / 0.08), transparent 50%),
+      radial-gradient(ellipse 60% 50% at 0% 30%, hsl(322 80% 55% / 0.06), transparent 50%);
+    background-attachment: fixed;
   }
   
 

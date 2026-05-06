@@ -98,7 +98,7 @@ export default function AiPicksPage() {
             {[0, 1, 2].map(i => (
               <div
                 key={i}
-                className={`h-1 flex-1 rounded-full transition-all duration-300 ${i <= step ? "bg-primary" : "bg-white/10"}`}
+                className={`h-1 flex-1 rounded-full transition-all duration-300 ${i <= step ? "bg-primary" : "bg-muted"}`}
               />
             ))}
           </div>
@@ -113,7 +113,7 @@ export default function AiPicksPage() {
                     <button
                       key={opt.key}
                       onClick={() => handleGoal(opt.key)}
-                      className="flex items-center gap-4 p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] hover:border-primary/50 transition-all text-left"
+                      className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:bg-muted/70 hover:border-primary/50 transition-all text-left"
                     >
                       <span className="text-2xl">{opt.emoji}</span>
                       <span className="font-medium">{opt.label}</span>
@@ -129,7 +129,7 @@ export default function AiPicksPage() {
                 <div className="flex items-center gap-2 mb-6">
                   <span className="text-sm text-muted-foreground">Goal: </span>
                   <span className="text-sm font-medium text-primary">{goalLabel?.emoji} {goalLabel?.label}</span>
-                  <button onClick={() => { setStep(0); setProfile(p => ({ ...p, goal: null })); }} className="text-xs text-muted-foreground hover:text-white ml-auto">Change</button>
+                  <button onClick={() => { setStep(0); setProfile(p => ({ ...p, goal: null })); }} className="text-xs text-muted-foreground hover:text-foreground ml-auto">Change</button>
                 </div>
                 <h2 className="text-2xl font-black mb-2">What matters most?</h2>
                 <p className="text-muted-foreground mb-6">Your top priority when choosing a school.</p>
@@ -138,7 +138,7 @@ export default function AiPicksPage() {
                     <button
                       key={opt.key}
                       onClick={() => handlePriority(opt.key)}
-                      className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] hover:border-primary/50 transition-all text-left"
+                      className="w-full flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:bg-muted/70 hover:border-primary/50 transition-all text-left"
                     >
                       <div>
                         <div className="font-medium">{opt.label}</div>
@@ -165,7 +165,7 @@ export default function AiPicksPage() {
                     <button
                       key={opt.key}
                       onClick={() => handleLocation(opt.key)}
-                      className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] hover:border-primary/50 transition-all text-left"
+                      className="w-full flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:bg-muted/70 hover:border-primary/50 transition-all text-left"
                     >
                       <span className="font-medium">{opt.label}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground" />
@@ -188,7 +188,7 @@ export default function AiPicksPage() {
             </div>
             <button
               onClick={() => { setShowResults(false); setStep(0); setProfile({ goal: null, priority: null, location: null }); }}
-              className="ml-auto text-sm text-muted-foreground hover:text-white transition-colors"
+              className="ml-auto text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               Start over →
             </button>
@@ -203,7 +203,7 @@ export default function AiPicksPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="relative flex items-start gap-6 p-6 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden"
+                className="relative flex items-start gap-6 p-6 rounded-2xl border border-border bg-card overflow-hidden"
               >
                 <div
                   className="absolute inset-0 opacity-5"
@@ -228,7 +228,7 @@ export default function AiPicksPage() {
                   <div className="flex flex-col gap-2 flex-shrink-0">
                     <Link
                       href={`/university/${uni.id}`}
-                      className="text-sm px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-white/20 text-white font-medium transition-all flex items-center gap-1"
+                      className="text-sm px-4 py-2 rounded-lg bg-muted/50 border border-border hover:border-foreground/30 text-foreground font-medium transition-all flex items-center gap-1"
                     >
                       Profile <ArrowRight className="w-3 h-3" />
                     </Link>

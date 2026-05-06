@@ -29,13 +29,13 @@ export default function MetricBar({
   const isTie = valueA === valueB;
 
   return (
-    <div className="flex flex-col gap-1 py-3 border-b border-white/5 last:border-0">
+    <div className="flex flex-col gap-1 py-3 border-b border-border/60 last:border-0">
       <div className="text-center text-sm text-muted-foreground font-medium tracking-wider uppercase">
         {label}
       </div>
       <div className="flex items-center gap-4">
         <div className="flex-1 flex justify-end">
-          <span className={cn("font-mono text-sm", aWins && !isTie ? "text-white font-bold" : "text-muted-foreground")}>
+          <span className={cn("font-mono text-sm", aWins && !isTie ? "text-foreground font-bold" : "text-muted-foreground")}>
             {formatValue(valueA)}
           </span>
         </div>
@@ -47,7 +47,7 @@ export default function MetricBar({
               style={{ width: `${pctA}%`, backgroundColor: colorA }}
             />
           </div>
-          <div className="w-[1px] h-4 bg-white/20 mx-1" />
+          <div className="w-[1px] h-4 bg-muted mx-1" />
           <div className="flex-1 flex justify-start">
             <div 
               className={cn("h-2 rounded-r-full transition-all duration-1000 ease-out", !aWins && !isTie ? "opacity-100" : "opacity-60")}
@@ -57,7 +57,7 @@ export default function MetricBar({
         </div>
 
         <div className="flex-1 flex justify-start">
-          <span className={cn("font-mono text-sm", !aWins && !isTie ? "text-white font-bold" : "text-muted-foreground")}>
+          <span className={cn("font-mono text-sm", !aWins && !isTie ? "text-foreground font-bold" : "text-muted-foreground")}>
             {formatValue(valueB)}
           </span>
         </div>

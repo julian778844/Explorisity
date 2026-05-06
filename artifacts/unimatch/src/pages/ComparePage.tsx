@@ -61,7 +61,7 @@ export default function ComparePage() {
               {[uniA, uniB].map((uni, i) => (
                 <div
                   key={uni.id}
-                  className="relative p-6 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden"
+                  className="relative p-6 rounded-2xl border border-border bg-card overflow-hidden"
                 >
                   <div
                     className="absolute inset-0 opacity-5"
@@ -79,7 +79,7 @@ export default function ComparePage() {
                     <p className="text-sm text-muted-foreground/80 line-clamp-3">{uni.description}</p>
                     <div className="flex flex-wrap gap-2 mt-4">
                       {uni.campusCulture.map(c => (
-                        <Badge key={c} variant="secondary" className="text-xs bg-white/5">{c}</Badge>
+                        <Badge key={c} variant="secondary" className="text-xs bg-muted/50">{c}</Badge>
                       ))}
                     </div>
                   </div>
@@ -88,7 +88,7 @@ export default function ComparePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+              <div className="bg-card border border-border rounded-2xl p-6">
                 <h3 className="font-bold mb-6 text-sm uppercase tracking-widest text-muted-foreground">Performance Radar</h3>
                 <div className="h-[320px]">
                   <RadarChart
@@ -107,7 +107,7 @@ export default function ComparePage() {
                 </div>
               </div>
 
-              <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+              <div className="bg-card border border-border rounded-2xl p-6">
                 <h3 className="font-bold mb-6 text-sm uppercase tracking-widest text-muted-foreground">Key Metrics</h3>
                 <div className="space-y-1">
                   <MetricBar
@@ -194,7 +194,7 @@ export default function ComparePage() {
                 { icon: TrendingUp, label: "Strengths", keyA: uniA.strengths, keyB: uniB.strengths },
                 { icon: Briefcase, label: "Top Employers", keyA: uniA.careerOutcomes.topCompanies, keyB: uniB.careerOutcomes.topCompanies },
               ].map(({ icon: Icon, label, keyA, keyB }) => (
-                <div key={label} className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+                <div key={label} className="bg-card border border-border rounded-2xl p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <Icon className="w-4 h-4 text-muted-foreground" />
                     <h3 className="font-bold text-sm uppercase tracking-widest text-muted-foreground">{label}</h3>
@@ -217,7 +217,7 @@ export default function ComparePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[uniA, uniB].map(uni => (
-                <div key={uni.id} className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+                <div key={uni.id} className="bg-card border border-border rounded-2xl p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: uni.color }} />
                     <h3 className="font-bold">{uni.shortName} — AI Summary</h3>
@@ -249,7 +249,7 @@ export default function ComparePage() {
               ))}
             </div>
 
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-8">
+            <div className="bg-card border border-border rounded-2xl p-8">
               <VoteWidget
                 schoolAId={uniA.id}
                 schoolAName={uniA.shortName}
@@ -269,7 +269,7 @@ export default function ComparePage() {
         <div className="text-center py-24 text-muted-foreground">
           <div className="text-5xl mb-4">⚡</div>
           <p className="text-lg font-medium">Pick two schools to start comparing</p>
-          <p className="text-sm mt-2 opacity-60">Data on 20+ universities — academics, careers, cost, and more</p>
+          <p className="text-sm mt-2 opacity-60">Data on {universities.length.toLocaleString()}+ universities — academics, careers, cost, and more</p>
         </div>
       )}
     </div>

@@ -13,13 +13,13 @@ export default function Nav() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-foreground font-bold shadow-lg group-hover:shadow-primary/50 transition-all duration-300">
             U
           </div>
-          <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
+          <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
             UniMatch
           </span>
         </Link>
@@ -34,7 +34,7 @@ export default function Nav() {
                 href={link.href}
                 className={cn(
                   "flex items-center gap-2 text-sm font-medium transition-all duration-200 hover:text-primary",
-                  isActive ? "text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" : "text-muted-foreground"
+                  isActive ? "text-foreground drop-shadow-[0_0_8px_hsl(var(--primary)/0.4)]" : "text-muted-foreground"
                 )}
               >
                 <Icon className="w-4 h-4" />
@@ -47,7 +47,7 @@ export default function Nav() {
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
-            className="h-9 w-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
+            className="h-9 w-9 rounded-full bg-muted/50 border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <UserCircle className="w-5 h-5" />
           </Link>

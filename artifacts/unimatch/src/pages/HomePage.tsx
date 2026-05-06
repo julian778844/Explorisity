@@ -7,14 +7,13 @@ import { trendingMatchups } from "@/data/matchups";
 import MatchupCard from "@/components/MatchupCard";
 import UniversitySelector from "@/components/UniversitySelector";
 
-const stats = [
-  { label: "Universities", value: "20+", icon: Award },
-  { label: "Comparisons Made", value: "1.2M", icon: Zap },
-  { label: "Student Votes", value: "850k", icon: Users },
-  { label: "Data Points", value: "340+", icon: TrendingUp },
-];
-
 export default function HomePage() {
+  const stats = [
+    { label: "Universities", value: `${universities.length.toLocaleString()}+`, icon: Award },
+    { label: "Comparisons Made", value: "1.2M", icon: Zap },
+    { label: "Student Votes", value: "850k", icon: Users },
+    { label: "Data Points", value: "340+", icon: TrendingUp },
+  ];
   const [, navigate] = useLocation();
   const [uniA, setUniA] = useState("");
   const [uniB, setUniB] = useState("");
@@ -41,13 +40,13 @@ export default function HomePage() {
           transition={{ duration: 0.6 }}
           className="relative z-10 max-w-5xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-muted-foreground mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/50 border border-border text-xs text-muted-foreground mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             850,000+ votes cast this month
           </div>
 
           <h1 className="text-6xl md:text-8xl font-black tracking-tight leading-[0.9] mb-6">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/70">
               Compare.<br />Decide.
             </span>
             <br />
@@ -60,7 +59,7 @@ export default function HomePage() {
             Data-driven university comparisons — tuition, career outcomes, research prestige, and student satisfaction. No fluff.
           </p>
 
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 max-w-2xl mx-auto mb-6">
+          <div className="bg-card border border-border rounded-2xl p-6 max-w-2xl mx-auto mb-6">
             <p className="text-sm text-muted-foreground mb-4 uppercase tracking-widest font-medium">Quick Compare</p>
             <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
               <div className="flex-1">
@@ -73,7 +72,7 @@ export default function HomePage() {
               <button
                 onClick={handleCompare}
                 disabled={!uniA || !uniB}
-                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all duration-200 whitespace-nowrap"
+                className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed text-primary-foreground font-semibold text-sm transition-all duration-200 whitespace-nowrap"
               >
                 Compare <ArrowRight className="w-4 h-4" />
               </button>
@@ -84,9 +83,9 @@ export default function HomePage() {
             {stats.map((stat) => {
               const Icon = stat.icon;
               return (
-                <div key={stat.label} className="flex flex-col items-center p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                <div key={stat.label} className="flex flex-col items-center p-4 rounded-xl bg-card border border-border/60">
                   <Icon className="w-4 h-4 text-muted-foreground mb-2" />
-                  <span className="text-2xl font-black text-white">{stat.value}</span>
+                  <span className="text-2xl font-black text-foreground">{stat.value}</span>
                   <span className="text-xs text-muted-foreground mt-0.5">{stat.label}</span>
                 </div>
               );
@@ -101,7 +100,7 @@ export default function HomePage() {
             <h2 className="text-3xl font-black tracking-tight">Trending Matchups</h2>
             <p className="text-muted-foreground mt-1">What students are debating right now</p>
           </div>
-          <Link href="/trending" className="text-sm text-muted-foreground hover:text-white transition-colors flex items-center gap-1">
+          <Link href="/trending" className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
             See all <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
@@ -119,13 +118,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 px-4 max-w-7xl mx-auto border-t border-white/5">
+      <section className="py-20 px-4 max-w-7xl mx-auto border-t border-border/60">
         <div className="flex items-center justify-between mb-10">
           <div>
             <h2 className="text-3xl font-black tracking-tight">Top Schools</h2>
             <p className="text-muted-foreground mt-1">Ranked by global prestige and outcomes</p>
           </div>
-          <Link href="/rankings" className="text-sm text-muted-foreground hover:text-white transition-colors flex items-center gap-1">
+          <Link href="/rankings" className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
             Full rankings <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
@@ -137,13 +136,13 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Link href={`/university/${uni.id}`} className="group block p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all">
+              <Link href={`/university/${uni.id}`} className="group block p-5 rounded-2xl border border-border/60 bg-card hover:bg-muted/60 transition-all">
                 <div className="flex items-start gap-4">
                   <div className="text-3xl font-black font-mono min-w-[2.5rem]" style={{ color: uni.color }}>
                     #{i + 1}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-white group-hover:text-white/90 truncate">{uni.name}</div>
+                    <div className="font-bold text-foreground group-hover:text-foreground/90 truncate">{uni.name}</div>
                     <div className="text-sm text-muted-foreground mt-0.5">{uni.location}</div>
                     <div className="flex items-center gap-3 mt-3 text-xs">
                       <span className="text-emerald-400 font-mono font-bold">${(uni.careerOutcomes.medianSalary / 1000).toFixed(0)}k median</span>
@@ -158,12 +157,12 @@ export default function HomePage() {
       </section>
 
       <section className="py-20 px-4 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-primary/10 via-background to-accent/10 p-12 text-center overflow-hidden">
+        <div className="relative rounded-3xl border border-border bg-gradient-to-br from-primary/10 via-background to-accent/10 p-12 text-center overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 to-transparent" />
           <div className="relative z-10">
             <h2 className="text-4xl font-black mb-4">Not sure where to start?</h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">Let our AI analyze your profile and recommend the schools most likely to result in success — on your terms.</p>
-            <Link href="/ai-picks" className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-primary hover:bg-primary/90 text-white font-semibold transition-all">
+            <Link href="/ai-picks" className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all shadow-lg shadow-primary/30">
               Get AI Picks <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

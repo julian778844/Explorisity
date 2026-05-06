@@ -28,9 +28,9 @@ export default function DashboardPage() {
           <h1 className="text-4xl font-black tracking-tight mb-2">Dashboard</h1>
           <p className="text-muted-foreground">Your saved schools, comparisons, and activity.</p>
         </div>
-        <div className="flex items-center gap-3 p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
+        <div className="flex items-center gap-3 p-4 rounded-2xl border border-border bg-card">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-            <User className="w-5 h-5 text-white" />
+            <User className="w-5 h-5 text-primary-foreground" />
           </div>
           <div>
             <div className="font-bold text-sm">Guest User</div>
@@ -48,7 +48,7 @@ export default function DashboardPage() {
         ].map(s => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col gap-2">
+            <div key={s.label} className="p-5 rounded-2xl border border-border bg-card flex flex-col gap-2">
               <Icon className={`w-4 h-4 ${s.color}`} />
               <div className={`text-3xl font-black font-mono ${s.color}`}>{s.value}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</div>
@@ -65,7 +65,7 @@ export default function DashboardPage() {
           </div>
 
           {savedUnis.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-white/5 bg-white/[0.02] text-muted-foreground">
+            <div className="text-center py-16 rounded-2xl border border-border/60 bg-card text-muted-foreground">
               <BookmarkPlus className="w-8 h-8 mx-auto mb-3 opacity-40" />
               <p>No saved schools yet</p>
               <Link href="/rankings" className="text-xs text-primary mt-2 block hover:underline">Browse universities →</Link>
@@ -78,7 +78,7 @@ export default function DashboardPage() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-white/[0.02] group"
+                  className="flex items-center gap-4 p-4 rounded-xl border border-border/60 bg-card group"
                 >
                   <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: uni.color }} />
                   <div className="flex-1 min-w-0">
@@ -92,7 +92,7 @@ export default function DashboardPage() {
                   <div className="flex gap-2 flex-shrink-0">
                     <Link
                       href={`/university/${uni.id}`}
-                      className="p-2 rounded-lg text-muted-foreground hover:text-white hover:bg-white/10 transition-all"
+                      className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
                     >
                       <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -116,7 +116,7 @@ export default function DashboardPage() {
                   <button
                     key={uni.id}
                     onClick={() => add(uni.id)}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-sm transition-all"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-muted/70 text-sm transition-all"
                   >
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: uni.color }} />
                     {uni.shortName}
@@ -145,7 +145,7 @@ export default function DashboardPage() {
                   initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.07 }}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-white/[0.02] group"
+                  className="flex items-center gap-4 p-4 rounded-xl border border-border/60 bg-card group"
                 >
                   <div className="flex items-center gap-2 flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -162,7 +162,7 @@ export default function DashboardPage() {
                   <div className="flex gap-2 flex-shrink-0">
                     <Link
                       href={`/compare?a=${a.id}&b=${b.id}`}
-                      className="p-2 rounded-lg text-muted-foreground hover:text-white hover:bg-white/10 transition-all"
+                      className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
                     >
                       <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -178,7 +178,7 @@ export default function DashboardPage() {
             })}
 
             {comparisons.length === 0 && (
-              <div className="text-center py-16 rounded-2xl border border-white/5 bg-white/[0.02] text-muted-foreground">
+              <div className="text-center py-16 rounded-2xl border border-border/60 bg-card text-muted-foreground">
                 <BarChart2 className="w-8 h-8 mx-auto mb-3 opacity-40" />
                 <p>No comparisons yet</p>
                 <Link href="/compare" className="text-xs text-primary mt-2 block hover:underline">Start comparing →</Link>
@@ -200,7 +200,7 @@ export default function DashboardPage() {
                   <Link
                     key={a.href}
                     href={a.href}
-                    className="flex items-center gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10 transition-all"
+                    className="flex items-center gap-3 p-4 rounded-xl border border-border/60 bg-card hover:bg-muted/60 hover:border-border transition-all"
                   >
                     <Icon className={`w-4 h-4 ${a.color} flex-shrink-0`} />
                     <span className="font-medium text-sm">{a.label}</span>

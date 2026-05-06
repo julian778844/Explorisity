@@ -36,11 +36,11 @@ export default function UniversityPage() {
 
   return (
     <div className="min-h-screen px-4 py-10 max-w-7xl mx-auto">
-      <Link href="/rankings" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors mb-8">
+      <Link href="/rankings" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
         <ArrowLeft className="w-4 h-4" /> Back to Rankings
       </Link>
 
-      <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] overflow-hidden mb-8 p-8">
+      <div className="relative rounded-3xl border border-border bg-card overflow-hidden mb-8 p-8">
         <div
           className="absolute inset-0 opacity-10"
           style={{ background: `radial-gradient(circle at top left, ${uni.color}, transparent 60%)` }}
@@ -51,8 +51,8 @@ export default function UniversityPage() {
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-5 h-5 rounded-full" style={{ backgroundColor: uni.color }} />
                 <div className="flex gap-2">
-                  <Badge variant="outline" className="border-white/20 text-xs">{uni.type}</Badge>
-                  <Badge variant="outline" className="border-white/20 text-xs">{uni.country}</Badge>
+                  <Badge variant="outline" className="border-border text-xs">{uni.type}</Badge>
+                  <Badge variant="outline" className="border-border text-xs">{uni.country}</Badge>
                 </div>
               </div>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-2">{uni.name}</h1>
@@ -62,7 +62,7 @@ export default function UniversityPage() {
               <p className="text-muted-foreground/80 max-w-2xl leading-relaxed">{uni.description}</p>
               <div className="flex flex-wrap gap-2 mt-4">
                 {uni.campusCulture.map(c => (
-                  <Badge key={c} variant="secondary" className="bg-white/5 text-xs">{c}</Badge>
+                  <Badge key={c} variant="secondary" className="bg-muted/50 text-xs">{c}</Badge>
                 ))}
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function UniversityPage() {
                 { label: "Enrollment", value: uni.enrollment.toLocaleString(), icon: Users },
                 { label: "Annual Tuition", value: `$${(uni.tuition / 1000).toFixed(0)}k`, icon: DollarSign },
               ].map(({ label, value, icon: Icon }) => (
-                <div key={label} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <div key={label} className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 border border-border">
                   <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                   <div>
                     <div className="text-xs text-muted-foreground">{label}</div>
@@ -89,20 +89,20 @@ export default function UniversityPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
               <TrendingUp className="w-4 h-4" /> Career Outcomes
             </h2>
             <div className="grid grid-cols-3 gap-4 mb-6">
-              <div className="text-center p-4 rounded-xl bg-white/5">
+              <div className="text-center p-4 rounded-xl bg-muted/50">
                 <div className="text-2xl font-black text-emerald-400">${(uni.careerOutcomes.medianSalary / 1000).toFixed(0)}k</div>
                 <div className="text-xs text-muted-foreground mt-1">Median Salary</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/5">
+              <div className="text-center p-4 rounded-xl bg-muted/50">
                 <div className="text-2xl font-black text-blue-400">{uni.careerOutcomes.employmentRate}%</div>
                 <div className="text-xs text-muted-foreground mt-1">Employment Rate</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/5">
+              <div className="text-center p-4 rounded-xl bg-muted/50">
                 <div className="text-2xl font-black text-violet-400">{uni.annualROI}/100</div>
                 <div className="text-xs text-muted-foreground mt-1">ROI Score</div>
               </div>
@@ -111,14 +111,14 @@ export default function UniversityPage() {
               <div className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Top Employers</div>
               <div className="flex flex-wrap gap-2">
                 {uni.careerOutcomes.topCompanies.map(c => (
-                  <Badge key={c} variant="outline" className="border-white/10 text-xs">{c}</Badge>
+                  <Badge key={c} variant="outline" className="border-border text-xs">{c}</Badge>
                 ))}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+            <div className="bg-card border border-border rounded-2xl p-6">
               <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
                 <BookOpen className="w-4 h-4" /> Top Majors
               </h2>
@@ -132,7 +132,7 @@ export default function UniversityPage() {
               </ul>
             </div>
 
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+            <div className="bg-card border border-border rounded-2xl p-6">
               <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
                 <Microscope className="w-4 h-4" /> Research
               </h2>
@@ -141,7 +141,7 @@ export default function UniversityPage() {
                   <span className="text-sm text-muted-foreground">Prestige Score</span>
                   <span className="font-mono font-bold">{uni.research.prestige}/100</span>
                 </div>
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
                     style={{ backgroundColor: uni.color }}
@@ -157,7 +157,7 @@ export default function UniversityPage() {
                 <div>
                   <div className="text-xs text-muted-foreground mb-2">Internship Score</div>
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div className="flex-1 h-2 bg-muted/50 rounded-full overflow-hidden">
                       <motion.div
                         className="h-full rounded-full bg-cyan-400"
                         initial={{ width: 0 }}
@@ -172,7 +172,7 @@ export default function UniversityPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
               <Globe className="w-4 h-4" /> Campus Life
             </h2>
@@ -183,7 +183,7 @@ export default function UniversityPage() {
                 { label: "Housing Cost", value: uni.lifestyle.housingCost },
                 { label: "Campus Size", value: uni.lifestyle.campusSize },
               ].map(({ label, value }) => (
-                <div key={label} className="p-3 rounded-xl bg-white/5">
+                <div key={label} className="p-3 rounded-xl bg-muted/50">
                   <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">{label}</div>
                   <div className="text-sm font-medium">{value}</div>
                 </div>
@@ -192,7 +192,7 @@ export default function UniversityPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+            <div className="bg-card border border-border rounded-2xl p-6">
               <h2 className="font-bold text-sm uppercase tracking-widest text-emerald-400/80 mb-4">Strengths</h2>
               <ul className="space-y-2">
                 {uni.strengths.map(s => (
@@ -203,7 +203,7 @@ export default function UniversityPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+            <div className="bg-card border border-border rounded-2xl p-6">
               <h2 className="font-bold text-sm uppercase tracking-widest text-red-400/80 mb-4">Watch Out</h2>
               <ul className="space-y-2">
                 {uni.weaknesses.map(w => (
@@ -216,20 +216,20 @@ export default function UniversityPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
               <Star className="w-4 h-4" /> Famous Alumni
             </h2>
             <div className="flex flex-wrap gap-2">
               {uni.famousAlumni.map(a => (
-                <Badge key={a} variant="secondary" className="bg-white/5 text-sm">{a}</Badge>
+                <Badge key={a} variant="secondary" className="bg-muted/50 text-sm">{a}</Badge>
               ))}
             </div>
           </div>
         </div>
 
         <div className="space-y-6">
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Score Breakdown</h2>
             <div className="h-[280px]">
               <RadarChart
@@ -242,7 +242,7 @@ export default function UniversityPage() {
               {Object.entries(uni.scores).map(([key, val]) => (
                 <div key={key} className="flex items-center gap-3">
                   <div className="text-xs text-muted-foreground capitalize w-20 flex-shrink-0">{key}</div>
-                  <div className="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden">
+                  <div className="flex-1 h-1.5 bg-muted/50 rounded-full overflow-hidden">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ backgroundColor: uni.color }}
@@ -257,17 +257,17 @@ export default function UniversityPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Internship Access</h2>
             <div className="text-3xl font-black mb-2" style={{ color: uni.color }}>{uni.internships.score}/100</div>
             <div className="flex flex-wrap gap-2">
               {uni.internships.topIndustries.map(ind => (
-                <Badge key={ind} variant="outline" className="border-white/10 text-xs">{ind}</Badge>
+                <Badge key={ind} variant="outline" className="border-border text-xs">{ind}</Badge>
               ))}
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+          <div className="bg-card border border-border rounded-2xl p-6">
             <h2 className="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Student Pulse</h2>
             <div className="space-y-3">
               <div>
@@ -275,7 +275,7 @@ export default function UniversityPage() {
                   <span className="text-muted-foreground">Satisfaction</span>
                   <span className="font-mono">{uni.studentSatisfaction}/100</span>
                 </div>
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full bg-emerald-400"
                     initial={{ width: 0 }}
@@ -289,7 +289,7 @@ export default function UniversityPage() {
                   <span className="text-muted-foreground">Preference Rate</span>
                   <span className="font-mono">{uni.preferencePercent}%</span>
                 </div>
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full bg-violet-400"
                     initial={{ width: 0 }}
@@ -310,7 +310,7 @@ export default function UniversityPage() {
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-primary/10 via-white/[0.02] to-accent/10 border border-white/10 rounded-2xl p-6 mb-10">
+      <div className="bg-gradient-to-br from-primary/10 via-white/[0.02] to-accent/10 border border-border rounded-2xl p-6 mb-10">
         <h2 className="font-bold mb-3 flex items-center gap-2">
           <Zap className="w-4 h-4 text-violet-400" /> AI Assessment
         </h2>
@@ -324,7 +324,7 @@ export default function UniversityPage() {
             <Link
               key={other.id}
               href={`/compare?a=${uni.id}&b=${other.id}`}
-              className="group p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all"
+              className="group p-4 rounded-xl border border-border/60 bg-card hover:bg-muted/60 transition-all"
             >
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: other.color }} />

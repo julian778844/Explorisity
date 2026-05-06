@@ -17,7 +17,7 @@ export default function MatchupCard({ matchup }: { matchup: Matchup }) {
   return (
     <Link 
       href={`/compare?a=${schoolA.id}&b=${schoolB.id}`}
-      className="group block relative w-full rounded-2xl border border-white/10 bg-card p-6 transition-all hover:bg-card/80 hover:border-white/20 overflow-hidden"
+      className="group block relative w-full rounded-2xl border border-border bg-card p-6 transition-all hover:bg-card/80 hover:border-foreground/30 overflow-hidden"
     >
       <div 
         className="absolute -top-24 -right-24 w-48 h-48 rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity"
@@ -31,7 +31,7 @@ export default function MatchupCard({ matchup }: { matchup: Matchup }) {
       <div className="relative z-10 flex flex-col h-full gap-4">
         <div className="flex flex-wrap gap-2">
           {matchup.tags.map(tag => (
-            <Badge key={tag} variant="secondary" className="bg-white/5 hover:bg-white/10 text-xs">
+            <Badge key={tag} variant="secondary" className="bg-muted/50 hover:bg-muted text-xs">
               {tag}
             </Badge>
           ))}
@@ -51,7 +51,7 @@ export default function MatchupCard({ matchup }: { matchup: Matchup }) {
             <span style={{ color: schoolB.color }}>{schoolB.shortName}</span>
           </div>
 
-          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden flex">
+          <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden flex">
             <div className="h-full" style={{ width: `${pctA}%`, backgroundColor: schoolA.color }} />
             <div className="h-full" style={{ width: `${pctB}%`, backgroundColor: schoolB.color }} />
           </div>
@@ -63,11 +63,11 @@ export default function MatchupCard({ matchup }: { matchup: Matchup }) {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-white/5 flex items-center justify-between mt-2">
-          <span className="text-sm font-medium text-white/70 group-hover:text-white transition-colors">
+        <div className="pt-4 border-t border-border/60 flex items-center justify-between mt-2">
+          <span className="text-sm font-medium text-foreground/70 group-hover:text-foreground transition-colors">
             View Matchup
           </span>
-          <ArrowRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-4 h-4 text-foreground/50 group-hover:text-foreground group-hover:translate-x-1 transition-all" />
         </div>
       </div>
     </Link>

@@ -1,6 +1,6 @@
 # UniMatch
 
-A premium university comparison platform — data-driven head-to-head comparisons, rankings, trending matchups, AI picks, and student profiles.
+A premium university comparison platform — data-driven head-to-head comparisons, rankings, trending matchups, AI picks, and student profiles. 1000+ universities including a deep PA dataset (Catholic, PASSHE, Penn State branches).
 
 ## Run & Operate
 
@@ -10,13 +10,14 @@ A premium university comparison platform — data-driven head-to-head comparison
 ## Stack
 
 - React 18 + Vite, TypeScript, Wouter routing
-- Tailwind v4 (dark mode via `document.documentElement.classList.add("dark")` in main.tsx — NOT `@apply dark`)
+- Tailwind v4, **light theme** (HSL tokens defined in `index.css` `:root`; no `.dark` class applied)
 - Framer Motion animations, Recharts radar chart, shadcn/ui components
 - lucide-react icons
 
 ## Where things live
 
-- `artifacts/unimatch/src/data/universities.ts` — 20 universities with full data schema
+- `artifacts/unimatch/src/data/universities.ts` — flagship universities (full schema) + `build()` that hydrates the lightweight `Raw` entries from `universitiesMore.ts`
+- `artifacts/unimatch/src/data/universitiesMore.ts` — 600+ raw university records (PA-heavy: PASSHE, Penn State branches, Catholic, etc.)
 - `artifacts/unimatch/src/data/matchups.ts` — trending matchup definitions
 - `artifacts/unimatch/src/pages/` — 7 pages: Home, Compare, Rankings, Trending, University, AiPicks, Dashboard
 - `artifacts/unimatch/src/components/` — Nav, UniversitySelector, RadarChart, VoteWidget, MatchupCard, MetricBar, UniversityCard
@@ -24,7 +25,7 @@ A premium university comparison platform — data-driven head-to-head comparison
 ## Architecture decisions
 
 - Pure frontend, no API calls — all data is hardcoded TypeScript objects
-- Tailwind v4 dark mode applied via JS class, not CSS `@apply dark` (which is invalid in v4)
+- Light theme is the only theme; do NOT add a `.dark` class. All colors use semantic Tailwind tokens (`bg-card`, `text-foreground`, `border-border`, etc.) — never hardcoded `bg-white/X` or `text-white`. Buttons sitting on `bg-primary` must use `text-primary-foreground` (white) for contrast.
 - Wouter used instead of React Router for lightweight routing with `base` path support
 - ComparePage reads `?a=` and `?b=` URL params so matchup cards can deep-link directly
 - AiPicks uses a local scoring function to rank universities by user-selected goal/priority/location
@@ -42,13 +43,16 @@ A premium university comparison platform — data-driven head-to-head comparison
 ## User preferences
 
 - No AI-sounding phrasing in copy — keep it direct and data-forward
-- Dark mode only, premium/futuristic aesthetic
+- Light theme, premium/editorial aesthetic with subtle violet→cyan→magenta radial accents
+- University counts in copy must be dynamic — read `universities.length`, never hardcode "20+"
 
 ## Gotchas
 
-- Tailwind v4 does NOT support `@apply dark` inside `@layer base` — use JS instead
+- Tailwind v4 does NOT support `@apply dark` inside `@layer base` — colors are tokenized in `:root` instead
 - Port 22972 is assigned via workflow config; do not hard-code it in vite.config.ts
 - `@workspace/api-client-react` is in package.json but should NOT be used — no backend
+- The `bg-white/X` and `text-white` classes are reserved for elements sitting on the violet primary gradient (avatars, primary buttons via `text-primary-foreground`); never use them as default surface/text colors
+- The api-server workflow is unrelated to this app and may show as failed — safe to ignore
 
 ## Pointers
 
