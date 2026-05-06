@@ -149,15 +149,22 @@ export const HERO_PHOTOS: Record<string, string> = {
   bowdoin:      `${W}/Bowdoin_College_Chapel.jpg?width=1280`,
   middlebury:   `${W}/Old_Chapel_Middlebury_College.jpg?width=1280`,
   "west-point": `${W}/United_States_Military_Academy.jpg?width=1280`,
+  // Remaining Ivies (verified filenames)
+  cornell:      `${W}/McGraw_Tower%2C_Cornell_University%2C_Ithaca%2C_NY.jpg?width=1280`,
+  northwestern: `${W}/Fisk_Hall_Northwestern.jpg?width=1280`,
   // International
   oxford:       `${W}/Radcliffe_Camera%2C_Oxford.jpg?width=1280`,
   cambridge:    `${W}/King%27s_College_Cambridge.jpg?width=1280`,
+  imperial:     `${W}/Imperial_College_London_-_Royal_School_of_Mines.jpg?width=1280`,
   ucl:          `${W}/UCL_Portico_Building.jpg?width=1280`,
+  lse:          `${W}/LSE_Old_Building.jpg?width=1280`,
   edinburgh:    `${W}/Old_College%2C_University_of_Edinburgh_quad.jpg?width=1280`,
   toronto:      `${W}/UofT_Convocation_Hall.jpg?width=1280`,
   "u-toronto":  `${W}/UofT_Convocation_Hall.jpg?width=1280`,
   mcgill:       `${W}/McGill_Arts_Building_2018.jpg?width=1280`,
   ubc:          `${W}/UBC_Rose_Garden.jpg?width=1280`,
+  melbourne:    `${W}/The_University_of_Melbourne.jpg?width=1280`,
+  sydney:       `${W}/The_University_of_Sydney_quadrangle_from_the_front.jpg?width=1280`,
 };
 
 // Grad-school IDs → parent campus photo (avoids duplicating curated photos)
