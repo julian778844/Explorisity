@@ -10,7 +10,7 @@ const columns: Column<TradeSchool>[] = [
   { key: "tuition", label: "Total Cost", numeric: true, format: (r) => <span className={r.tuition === 0 ? "text-emerald-600 font-bold" : ""}>{fmtMoney(r.tuition)}</span> },
   { key: "completionPct", label: "Completion", numeric: true, format: (r) => `${r.completionPct}%` },
   { key: "jobPlacementPct", label: "Job Placement", numeric: true, format: (r) => <span className="text-emerald-600 font-bold">{r.jobPlacementPct}%</span> },
-  { key: "medianSalary", label: "Median Salary", numeric: true, format: (r) => <span className="text-cyan-600 font-bold">${(r.medianSalary / 1000).toFixed(0)}k</span> },
+  { key: "medianSalary", label: "Median Salary", numeric: true, format: (r) => <span className="text-[hsl(165_38%_30%)] font-bold">${(r.medianSalary / 1000).toFixed(0)}k</span> },
   { key: "type", label: "Type" },
 ];
 

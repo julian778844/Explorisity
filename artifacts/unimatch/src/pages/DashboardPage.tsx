@@ -41,8 +41,8 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
         {[
-          { label: "Saved Schools", value: saved.length, icon: BookmarkPlus, color: "text-violet-400" },
-          { label: "Comparisons", value: comparisons.length, icon: BarChart2, color: "text-cyan-400" },
+          { label: "Saved Schools", value: saved.length, icon: BookmarkPlus, color: "text-[hsl(var(--accent))]" },
+          { label: "Comparisons", value: comparisons.length, icon: BarChart2, color: "text-[hsl(165_38%_36%)]" },
           { label: "Votes Cast", value: 7, icon: Zap, color: "text-orange-400" },
           { label: "Schools Explored", value: 12, icon: TrendingUp, color: "text-emerald-400" },
         ].map(s => {
@@ -190,8 +190,8 @@ export default function DashboardPage() {
             <h2 className="text-xl font-black mb-4">Quick Actions</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                { href: "/compare", label: "New Comparison", icon: BarChart2, color: "text-violet-400" },
-                { href: "/ai-picks", label: "Get AI Picks", icon: Zap, color: "text-cyan-400" },
+                { href: "/compare", label: "New Comparison", icon: BarChart2, color: "text-[hsl(var(--accent))]" },
+                { href: "/ai-picks", label: "Get AI Picks", icon: Zap, color: "text-[hsl(165_38%_36%)]" },
                 { href: "/rankings", label: "Browse Rankings", icon: TrendingUp, color: "text-emerald-400" },
                 { href: "/trending", label: "See Trending", icon: TrendingUp, color: "text-orange-400" },
               ].map(a => {

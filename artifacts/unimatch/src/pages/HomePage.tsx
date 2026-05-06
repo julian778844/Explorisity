@@ -58,7 +58,7 @@ export default function HomePage() {
               Compare.<br />Decide.
             </span>
             <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-violet-400 to-accent">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary to-[hsl(var(--accent))] font-display">
               Win.
             </span>
           </h1>

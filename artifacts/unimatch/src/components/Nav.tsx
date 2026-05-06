@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, Compass, Scale, Stethoscope, Briefcase, GraduationCap, Mail, LogIn, LogOut, User, X, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
+import Logo, { LogoMark, Wordmark } from "@/components/Logo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Compass, group: "Browse" },
@@ -51,19 +52,8 @@ export default function Nav() {
               <Menu className="w-5 h-5" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 flex items-center justify-center shadow-lg group-hover:shadow-primary/40 transition-all duration-300">
-                <Compass className="w-5 h-5 text-white" strokeWidth={2.5} />
-              </div>
-              <div className="leading-none">
-                <div className="font-black text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-violet-700 via-fuchsia-600 to-cyan-600">
-                  Explorisity
-                </div>
-                <div className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase mt-0.5">
-                  Explore · Compare · Decide
-                </div>
-              </div>
-            </Link>
+            <Logo size="md" withTagline />
+
           </div>
 
           <div className="flex items-center gap-2">
@@ -110,13 +100,9 @@ export default function Nav() {
             className="fixed top-0 left-0 z-[70] h-full w-[320px] max-w-[85vw] bg-background border-r border-border shadow-2xl overflow-y-auto animate-in slide-in-from-left duration-200"
           >
             <div className="p-5 border-b border-border flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 flex items-center justify-center shadow-lg">
-                  <Compass className="w-5 h-5 text-white" strokeWidth={2.5} />
-                </div>
-                <div className="font-black text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-violet-700 via-fuchsia-600 to-cyan-600">
-                  Explorisity
-                </div>
+              <div className="flex items-center gap-3">
+                <LogoMark size={36} />
+                <Wordmark size="md" />
               </div>
               <button
                 onClick={() => setMenuOpen(false)}

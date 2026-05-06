@@ -5,7 +5,7 @@ import RankingsTable, { type Column } from "@/components/RankingsTable";
 const fmtMoney = (n: number) => `$${(n / 1000).toFixed(0)}k`;
 
 const columns: Column<LawSchool>[] = [
-  { key: "medianLSAT", label: "LSAT", numeric: true, format: (r) => <span className="text-violet-600 font-bold">{r.medianLSAT}</span> },
+  { key: "medianLSAT", label: "LSAT", numeric: true, format: (r) => <span className="text-[hsl(var(--accent))] font-bold">{r.medianLSAT}</span> },
   { key: "medianGPA", label: "GPA", numeric: true, format: (r) => r.medianGPA.toFixed(2) },
   { key: "acceptRate", label: "Accept", numeric: true, format: (r) => `${r.acceptRate}%` },
   { key: "tuition", label: "Tuition", numeric: true, format: (r) => fmtMoney(r.tuition) },
@@ -13,14 +13,14 @@ const columns: Column<LawSchool>[] = [
   { key: "employmentPct", label: "Employed", numeric: true, format: (r) => `${r.employmentPct}%` },
   { key: "bigLawPct", label: "BigLaw", numeric: true, format: (r) => <span className="text-emerald-600 font-bold">{r.bigLawPct}%</span> },
   { key: "clerkshipPct", label: "Clerkship", numeric: true, format: (r) => `${r.clerkshipPct}%` },
-  { key: "medianSalary", label: "Salary", numeric: true, format: (r) => <span className="text-cyan-600 font-bold">{fmtMoney(r.medianSalary)}</span> },
+  { key: "medianSalary", label: "Salary", numeric: true, format: (r) => <span className="text-[hsl(165_38%_30%)] font-bold">{fmtMoney(r.medianSalary)}</span> },
 ];
 
 export default function LawRankingsPage() {
   return (
     <div className="min-h-screen px-4 py-10 max-w-[1400px] mx-auto">
       <div className="flex items-start gap-4 mb-8">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center text-white shadow-lg flex-shrink-0">
+        <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-primary-foreground shadow-lg flex-shrink-0">
           <Scale className="w-7 h-7" />
         </div>
         <div>

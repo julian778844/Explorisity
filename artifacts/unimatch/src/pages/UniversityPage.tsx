@@ -202,10 +202,10 @@ export default function UniversityPage() {
             <Badge variant={a.testOptional ? "default" : "outline"} className={a.testOptional ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" : ""}>
               {a.testOptional ? "✓" : "✕"} Test-optional
             </Badge>
-            <Badge variant={a.earlyAction ? "default" : "outline"} className={a.earlyAction ? "bg-violet-500/15 text-violet-700 border-violet-500/30" : ""}>
+            <Badge variant={a.earlyAction ? "default" : "outline"} className={a.earlyAction ? "bg-[hsl(var(--accent)/0.15)] text-primary border-[hsl(var(--accent)/0.3)]" : ""}>
               {a.earlyAction ? "✓" : "✕"} Early Action
             </Badge>
-            <Badge variant={a.earlyDecision ? "default" : "outline"} className={a.earlyDecision ? "bg-cyan-500/15 text-cyan-700 border-cyan-500/30" : ""}>
+            <Badge variant={a.earlyDecision ? "default" : "outline"} className={a.earlyDecision ? "bg-primary/10 text-primary border-primary/20" : ""}>
               {a.earlyDecision ? "✓" : "✕"} Early Decision
             </Badge>
           </div>
@@ -282,7 +282,7 @@ export default function UniversityPage() {
               <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Internship Score</div>
               <div className="flex items-center gap-2">
                 <div className="flex-1 h-2 bg-muted/50 rounded-full overflow-hidden">
-                  <motion.div className="h-full rounded-full bg-cyan-500" initial={{ width: 0 }} animate={{ width: `${uni.internships.score}%` }} transition={{ duration: 1, delay: 0.3 }} />
+                  <motion.div className="h-full rounded-full bg-primary" initial={{ width: 0 }} animate={{ width: `${uni.internships.score}%` }} transition={{ duration: 1, delay: 0.3 }} />
                 </div>
                 <span className="font-mono text-sm font-bold">{uni.internships.score}</span>
               </div>
@@ -349,7 +349,7 @@ export default function UniversityPage() {
             <Stat label="Frosh on Campus" value={`${sl.freshmenOnCampusPct}%`} />
           </div>
           <div className="flex flex-wrap gap-2 mb-3">
-            <Badge variant={sl.housingGuaranteed ? "default" : "outline"} className={sl.housingGuaranteed ? "bg-violet-500/15 text-violet-700 border-violet-500/30" : ""}>
+            <Badge variant={sl.housingGuaranteed ? "default" : "outline"} className={sl.housingGuaranteed ? "bg-[hsl(var(--accent)/0.15)] text-primary border-[hsl(var(--accent)/0.3)]" : ""}>
               <Home className="w-3 h-3 mr-1" /> {sl.housingGuaranteed ? "Housing guaranteed" : "Housing not guaranteed"}
             </Badge>
           </div>
@@ -465,7 +465,7 @@ export default function UniversityPage() {
       {/* OVERVIEW */}
       <div className="bg-gradient-to-br from-primary/10 via-transparent to-accent/10 border border-border rounded-2xl p-6 mb-8">
         <h2 className="font-bold mb-3 flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-violet-500" /> Overview
+          <BookOpen className="w-4 h-4 text-[hsl(var(--accent))]" /> Overview
         </h2>
         <p className="text-muted-foreground leading-relaxed">{uni.aiSummary}</p>
       </div>

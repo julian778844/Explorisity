@@ -5,15 +5,15 @@ import RankingsTable, { type Column } from "@/components/RankingsTable";
 const fmtMoney = (n: number) => `$${(n / 1000).toFixed(0)}k`;
 
 const columns: Column<MedSchool>[] = [
-  { key: "medianMCAT", label: "MCAT", numeric: true, format: (r) => <span className="text-violet-600 font-bold">{r.medianMCAT}</span> },
+  { key: "medianMCAT", label: "MCAT", numeric: true, format: (r) => <span className="text-[hsl(var(--accent))] font-bold">{r.medianMCAT}</span> },
   { key: "medianGPA", label: "GPA", numeric: true, format: (r) => r.medianGPA.toFixed(2) },
   { key: "acceptRate", label: "Accept", numeric: true, format: (r) => `${r.acceptRate}%` },
   { key: "tuition", label: "Tuition", numeric: true, format: (r) => r.tuition === 0 ? <span className="text-emerald-600 font-bold">Free</span> : fmtMoney(r.tuition) },
   { key: "matchRate", label: "Match", numeric: true, format: (r) => `${r.matchRate}%` },
   { key: "primaryCarePct", label: "Primary Care", numeric: true, format: (r) => `${r.primaryCarePct}%` },
-  { key: "researchFunding", label: "NIH $M", numeric: true, format: (r) => <span className="text-cyan-600 font-bold">${r.researchFunding}M</span> },
+  { key: "researchFunding", label: "NIH $M", numeric: true, format: (r) => <span className="text-[hsl(165_38%_30%)] font-bold">${r.researchFunding}M</span> },
   { key: "focus", label: "Focus", format: (r) => (
-    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.focus === "Research" ? "bg-violet-100 text-violet-700" : r.focus === "Primary Care" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{r.focus}</span>
+    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.focus === "Research" ? "bg-[hsl(var(--accent)/0.12)] text-primary" : r.focus === "Primary Care" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{r.focus}</span>
   ) },
   { key: "inStateRequired", label: "In-State", format: (r) => r.inStateRequired ? <span className="text-xs text-amber-700">Preferred</span> : <span className="text-xs text-muted-foreground">No pref</span>, sortValue: (r) => r.inStateRequired ? 1 : 0 },
 ];

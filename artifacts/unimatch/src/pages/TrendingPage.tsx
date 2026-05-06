@@ -90,8 +90,8 @@ export default function TrendingPage() {
 
       <div className="grid grid-cols-3 gap-4 mb-10">
         {[
-          { label: "Active Debates", value: "10", icon: Zap, color: "text-violet-400" },
-          { label: "Votes This Week", value: "128k", icon: Users, color: "text-cyan-400" },
+          { label: "Active Debates", value: "10", icon: Zap, color: "text-[hsl(var(--accent))]" },
+          { label: "Votes This Week", value: "128k", icon: Users, color: "text-[hsl(165_38%_36%)]" },
           { label: "Hottest Topic", value: "MIT vs Stanford", icon: TrendingUp, color: "text-orange-400" },
         ].map(s => {
           const Icon = s.icon;

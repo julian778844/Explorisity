@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -60,6 +60,7 @@
   --font-sans: var(--app-font-sans);
   --font-serif: var(--app-font-serif);
   --font-mono: var(--app-font-mono);
+  --font-display: var(--app-font-display);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -68,51 +69,53 @@
 }
 
 :root {
-  --button-outline: rgba(15,23,42, .08);
-  --badge-outline: rgba(15,23,42, .06);
+  --button-outline: rgba(14,31,58, .10);
+  --badge-outline: rgba(14,31,58, .08);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(15,23,42, .04);
-  --elevate-2: rgba(15,23,42, .07);
+  --elevate-1: rgba(14,31,58, .04);
+  --elevate-2: rgba(14,31,58, .07);
 
-  --background: 220 30% 98%;
-  --foreground: 225 30% 12%;
-  --border: 225 18% 90%;
+  /* Editorial premium palette: Cream paper · Oxford ink · Heritage gold */
+  --background: 36 38% 97%;
+  --foreground: 215 50% 13%;
+  --border: 36 22% 87%;
   --card: 0 0% 100%;
-  --card-foreground: 225 30% 12%;
-  --card-border: 225 18% 90%;
-  --sidebar: 220 30% 98%;
-  --sidebar-foreground: 225 30% 12%;
-  --sidebar-border: 225 18% 90%;
-  --sidebar-primary: 258 84% 58%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 225 22% 94%;
-  --sidebar-accent-foreground: 225 30% 12%;
-  --sidebar-ring: 258 84% 58%;
+  --card-foreground: 215 50% 13%;
+  --card-border: 36 22% 87%;
+  --sidebar: 36 38% 97%;
+  --sidebar-foreground: 215 50% 13%;
+  --sidebar-border: 36 22% 87%;
+  --sidebar-primary: 215 62% 16%;
+  --sidebar-primary-foreground: 36 38% 97%;
+  --sidebar-accent: 36 28% 92%;
+  --sidebar-accent-foreground: 215 50% 13%;
+  --sidebar-ring: 41 65% 50%;
   --popover: 0 0% 100%;
-  --popover-foreground: 225 30% 12%;
-  --popover-border: 225 18% 90%;
-  --primary: 258 84% 58%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 225 22% 94%;
-  --secondary-foreground: 225 30% 18%;
-  --muted: 225 22% 94%;
-  --muted-foreground: 225 12% 45%;
-  --accent: 190 90% 45%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 78% 55%;
-  --destructive-foreground: 0 0% 100%;
-  --input: 225 18% 92%;
-  --ring: 258 84% 58%;
-  --chart-1: 258 84% 58%;
-  --chart-2: 190 90% 45%;
-  --chart-3: 322 80% 55%;
-  --chart-4: 150 60% 42%;
-  --chart-5: 32 95% 55%;
+  --popover-foreground: 215 50% 13%;
+  --popover-border: 36 22% 87%;
+  --primary: 215 62% 16%;
+  --primary-foreground: 36 38% 97%;
+  --secondary: 36 28% 92%;
+  --secondary-foreground: 215 50% 18%;
+  --muted: 36 24% 93%;
+  --muted-foreground: 215 14% 38%;
+  --accent: 38 78% 36%;
+  --accent-foreground: 36 38% 97%;
+  --destructive: 8 72% 48%;
+  --destructive-foreground: 36 38% 97%;
+  --input: 36 22% 90%;
+  --ring: 41 65% 50%;
+  --chart-1: 215 62% 22%;
+  --chart-2: 41 65% 50%;
+  --chart-3: 12 62% 50%;
+  --chart-4: 165 38% 36%;
+  --chart-5: 285 32% 44%;
 
-  --app-font-sans: 'Outfit', sans-serif;
-  --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: 0.875rem;
+  --app-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --app-font-serif: 'Fraunces', Georgia, serif;
+  --app-font-mono: 'JetBrains Mono', Menlo, monospace;
+  --app-font-display: 'Fraunces', Georgia, serif;
+  --radius: 0.75rem;
   
   --shadow-2xs: 0px 1px 2px 0px rgba(15,23,42,0.04);
   --shadow-xs: 0px 1px 2px 0px rgba(15,23,42,0.04);
@@ -149,10 +152,14 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     background-image:
-      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(258 84% 58% / 0.10), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 100% 0%, hsl(190 90% 45% / 0.08), transparent 50%),
-      radial-gradient(ellipse 60% 50% at 0% 30%, hsl(322 80% 55% / 0.06), transparent 50%);
+      radial-gradient(ellipse 70% 50% at 50% -10%, hsl(41 65% 50% / 0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, hsl(215 62% 22% / 0.06), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 0% 30%, hsl(41 70% 60% / 0.05), transparent 50%);
     background-attachment: fixed;
+  }
+  .font-display {
+    font-family: var(--app-font-display);
+    font-optical-sizing: auto;
   }
   
 

@@ -86,7 +86,7 @@ export default function AiPicksPage() {
     <div className="min-h-screen px-4 py-10 max-w-5xl mx-auto">
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-2">
-          <Zap className="w-6 h-6 text-violet-400" />
+          <Zap className="w-6 h-6 text-[hsl(var(--accent))]" />
           <h1 className="text-4xl font-black tracking-tight">AI Picks</h1>
         </div>
         <p className="text-muted-foreground">Answer three questions. Get your personalized top school list.</p>
@@ -222,7 +222,7 @@ export default function AiPicksPage() {
                     <div className="flex flex-wrap gap-3 text-xs">
                       <span className="text-emerald-400 font-mono">${(uni.careerOutcomes.medianSalary / 1000).toFixed(0)}k median</span>
                       <span className="text-muted-foreground">{uni.acceptanceRate}% accept</span>
-                      <span className="text-violet-500">Value {uni.valueScore}/100</span>
+                      <span className="text-[hsl(var(--accent))]">Value {uni.valueScore}/100</span>
                     </div>
                   </div>
                   <div className="flex flex-col gap-2 flex-shrink-0">

@@ -14,6 +14,7 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 
 - React 18 + Vite, TypeScript, Wouter routing, **@tanstack/react-query** for server state
 - Tailwind v4, **light theme** (HSL tokens in `index.css` `:root`; never apply `.dark`)
+- **Editorial premium brand**: Cream paper bg + Oxford ink primary + Heritage gold accent. Display: **Fraunces** (variable serif w/ optical sizing). Body: **Inter**.
 - Framer Motion, Recharts, shadcn/ui, lucide-react
 - API: Express + Zod (`@workspace/api-zod`), Drizzle ORM + Postgres, **bcryptjs** + **express-session** + **connect-pg-simple** (cookie `explorisity.sid`, sameSite lax, 30d, trust proxy 1)
 
@@ -24,6 +25,8 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
   - `artifacts/unimatch/src/lib/auth.tsx` — `AuthProvider`, `useAuth()`, **global SignInModal** (Sign In + Sign Up tabs, password 8+, redirects /profile on success)
   - `artifacts/unimatch/src/lib/follows.ts` — `useFollows()` with optimistic add/remove; opens sign-in modal if anon
   - `artifacts/unimatch/src/lib/schoolPhotos.ts` — `SCHOOL_DOMAINS` (~150 IDs → official domains), `HERO_PHOTOS` (~70 Wikimedia Commons campus URLs), `GRAD_TO_PARENT` cross-link, `FALLBACK_POOL` of 12 Unsplash photos. Helpers: `getDomain`, `getLogoUrl`, `getHeroPhoto`
+  - `artifacts/unimatch/src/components/Logo.tsx` — brand identity: `<LogoMark>` (custom SVG crest with stylized "E"/podium mark in navy+gold), `<Wordmark>` (Fraunces serif with gold "i" accent), `<Logo>` composite link
+  - `artifacts/unimatch/public/favicon.svg` — same crest mark
   - `artifacts/unimatch/src/components/SchoolLogo.tsx` — Clearbit logo with `onError` → colored monogram fallback
   - `artifacts/unimatch/src/components/Nav.tsx` — drawer + auth-aware (Sign In button or avatar/profile link); Trade link included
   - `artifacts/unimatch/src/components/RankingsTable.tsx` — generic clickable rows + SchoolLogo + follow heart (requires `schoolType` prop)
@@ -42,7 +45,8 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 - **SchoolLogo strategy**: `LOGO_OVERRIDES` (55 hand-curated Wikipedia PNG thumbnails for top schools) → Clearbit CDN (`logo.clearbit.com/{domain}`) → colored monogram. Two-step fallback in `SchoolLogo.tsx`. Both rendered the same size (32–84px) so layouts never shift.
 - **Campus photos**: `HERO_PHOTOS` map (~70 hand-curated Wikimedia URLs) + `GRAD_TO_PARENT` (law/med/mba schools fall back to their parent campus photo) + `FALLBACK_POOL` (12 generic university photos chosen deterministically by id-hash).
 - **One generic SchoolProfilePage** at `/school/:type/:id` handles law/med/mba/trade with type-specific stat grids; undergrad keeps its existing rich `/university/:id` page.
-- Light theme is the only theme. Buttons sitting on `bg-primary` use `text-primary-foreground` (white) for contrast.
+- Light theme is the only theme. Primary is **Oxford ink navy** (`hsl(215 62% 16%)`), accent is **Heritage gold** (`hsl(41 65% 48%)`), background is **Cream paper** (`hsl(36 38% 97%)`). Buttons sitting on `bg-primary` use `text-primary-foreground` (cream) for contrast.
+- **Brand mark**: Custom SVG crest (rounded-square, ink gradient, gold-bordered) with a stylized "E" formed by a vertical stroke + 3 descending horizontal bars (reads as both letter E and a ranking podium). North-star dot top-right represents "decide". Single-color version works at 32px favicon size.
 - Wouter `base` lets the app live under `/unimatch` without code knowing.
 - **Rankings use computed `prestigeScore` and `valueScore`** for undergrad (selectivity 30% / salary 20% / research 20% / tier 20% / employment 10% for prestige; salary-to-cost 40% / employment 20% / affordability 20% / tier floor 20% for value).
 - **US-only by default**: undergrad rankings default to `filterType: "US"` (everything except `type === "International"`); MBA rankings pass `defaultFilters={{ region: "US" }}` to RankingsTable. International schools surface only when the user explicitly opts in. International MBA programs are renumbered to ranks 46–62 so the global rank list has no duplicates (US 1–45 follows US News, international 46+ follows Financial Times order).
