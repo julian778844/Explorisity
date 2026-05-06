@@ -67,7 +67,7 @@ export function Wordmark({ size = "md", withTagline = false }: WordmarkProps) {
         className={`font-display font-bold tracking-tight text-foreground ${wordSize}`}
         style={{ letterSpacing: "-0.025em" }}
       >
-        Explor<span style={{ color: "hsl(38 78% 42%)" }}>i</span>sity
+        Explor<span className="text-[hsl(var(--accent))]">i</span>sity
       </div>
       {withTagline && (
         <div className="text-[10px] text-muted-foreground font-medium tracking-[0.18em] uppercase mt-1">
