@@ -244,209 +244,213 @@ export const SCHOOL_DOMAINS: Record<string, string> = {
 // 429 responses from bulk testing = rate-limited server-side only; browsers load fine.
 const W = "https://commons.wikimedia.org/wiki/Special:FilePath";
 
+// Each entry is either a plain URL (uncaptioned) or { url, caption } so the
+// carousel can show "Widener Library" / "Memorial Hall" pills over each slide.
+export type HeroPhoto = string | { url: string; caption: string };
+
 // Multi-photo registry. Each school has an ordered list of campus shots.
 // Top-tier schools have 3+ photos so the carousel can rotate; others have a single shot.
 // Carousel silently drops any image that fails to load.
-export const HERO_PHOTOS: Record<string, string[]> = {
+export const HERO_PHOTOS: Record<string, HeroPhoto[]> = {
   // Ivies — 3+ shots each
   harvard: [
-    `${W}/Widener_Library_Harvard_University.jpg?width=1280`,
-    `${W}/Memorial_Hall%2C_Harvard_University.jpg?width=1280`,
-    `${W}/Harvard_Yard_(13348149973).jpg?width=1280`,
+    { url: `${W}/Widener_Library_Harvard_University.jpg?width=1280`, caption: "Widener Library" },
+    { url: `${W}/Memorial_Hall%2C_Harvard_University.jpg?width=1280`, caption: "Memorial Hall" },
+    { url: `${W}/Harvard_Yard_(13348149973).jpg?width=1280`, caption: "Harvard Yard" },
   ],
   yale: [
-    `${W}/Old_Campus_Yale_University.jpg?width=1280`,
-    `${W}/Sterling_Memorial_Library_at_Yale_University.jpg?width=1280`,
-    `${W}/Harkness_Tower_-_Yale_University.jpg?width=1280`,
+    { url: `${W}/Old_Campus_Yale_University.jpg?width=1280`, caption: "Old Campus" },
+    { url: `${W}/Sterling_Memorial_Library_at_Yale_University.jpg?width=1280`, caption: "Sterling Memorial Library" },
+    { url: `${W}/Harkness_Tower_-_Yale_University.jpg?width=1280`, caption: "Harkness Tower" },
   ],
   princeton: [
-    `${W}/Nassau_Hall_Princeton_University.jpg?width=1280`,
-    `${W}/Princeton_University_Chapel.jpg?width=1280`,
-    `${W}/Blair_Hall%2C_Princeton_University.jpg?width=1280`,
+    { url: `${W}/Nassau_Hall_Princeton_University.jpg?width=1280`, caption: "Nassau Hall" },
+    { url: `${W}/Princeton_University_Chapel.jpg?width=1280`, caption: "University Chapel" },
+    { url: `${W}/Blair_Hall%2C_Princeton_University.jpg?width=1280`, caption: "Blair Hall" },
   ],
   columbia: [
-    `${W}/Low_Memorial_Library.jpg?width=1280`,
-    `${W}/Butler_Library_Columbia_University.jpg?width=1280`,
-    `${W}/Alma_Mater_Columbia_University.jpg?width=1280`,
+    { url: `${W}/Low_Memorial_Library.jpg?width=1280`, caption: "Low Memorial Library" },
+    { url: `${W}/Butler_Library_Columbia_University.jpg?width=1280`, caption: "Butler Library" },
+    { url: `${W}/Alma_Mater_Columbia_University.jpg?width=1280`, caption: "Alma Mater statue" },
   ],
   upenn: [
-    `${W}/College_Hall%2C_University_of_Pennsylvania.jpg?width=1280`,
-    `${W}/Fisher_Fine_Arts_Library%2C_University_of_Pennsylvania.jpg?width=1280`,
-    `${W}/Locust_Walk_University_of_Pennsylvania.jpg?width=1280`,
+    { url: `${W}/College_Hall%2C_University_of_Pennsylvania.jpg?width=1280`, caption: "College Hall" },
+    { url: `${W}/Fisher_Fine_Arts_Library%2C_University_of_Pennsylvania.jpg?width=1280`, caption: "Fisher Fine Arts Library" },
+    { url: `${W}/Locust_Walk_University_of_Pennsylvania.jpg?width=1280`, caption: "Locust Walk" },
   ],
   brown: [
-    `${W}/Brown_University_Van_Wickle_Gates.jpg?width=1280`,
-    `${W}/University_Hall_Brown_University.jpg?width=1280`,
-    `${W}/John_Hay_Library_Brown_University.jpg?width=1280`,
+    { url: `${W}/Brown_University_Van_Wickle_Gates.jpg?width=1280`, caption: "Van Wickle Gates" },
+    { url: `${W}/University_Hall_Brown_University.jpg?width=1280`, caption: "University Hall" },
+    { url: `${W}/John_Hay_Library_Brown_University.jpg?width=1280`, caption: "John Hay Library" },
   ],
   dartmouth: [
-    `${W}/Baker_Library%2C_Dartmouth_College.jpg?width=1280`,
-    `${W}/Dartmouth_Hall_2007.jpg?width=1280`,
-    `${W}/Dartmouth_College_Green.jpg?width=1280`,
+    { url: `${W}/Baker_Library%2C_Dartmouth_College.jpg?width=1280`, caption: "Baker Library" },
+    { url: `${W}/Dartmouth_Hall_2007.jpg?width=1280`, caption: "Dartmouth Hall" },
+    { url: `${W}/Dartmouth_College_Green.jpg?width=1280`, caption: "The Green" },
   ],
   cornell: [
-    `${W}/McGraw_Tower%2C_Cornell_University%2C_Ithaca%2C_NY.jpg?width=1280`,
-    `${W}/Uris_Library_Cornell_University.jpg?width=1280`,
-    `${W}/Cornell_University%2C_Sage_Hall.jpg?width=1280`,
+    { url: `${W}/McGraw_Tower%2C_Cornell_University%2C_Ithaca%2C_NY.jpg?width=1280`, caption: "McGraw Tower" },
+    { url: `${W}/Uris_Library_Cornell_University.jpg?width=1280`, caption: "Uris Library" },
+    { url: `${W}/Cornell_University%2C_Sage_Hall.jpg?width=1280`, caption: "Sage Hall" },
   ],
   // Elite privates
   mit: [
-    `${W}/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg?width=1280`,
-    `${W}/Killian_Court_MIT.jpg?width=1280`,
-    `${W}/Stata_Center_MIT.jpg?width=1280`,
+    { url: `${W}/MIT_Building_10_and_the_Great_Dome%2C_Cambridge_MA.jpg?width=1280`, caption: "Building 10 & the Great Dome" },
+    { url: `${W}/Killian_Court_MIT.jpg?width=1280`, caption: "Killian Court" },
+    { url: `${W}/Stata_Center_MIT.jpg?width=1280`, caption: "Stata Center" },
   ],
   stanford: [
-    `${W}/Stanford_University_Memorial_Church_front%2C_Jan_2006.jpg?width=1280`,
-    `${W}/Hoover_Tower_2009.jpg?width=1280`,
-    `${W}/Stanford_Oval_(September_2018).jpg?width=1280`,
+    { url: `${W}/Stanford_University_Memorial_Church_front%2C_Jan_2006.jpg?width=1280`, caption: "Memorial Church" },
+    { url: `${W}/Hoover_Tower_2009.jpg?width=1280`, caption: "Hoover Tower" },
+    { url: `${W}/Stanford_Oval_(September_2018).jpg?width=1280`, caption: "The Oval" },
   ],
   caltech: [
-    `${W}/Millikan_Library_Caltech.jpg?width=1280`,
-    `${W}/Caltech_Beckman_Auditorium.jpg?width=1280`,
-    `${W}/Caltech_entrance.jpg?width=1280`,
+    { url: `${W}/Millikan_Library_Caltech.jpg?width=1280`, caption: "Millikan Library" },
+    { url: `${W}/Caltech_Beckman_Auditorium.jpg?width=1280`, caption: "Beckman Auditorium" },
+    { url: `${W}/Caltech_entrance.jpg?width=1280`, caption: "Campus entrance" },
   ],
   uchicago: [
-    `${W}/Hutchinson_Court%2C_University_of_Chicago.jpg?width=1280`,
-    `${W}/Harper_Memorial_Library%2C_University_of_Chicago.jpg?width=1280`,
-    `${W}/Rockefeller_Memorial_Chapel_University_of_Chicago.jpg?width=1280`,
+    { url: `${W}/Hutchinson_Court%2C_University_of_Chicago.jpg?width=1280`, caption: "Hutchinson Court" },
+    { url: `${W}/Harper_Memorial_Library%2C_University_of_Chicago.jpg?width=1280`, caption: "Harper Memorial Library" },
+    { url: `${W}/Rockefeller_Memorial_Chapel_University_of_Chicago.jpg?width=1280`, caption: "Rockefeller Memorial Chapel" },
   ],
   duke: [
-    `${W}/Duke_Chapel_Aerial_View.jpg?width=1280`,
-    `${W}/Duke_University_East_Campus.jpg?width=1280`,
-    `${W}/Cameron_Indoor_Stadium_Duke.jpg?width=1280`,
+    { url: `${W}/Duke_Chapel_Aerial_View.jpg?width=1280`, caption: "Duke Chapel" },
+    { url: `${W}/Duke_University_East_Campus.jpg?width=1280`, caption: "East Campus" },
+    { url: `${W}/Cameron_Indoor_Stadium_Duke.jpg?width=1280`, caption: "Cameron Indoor Stadium" },
   ],
   jhu: [
-    `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`,
-    `${W}/JHU_Homewood_Campus_2019.jpg?width=1280`,
-    `${W}/Shriver_Hall_Johns_Hopkins_University.jpg?width=1280`,
+    { url: `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`, caption: "Gilman Hall" },
+    { url: `${W}/JHU_Homewood_Campus_2019.jpg?width=1280`, caption: "Homewood Campus" },
+    { url: `${W}/Shriver_Hall_Johns_Hopkins_University.jpg?width=1280`, caption: "Shriver Hall" },
   ],
   "johns-hopkins": [
-    `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`,
-    `${W}/JHU_Homewood_Campus_2019.jpg?width=1280`,
-    `${W}/Shriver_Hall_Johns_Hopkins_University.jpg?width=1280`,
+    { url: `${W}/Gilman_Hall_Johns_Hopkins_University.jpg?width=1280`, caption: "Gilman Hall" },
+    { url: `${W}/JHU_Homewood_Campus_2019.jpg?width=1280`, caption: "Homewood Campus" },
+    { url: `${W}/Shriver_Hall_Johns_Hopkins_University.jpg?width=1280`, caption: "Shriver Hall" },
   ],
-  vanderbilt:   [`${W}/Kirkland_Hall_Vanderbilt_University.jpg?width=1280`],
-  rice:         [`${W}/Lovett_Hall%2C_Rice_University.jpg?width=1280`],
-  "notre-dame": [`${W}/Notre_Dame_main_building_golden_dome.jpg?width=1280`],
-  georgetown:   [`${W}/Healy_Hall.jpg?width=1280`],
-  emory:        [`${W}/Candler_Library_Emory_University.jpg?width=1280`],
-  washu:        [`${W}/Brookings_Hall_Washington_University_in_St_Louis.jpg?width=1280`],
-  nyu:          [`${W}/NYU_Law_Vanderbilt_Hall.jpg?width=1280`],
-  cmu:          [`${W}/Hamerschlag_Hall_Carnegie_Mellon.jpg?width=1280`],
-  northwestern: [`${W}/Fisk_Hall_Northwestern.jpg?width=1280`],
+  vanderbilt:   [{ url: `${W}/Kirkland_Hall_Vanderbilt_University.jpg?width=1280`, caption: "Kirkland Hall" }],
+  rice:         [{ url: `${W}/Lovett_Hall%2C_Rice_University.jpg?width=1280`, caption: "Lovett Hall" }],
+  "notre-dame": [{ url: `${W}/Notre_Dame_main_building_golden_dome.jpg?width=1280`, caption: "Main Building & Golden Dome" }],
+  georgetown:   [{ url: `${W}/Healy_Hall.jpg?width=1280`, caption: "Healy Hall" }],
+  emory:        [{ url: `${W}/Candler_Library_Emory_University.jpg?width=1280`, caption: "Candler Library" }],
+  washu:        [{ url: `${W}/Brookings_Hall_Washington_University_in_St_Louis.jpg?width=1280`, caption: "Brookings Hall" }],
+  nyu:          [{ url: `${W}/NYU_Law_Vanderbilt_Hall.jpg?width=1280`, caption: "Vanderbilt Hall" }],
+  cmu:          [{ url: `${W}/Hamerschlag_Hall_Carnegie_Mellon.jpg?width=1280`, caption: "Hamerschlag Hall" }],
+  northwestern: [{ url: `${W}/Fisk_Hall_Northwestern.jpg?width=1280`, caption: "Fisk Hall" }],
   // Top public flagships — 2-3 shots for biggest names
   berkeley: [
-    `${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`,
-    `${W}/Doe_Memorial_Library_UC_Berkeley.jpg?width=1280`,
-    `${W}/Sather_Gate_UC_Berkeley.jpg?width=1280`,
+    { url: `${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`, caption: "Sather Tower" },
+    { url: `${W}/Doe_Memorial_Library_UC_Berkeley.jpg?width=1280`, caption: "Doe Memorial Library" },
+    { url: `${W}/Sather_Gate_UC_Berkeley.jpg?width=1280`, caption: "Sather Gate" },
   ],
   "uc-berkeley": [
-    `${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`,
-    `${W}/Doe_Memorial_Library_UC_Berkeley.jpg?width=1280`,
-    `${W}/Sather_Gate_UC_Berkeley.jpg?width=1280`,
+    { url: `${W}/Sather_Tower%2C_UC_Berkeley.jpg?width=1280`, caption: "Sather Tower" },
+    { url: `${W}/Doe_Memorial_Library_UC_Berkeley.jpg?width=1280`, caption: "Doe Memorial Library" },
+    { url: `${W}/Sather_Gate_UC_Berkeley.jpg?width=1280`, caption: "Sather Gate" },
   ],
   ucla: [
-    `${W}/Royce_Hall%2C_UCLA.jpg?width=1280`,
-    `${W}/Powell_Library_UCLA.jpg?width=1280`,
-    `${W}/Janss_Steps_UCLA.jpg?width=1280`,
+    { url: `${W}/Royce_Hall%2C_UCLA.jpg?width=1280`, caption: "Royce Hall" },
+    { url: `${W}/Powell_Library_UCLA.jpg?width=1280`, caption: "Powell Library" },
+    { url: `${W}/Janss_Steps_UCLA.jpg?width=1280`, caption: "Janss Steps" },
   ],
   umich: [
-    `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`,
-    `${W}/The_Diag_at_the_University_of_Michigan.jpg?width=1280`,
-    `${W}/Hill_Auditorium_University_of_Michigan.jpg?width=1280`,
+    { url: `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`, caption: "Law Quadrangle" },
+    { url: `${W}/The_Diag_at_the_University_of_Michigan.jpg?width=1280`, caption: "The Diag" },
+    { url: `${W}/Hill_Auditorium_University_of_Michigan.jpg?width=1280`, caption: "Hill Auditorium" },
   ],
   michigan: [
-    `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`,
-    `${W}/The_Diag_at_the_University_of_Michigan.jpg?width=1280`,
-    `${W}/Hill_Auditorium_University_of_Michigan.jpg?width=1280`,
+    { url: `${W}/University_of_Michigan_Law_Quad.jpg?width=1280`, caption: "Law Quadrangle" },
+    { url: `${W}/The_Diag_at_the_University_of_Michigan.jpg?width=1280`, caption: "The Diag" },
+    { url: `${W}/Hill_Auditorium_University_of_Michigan.jpg?width=1280`, caption: "Hill Auditorium" },
   ],
   unc: [
-    `${W}/Old_Well_UNC.jpg?width=1280`,
-    `${W}/Wilson_Library_UNC.jpg?width=1280`,
-    `${W}/UNC_Chapel_Hill_Bell_Tower.jpg?width=1280`,
+    { url: `${W}/Old_Well_UNC.jpg?width=1280`, caption: "The Old Well" },
+    { url: `${W}/Wilson_Library_UNC.jpg?width=1280`, caption: "Wilson Library" },
+    { url: `${W}/UNC_Chapel_Hill_Bell_Tower.jpg?width=1280`, caption: "Morehead-Patterson Bell Tower" },
   ],
   "unc-chapel-hill": [
-    `${W}/Old_Well_UNC.jpg?width=1280`,
-    `${W}/Wilson_Library_UNC.jpg?width=1280`,
-    `${W}/UNC_Chapel_Hill_Bell_Tower.jpg?width=1280`,
+    { url: `${W}/Old_Well_UNC.jpg?width=1280`, caption: "The Old Well" },
+    { url: `${W}/Wilson_Library_UNC.jpg?width=1280`, caption: "Wilson Library" },
+    { url: `${W}/UNC_Chapel_Hill_Bell_Tower.jpg?width=1280`, caption: "Morehead-Patterson Bell Tower" },
   ],
   uva: [
-    `${W}/Rotunda_at_UVA.jpg?width=1280`,
-    `${W}/UVa_Lawn_aerial.jpg?width=1280`,
-    `${W}/Old_Cabell_Hall_UVA.jpg?width=1280`,
+    { url: `${W}/Rotunda_at_UVA.jpg?width=1280`, caption: "The Rotunda" },
+    { url: `${W}/UVa_Lawn_aerial.jpg?width=1280`, caption: "The Lawn" },
+    { url: `${W}/Old_Cabell_Hall_UVA.jpg?width=1280`, caption: "Old Cabell Hall" },
   ],
   "ut-austin": [
-    `${W}/University_of_Texas_at_Austin_tower.jpg?width=1280`,
-    `${W}/UT_Austin_Main_Building_at_night.jpg?width=1280`,
-    `${W}/UT_Austin_South_Mall.jpg?width=1280`,
+    { url: `${W}/University_of_Texas_at_Austin_tower.jpg?width=1280`, caption: "UT Tower" },
+    { url: `${W}/UT_Austin_Main_Building_at_night.jpg?width=1280`, caption: "Main Building at night" },
+    { url: `${W}/UT_Austin_South_Mall.jpg?width=1280`, caption: "South Mall" },
   ],
-  uiuc:         [`${W}/Foellinger_Auditorium_UIUC.jpg?width=1280`],
-  "penn-state": [`${W}/Old_Main_Penn_State.jpg?width=1280`],
+  uiuc:         [{ url: `${W}/Foellinger_Auditorium_UIUC.jpg?width=1280`, caption: "Foellinger Auditorium" }],
+  "penn-state": [{ url: `${W}/Old_Main_Penn_State.jpg?width=1280`, caption: "Old Main" }],
   wisconsin: [
-    `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`,
-    `${W}/Memorial_Union_University_of_Wisconsin-Madison.jpg?width=1280`,
+    { url: `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`, caption: "Bascom Hall" },
+    { url: `${W}/Memorial_Union_University_of_Wisconsin-Madison.jpg?width=1280`, caption: "Memorial Union" },
   ],
   "uw-madison": [
-    `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`,
-    `${W}/Memorial_Union_University_of_Wisconsin-Madison.jpg?width=1280`,
+    { url: `${W}/Bascom_Hall%2C_University_of_Wisconsin-Madison.jpg?width=1280`, caption: "Bascom Hall" },
+    { url: `${W}/Memorial_Union_University_of_Wisconsin-Madison.jpg?width=1280`, caption: "Memorial Union" },
   ],
   "georgia-tech": [
-    `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`,
-    `${W}/Georgia_Tech_Klaus_Computing_Building.jpg?width=1280`,
-    `${W}/Georgia_Tech_Campanile.jpg?width=1280`,
+    { url: `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`, caption: "Tech Tower" },
+    { url: `${W}/Georgia_Tech_Klaus_Computing_Building.jpg?width=1280`, caption: "Klaus Computing Building" },
+    { url: `${W}/Georgia_Tech_Campanile.jpg?width=1280`, caption: "The Campanile" },
   ],
   gatech: [
-    `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`,
-    `${W}/Georgia_Tech_Klaus_Computing_Building.jpg?width=1280`,
-    `${W}/Georgia_Tech_Campanile.jpg?width=1280`,
+    { url: `${W}/Tech_Tower%2C_Georgia_Tech.jpg?width=1280`, caption: "Tech Tower" },
+    { url: `${W}/Georgia_Tech_Klaus_Computing_Building.jpg?width=1280`, caption: "Klaus Computing Building" },
+    { url: `${W}/Georgia_Tech_Campanile.jpg?width=1280`, caption: "The Campanile" },
   ],
-  ucsd:         [`${W}/Geisel_Library%2C_UCSD.jpg?width=1280`],
-  "uc-san-diego": [`${W}/Geisel_Library%2C_UCSD.jpg?width=1280`],
-  ucsb:         [`${W}/Storke_Tower_UCSB.jpg?width=1280`],
-  "uc-santa-barbara": [`${W}/Storke_Tower_UCSB.jpg?width=1280`],
-  florida:      [`${W}/Century_Tower_University_of_Florida.jpg?width=1280`],
-  ufl:          [`${W}/Century_Tower_University_of_Florida.jpg?width=1280`],
-  "ohio-state": [`${W}/Ohio_State_Oval.jpg?width=1280`],
-  purdue:       [`${W}/Purdue_Bell_Tower.jpg?width=1280`],
-  washington:   [`${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`],
-  uw:           [`${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`],
+  ucsd:         [{ url: `${W}/Geisel_Library%2C_UCSD.jpg?width=1280`, caption: "Geisel Library" }],
+  "uc-san-diego": [{ url: `${W}/Geisel_Library%2C_UCSD.jpg?width=1280`, caption: "Geisel Library" }],
+  ucsb:         [{ url: `${W}/Storke_Tower_UCSB.jpg?width=1280`, caption: "Storke Tower" }],
+  "uc-santa-barbara": [{ url: `${W}/Storke_Tower_UCSB.jpg?width=1280`, caption: "Storke Tower" }],
+  florida:      [{ url: `${W}/Century_Tower_University_of_Florida.jpg?width=1280`, caption: "Century Tower" }],
+  ufl:          [{ url: `${W}/Century_Tower_University_of_Florida.jpg?width=1280`, caption: "Century Tower" }],
+  "ohio-state": [{ url: `${W}/Ohio_State_Oval.jpg?width=1280`, caption: "The Oval" }],
+  purdue:       [{ url: `${W}/Purdue_Bell_Tower.jpg?width=1280`, caption: "Purdue Bell Tower" }],
+  washington:   [{ url: `${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`, caption: "Suzzallo Library" }],
+  uw:           [{ url: `${W}/Suzzallo_Library%2C_University_of_Washington.jpg?width=1280`, caption: "Suzzallo Library" }],
   // Top LACs
   williams: [
-    `${W}/Williams_College_chapel.jpg?width=1280`,
-    `${W}/Chapin_Hall_Williams_College.jpg?width=1280`,
+    { url: `${W}/Williams_College_chapel.jpg?width=1280`, caption: "Thompson Memorial Chapel" },
+    { url: `${W}/Chapin_Hall_Williams_College.jpg?width=1280`, caption: "Chapin Hall" },
   ],
   amherst: [
-    `${W}/Amherst_College.jpg?width=1280`,
-    `${W}/Johnson_Chapel_Amherst_College.jpg?width=1280`,
+    { url: `${W}/Amherst_College.jpg?width=1280`, caption: "Main quad" },
+    { url: `${W}/Johnson_Chapel_Amherst_College.jpg?width=1280`, caption: "Johnson Chapel" },
   ],
   swarthmore: [
-    `${W}/Parrish_Hall_Swarthmore.jpg?width=1280`,
-    `${W}/Clothier_Hall_Swarthmore_College.jpg?width=1280`,
+    { url: `${W}/Parrish_Hall_Swarthmore.jpg?width=1280`, caption: "Parrish Hall" },
+    { url: `${W}/Clothier_Hall_Swarthmore_College.jpg?width=1280`, caption: "Clothier Hall" },
   ],
-  pomona:       [`${W}/Frary_Hall_Pomona_College.jpg?width=1280`],
-  wellesley:    [`${W}/Wellesley_College_Library.jpg?width=1280`],
-  bowdoin:      [`${W}/Bowdoin_College_Chapel.jpg?width=1280`],
-  middlebury:   [`${W}/Old_Chapel_Middlebury_College.jpg?width=1280`],
-  "west-point": [`${W}/United_States_Military_Academy.jpg?width=1280`],
+  pomona:       [{ url: `${W}/Frary_Hall_Pomona_College.jpg?width=1280`, caption: "Frary Dining Hall" }],
+  wellesley:    [{ url: `${W}/Wellesley_College_Library.jpg?width=1280`, caption: "Margaret Clapp Library" }],
+  bowdoin:      [{ url: `${W}/Bowdoin_College_Chapel.jpg?width=1280`, caption: "Bowdoin Chapel" }],
+  middlebury:   [{ url: `${W}/Old_Chapel_Middlebury_College.jpg?width=1280`, caption: "Old Chapel" }],
+  "west-point": [{ url: `${W}/United_States_Military_Academy.jpg?width=1280`, caption: "The Plain" }],
   // International
   oxford: [
-    `${W}/Radcliffe_Camera%2C_Oxford.jpg?width=1280`,
-    `${W}/Christ_Church_Tom_Quad_Oxford.jpg?width=1280`,
+    { url: `${W}/Radcliffe_Camera%2C_Oxford.jpg?width=1280`, caption: "Radcliffe Camera" },
+    { url: `${W}/Christ_Church_Tom_Quad_Oxford.jpg?width=1280`, caption: "Christ Church, Tom Quad" },
   ],
   cambridge: [
-    `${W}/King%27s_College_Cambridge.jpg?width=1280`,
-    `${W}/Trinity_College_Cambridge_Great_Court.jpg?width=1280`,
+    { url: `${W}/King%27s_College_Cambridge.jpg?width=1280`, caption: "King's College Chapel" },
+    { url: `${W}/Trinity_College_Cambridge_Great_Court.jpg?width=1280`, caption: "Trinity College Great Court" },
   ],
-  imperial:     [`${W}/Imperial_College_London_-_Royal_School_of_Mines.jpg?width=1280`],
-  ucl:          [`${W}/UCL_Portico_Building.jpg?width=1280`],
-  lse:          [`${W}/LSE_Old_Building.jpg?width=1280`],
-  edinburgh:    [`${W}/Old_College%2C_University_of_Edinburgh_quad.jpg?width=1280`],
-  toronto:      [`${W}/UofT_Convocation_Hall.jpg?width=1280`],
-  "u-toronto":  [`${W}/UofT_Convocation_Hall.jpg?width=1280`],
-  mcgill:       [`${W}/McGill_Arts_Building_2018.jpg?width=1280`],
-  ubc:          [`${W}/UBC_Rose_Garden.jpg?width=1280`],
-  melbourne:    [`${W}/The_University_of_Melbourne.jpg?width=1280`],
-  sydney:       [`${W}/The_University_of_Sydney_quadrangle_from_the_front.jpg?width=1280`],
+  imperial:     [{ url: `${W}/Imperial_College_London_-_Royal_School_of_Mines.jpg?width=1280`, caption: "Royal School of Mines" }],
+  ucl:          [{ url: `${W}/UCL_Portico_Building.jpg?width=1280`, caption: "Wilkins Building portico" }],
+  lse:          [{ url: `${W}/LSE_Old_Building.jpg?width=1280`, caption: "Old Building" }],
+  edinburgh:    [{ url: `${W}/Old_College%2C_University_of_Edinburgh_quad.jpg?width=1280`, caption: "Old College quad" }],
+  toronto:      [{ url: `${W}/UofT_Convocation_Hall.jpg?width=1280`, caption: "Convocation Hall" }],
+  "u-toronto":  [{ url: `${W}/UofT_Convocation_Hall.jpg?width=1280`, caption: "Convocation Hall" }],
+  mcgill:       [{ url: `${W}/McGill_Arts_Building_2018.jpg?width=1280`, caption: "Arts Building" }],
+  ubc:          [{ url: `${W}/UBC_Rose_Garden.jpg?width=1280`, caption: "UBC Rose Garden" }],
+  melbourne:    [{ url: `${W}/The_University_of_Melbourne.jpg?width=1280`, caption: "Old Quad" }],
+  sydney:       [{ url: `${W}/The_University_of_Sydney_quadrangle_from_the_front.jpg?width=1280`, caption: "Main Quadrangle" }],
 };
 
 // Grad-school IDs → parent campus photo (avoids duplicating curated photos)
@@ -543,7 +547,7 @@ export function getLogoUrl(id: string): string | undefined {
 // Returns an ordered list of campus photos for a school. Famous schools have
 // multiple shots so the carousel can rotate; uncurated schools get a single
 // deterministic pick from the campus-only fallback pool.
-export function getHeroPhotos(id: string): string[] {
+export function getHeroPhotos(id: string): HeroPhoto[] {
   if (HERO_PHOTOS[id]?.length) return HERO_PHOTOS[id];
   const parent = GRAD_TO_PARENT[id];
   if (parent && HERO_PHOTOS[parent]?.length) return HERO_PHOTOS[parent];
@@ -551,9 +555,10 @@ export function getHeroPhotos(id: string): string[] {
   return [CAMPUS_FALLBACK_POOL[idx]];
 }
 
-// Convenience for callers that only need a single photo (cards, share images, etc).
+// Convenience for callers that only need a single photo URL (cards, share images, etc).
 export function getHeroPhoto(id: string): string {
-  return getHeroPhotos(id)[0];
+  const first = getHeroPhotos(id)[0];
+  return typeof first === "string" ? first : first.url;
 }
 
 export function hasCuratedPhoto(id: string): boolean {
