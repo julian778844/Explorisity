@@ -29,12 +29,13 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
   - `artifacts/unimatch/src/components/Logo.tsx` — brand identity: `<LogoMark>` (custom SVG crest with stylized "E"/podium mark in navy+gold), `<Wordmark>` (Fraunces serif with gold "i" accent), `<Logo>` composite link
   - `artifacts/unimatch/public/favicon.svg` — same crest mark
   - `artifacts/unimatch/src/components/SchoolLogo.tsx` — Clearbit logo with `onError` → colored monogram fallback
+  - `artifacts/unimatch/src/components/SocialLinks.tsx` — Renders brand-colored circular icon links for Instagram/LinkedIn/Facebook/X/TikTok/YouTube. Accepts handle, @handle, or full URL; `buildSocialUrl` normalizes via `SOCIAL_PLATFORMS` base URLs. Hidden when user has none set.
   - `artifacts/unimatch/src/components/Nav.tsx` — drawer + auth-aware (Sign In button or avatar/profile link); Trade link included
   - `artifacts/unimatch/src/components/RankingsTable.tsx` — generic clickable rows + SchoolLogo + follow heart (requires `schoolType` prop)
   - `artifacts/unimatch/src/data/{universities,universitiesMore,lawSchools,mbaPrograms,medSchools,tradeSchools}.ts` — datasets
   - `artifacts/unimatch/src/pages/` — 14 pages incl. `TradeRankingsPage`, `SchoolProfilePage` (generic for law/med/mba/trade)
 - **Backend**
-  - `lib/db/src/schema/{users,follows}.ts` — Drizzle tables; users(id,username unique,passwordHash,displayName,bio,email,avatarColor,createdAt), follows(id,userId,schoolType,schoolId,createdAt; UNIQUE(userId,schoolType,schoolId))
+  - `lib/db/src/schema/{users,follows}.ts` — Drizzle tables; users(id,username unique,passwordHash,displayName,bio,email,avatarColor,instagram,linkedin,facebook,twitter,tiktok,youtube,createdAt), follows(id,userId,schoolType,schoolId,createdAt; UNIQUE(userId,schoolType,schoolId))
   - `artifacts/api-server/src/routes/{auth,follows}.ts` — REST endpoints
   - `lib/api-zod/src/auth.ts` — Zod schemas
 
@@ -58,7 +59,7 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 
 - **Nav drawer** groups links by Browse / Rankings / Discover / About; shows user avatar + profile link when signed in.
 - **Auth modal**: Sign In / Sign Up tabs, username + password (8+ chars), optional display name on signup. Modal lives in `AuthProvider` so any component can call `openSignIn()`.
-- **Profile** (`/profile`): edit display name, bio, email, avatar color (8 swatches). Lists all followed schools across the 5 datasets with type badge, logo, and deep-link href. Sign-out via confirm dialog.
+- **Profile** (`/profile`): edit display name, bio, email, avatar color (8 swatches), and 6 social links (Instagram, LinkedIn, Facebook, X, TikTok, YouTube — username/@handle/URL all accepted). Brand-colored social icon row renders below bio when any links are set. Lists all followed schools across the 5 datasets with type badge, logo, and deep-link href. Sign-out via confirm dialog.
 - **Follow system**: heart on every undergrad profile + every ranking row (law/med/mba/trade). Backed by Postgres. Anonymous click opens sign-in modal.
 - **Rankings**: 5 sections. Every row clickable → school detail. Logos (Clearbit + monogram fallback) replace the old color dots.
 - **Trade & Technical** (`/trade`): 32 programs (UTI, Lincoln Tech, Penn College, Ranken, IBEW Local 3 union JATC, etc.) — flagship program, length, cost, completion %, job placement %, median salary, accreditation, certifications.
@@ -82,6 +83,7 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 - Tailwind v4 does NOT support `@apply dark` inside `@layer base` — colors are tokenized in `:root` instead
 - Port 22972 is assigned via workflow config; do not hard-code in vite.config.ts
 - The api-server workflow is required now (auth + follows). If it shows as failed, check `DATABASE_URL` + `SESSION_SECRET`.
+- `pnpm --filter @workspace/db run push` will try to drop the manually-managed `user_sessions` table. For additive `users` column changes, run `psql "$DATABASE_URL" -c "ALTER TABLE users ADD COLUMN IF NOT EXISTS ..."` directly instead of `db:push`.
 - The `bg-white/X` and `text-white` classes are reserved for elements sitting on the violet primary gradient
 - External image hosts (Clearbit, Wikimedia, Unsplash) may be blocked in the screenshot sandbox but load fine in real browsers — `SchoolLogo` and `<img onError>` both degrade gracefully
 - Custom event `explorisity:store` from the old localStorage system is **gone** — components subscribe via React Query cache instead

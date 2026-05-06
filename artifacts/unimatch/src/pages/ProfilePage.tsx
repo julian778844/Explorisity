@@ -11,6 +11,8 @@ import { useAuth } from "@/lib/auth";
 import { useFollows, type SchoolType } from "@/lib/follows";
 import { api } from "@/lib/api";
 import SchoolLogo from "@/components/SchoolLogo";
+import SocialLinks, { SOCIAL_PLATFORMS } from "@/components/SocialLinks";
+import type { SocialPlatform } from "@/lib/api";
 import { Mail, Edit3, Heart, LogIn, Save, X } from "lucide-react";
 
 const AVATAR_COLORS = ["#7C3AED", "#06B6D4", "#EC4899", "#F59E0B", "#10B981", "#EF4444", "#3B82F6", "#A855F7"];
@@ -54,13 +56,18 @@ export default function ProfilePage() {
   const { list: follows, toggle } = useFollows();
   const qc = useQueryClient();
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState<{ displayName: string; bio: string; email: string; avatarColor: string }>({
+  const [draft, setDraft] = useState<{
+    displayName: string; bio: string; email: string; avatarColor: string;
+  } & Record<SocialPlatform, string>>({
     displayName: "", bio: "", email: "", avatarColor: AVATAR_COLORS[0]!,
+    instagram: "", linkedin: "", facebook: "", twitter: "", tiktok: "", youtube: "",
   });
 
   useEffect(() => {
     if (user) setDraft({
       displayName: user.displayName, bio: user.bio ?? "", email: user.email ?? "", avatarColor: user.avatarColor,
+      instagram: user.instagram ?? "", linkedin: user.linkedin ?? "", facebook: user.facebook ?? "",
+      twitter: user.twitter ?? "", tiktok: user.tiktok ?? "", youtube: user.youtube ?? "",
     });
   }, [user]);
 
@@ -156,6 +163,30 @@ export default function ProfilePage() {
                   ))}
                 </div>
               </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Social Profiles</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {SOCIAL_PLATFORMS.map(({ key, label, Icon, brand }) => (
+                    <label key={key} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted border border-border focus-within:border-primary transition-colors">
+                      <span
+                        className="w-6 h-6 rounded-md flex items-center justify-center text-white flex-shrink-0"
+                        style={{ backgroundColor: brand }}
+                        aria-hidden
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
+                      <input
+                        value={draft[key]}
+                        onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+                        placeholder={label}
+                        className="flex-1 bg-transparent border-0 focus:outline-none text-sm min-w-0"
+                        data-testid={`input-social-${key}`}
+                      />
+                    </label>
+                  ))}
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-1.5">Username, @handle, or full URL — all work.</div>
+              </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => updateMutation.mutate({
@@ -163,6 +194,12 @@ export default function ProfilePage() {
                     bio: draft.bio || null,
                     email: draft.email || null,
                     avatarColor: draft.avatarColor,
+                    instagram: draft.instagram || null,
+                    linkedin: draft.linkedin || null,
+                    facebook: draft.facebook || null,
+                    twitter: draft.twitter || null,
+                    tiktok: draft.tiktok || null,
+                    youtube: draft.youtube || null,
                   })}
                   disabled={updateMutation.isPending}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover-elevate disabled:opacity-50"
@@ -191,6 +228,7 @@ export default function ProfilePage() {
                   <Mail className="w-3.5 h-3.5" /> {user.email}
                 </div>
               )}
+              <SocialLinks user={user} size="md" className="mt-3" />
               <div className="flex gap-2 mt-4">
                 <button onClick={() => setEditing(true)} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary font-bold text-sm hover-elevate" data-testid="button-edit-profile">
                   <Edit3 className="w-4 h-4" /> Edit Profile

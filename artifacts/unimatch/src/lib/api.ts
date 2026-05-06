@@ -5,8 +5,16 @@ export type ApiUser = {
   bio: string | null;
   email: string | null;
   avatarColor: string;
+  instagram: string | null;
+  linkedin: string | null;
+  facebook: string | null;
+  twitter: string | null;
+  tiktok: string | null;
+  youtube: string | null;
   createdAt: string;
 };
+
+export type SocialPlatform = "instagram" | "linkedin" | "facebook" | "twitter" | "tiktok" | "youtube";
 
 export type FollowItem = {
   id: number;
@@ -45,8 +53,23 @@ export const api = {
   login: (b: { username: string; password: string }) =>
     request<{ user: ApiUser }>("/auth/login", { method: "POST", body: JSON.stringify(b) }),
   logout: () => request<{ ok: true }>("/auth/logout", { method: "POST" }),
-  updateProfile: (b: Partial<Pick<ApiUser, "displayName" | "bio" | "email" | "avatarColor">>) =>
-    request<{ user: ApiUser }>("/auth/me", { method: "PATCH", body: JSON.stringify(b) }),
+  updateProfile: (
+    b: Partial<
+      Pick<
+        ApiUser,
+        | "displayName"
+        | "bio"
+        | "email"
+        | "avatarColor"
+        | "instagram"
+        | "linkedin"
+        | "facebook"
+        | "twitter"
+        | "tiktok"
+        | "youtube"
+      >
+    >,
+  ) => request<{ user: ApiUser }>("/auth/me", { method: "PATCH", body: JSON.stringify(b) }),
   listFollows: () => request<{ follows: FollowItem[] }>("/follows"),
   addFollow: (b: { schoolType: FollowItem["schoolType"]; schoolId: string }) =>
     request<{ ok: true }>("/follows", { method: "POST", body: JSON.stringify(b) }),

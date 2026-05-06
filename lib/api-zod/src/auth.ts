@@ -24,11 +24,25 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
+const socialHandleSchema = z
+  .string()
+  .max(200)
+  .nullable()
+  .optional()
+  .transform((v) => (typeof v === "string" ? v.trim() : v))
+  .transform((v) => (v === "" ? null : v));
+
 export const updateProfileSchema = z.object({
   displayName: z.string().min(1).max(64).optional(),
   bio: z.string().max(500).nullable().optional(),
   email: z.string().email().max(254).nullable().optional(),
   avatarColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  instagram: socialHandleSchema,
+  linkedin: socialHandleSchema,
+  facebook: socialHandleSchema,
+  twitter: socialHandleSchema,
+  tiktok: socialHandleSchema,
+  youtube: socialHandleSchema,
 });
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
