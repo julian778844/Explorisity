@@ -3,36 +3,136 @@
 // Hero photo: hand-curated Wikimedia Commons via Special:FilePath (no hash required,
 // stable redirect to full-res image). Falls back to picsum.photos seeded by school id.
 
-// Official domains for logo lookups
+// Hand-curated high-quality logo URLs (Wikipedia Commons PNG thumbnails) for the most-visited schools.
+// Only confirmed institutional marks (seals, shields, coats of arms, official wordmarks) — no athletics logos.
+// Schools without an override here fall through to Clearbit CDN via SCHOOL_DOMAINS.
+const LOGO_OVERRIDES: Record<string, string> = {
+  // Ivies — all official seals / shields / coats of arms
+  harvard:    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Harvard_University_logo.svg/320px-Harvard_University_logo.svg.png",
+  yale:       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Yale_University_Shield_1.svg/240px-Yale_University_Shield_1.svg.png",
+  princeton:  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Princeton_seal.svg/240px-Princeton_seal.svg.png",
+  columbia:   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Columbia_University_shield.svg/240px-Columbia_University_shield.svg.png",
+  upenn:      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UPenn_shield_with_banner.svg/240px-UPenn_shield_with_banner.svg.png",
+  brown:      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Brown_University_coat_of_arms.svg/240px-Brown_University_coat_of_arms.svg.png",
+  cornell:    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Cornell_University_seal.svg/240px-Cornell_University_seal.svg.png",
+  dartmouth:  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Dartmouth_College_shield.svg/240px-Dartmouth_College_shield.svg.png",
+  // Elite private — official seals / wordmarks
+  mit:        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/320px-MIT_logo.svg.png",
+  stanford:   "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Seal_of_Leland_Stanford_Junior_University.svg/240px-Seal_of_Leland_Stanford_Junior_University.svg.png",
+  caltech:    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/California_Institute_of_Technology_wordmark.svg/320px-California_Institute_of_Technology_wordmark.svg.png",
+  uchicago:   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Shield_of_the_University_of_Chicago.svg/240px-Shield_of_the_University_of_Chicago.svg.png",
+  "johns-hopkins": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Johns_Hopkins_University_logo.svg/320px-Johns_Hopkins_University_logo.svg.png",
+  jhu:        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Johns_Hopkins_University_logo.svg/320px-Johns_Hopkins_University_logo.svg.png",
+  rice:       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Rice_University_seal.svg/240px-Rice_University_seal.svg.png",
+  emory:      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Emory_University_Logo.svg/320px-Emory_University_Logo.svg.png",
+  cmu:        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Carnegie_Mellon_University_seal.svg/240px-Carnegie_Mellon_University_seal.svg.png",
+  northeastern: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Northeastern_University_seal.svg/240px-Northeastern_University_seal.svg.png",
+  "case-western": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Case_Western_Reserve_University_seal.svg/240px-Case_Western_Reserve_University_seal.svg.png",
+  rochester:  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/University_of_Rochester_seal.svg/240px-University_of_Rochester_seal.svg.png",
+  // Top public flagships — official seals
+  "uc-berkeley": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Seal_of_University_of_California%2C_Berkeley.svg/240px-Seal_of_University_of_California%2C_Berkeley.svg.png",
+  berkeley:   "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Seal_of_University_of_California%2C_Berkeley.svg/240px-Seal_of_University_of_California%2C_Berkeley.svg.png",
+  // International elite — official crests / coats of arms / wordmarks
+  oxford:     "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/240px-Oxford-University-Circlet.svg.png",
+  cambridge:  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Coat_of_Arms_of_the_University_of_Cambridge.svg/240px-Coat_of_Arms_of_the_University_of_Cambridge.svg.png",
+  imperial:   "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Imperial_College_London_crest.svg/240px-Imperial_College_London_crest.svg.png",
+  lse:        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/LSE_Logo.svg/320px-LSE_Logo.svg.png",
+  toronto:    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/University_of_Toronto_coat_of_arms.svg/240px-University_of_Toronto_coat_of_arms.svg.png",
+  "u-toronto": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/University_of_Toronto_coat_of_arms.svg/240px-University_of_Toronto_coat_of_arms.svg.png",
+  mcgill:     "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/McGill_University_CoA.svg/240px-McGill_University_CoA.svg.png",
+};
+
+// Official domains — used by Clearbit logo CDN (https://logo.clearbit.com/{domain})
+// when no hand-curated override exists above.
 export const SCHOOL_DOMAINS: Record<string, string> = {
   // Ivies + elite undergrad
   harvard: "harvard.edu", yale: "yale.edu", princeton: "princeton.edu", columbia: "columbia.edu",
   upenn: "upenn.edu", brown: "brown.edu", cornell: "cornell.edu", dartmouth: "dartmouth.edu",
-  mit: "mit.edu", stanford: "stanford.edu", caltech: "caltech.edu", "uchicago": "uchicago.edu",
+  mit: "mit.edu", stanford: "stanford.edu", caltech: "caltech.edu", uchicago: "uchicago.edu",
   duke: "duke.edu", northwestern: "northwestern.edu", "johns-hopkins": "jhu.edu", jhu: "jhu.edu",
   vanderbilt: "vanderbilt.edu", rice: "rice.edu", "notre-dame": "nd.edu", georgetown: "georgetown.edu",
   emory: "emory.edu", washu: "wustl.edu", nyu: "nyu.edu", cmu: "cmu.edu",
+  tufts: "tufts.edu", "boston-college": "bc.edu", northeastern: "northeastern.edu",
+  "wake-forest": "wfu.edu", rochester: "rochester.edu", "case-western": "case.edu",
+  tulane: "tulane.edu", smu: "smu.edu", fordham: "fordham.edu", villanova: "villanova.edu",
+  rpi: "rpi.edu", lehigh: "lehigh.edu", drexel: "drexel.edu", stevens: "stevens.edu",
+  "illinois-tech": "iit.edu", syracuse: "syr.edu", "american-u": "american.edu",
+  gwu: "gwu.edu", "loyola-chicago": "luc.edu", gonzaga: "gonzaga.edu", xavier: "xavier.edu",
+  butler: "butler.edu", creighton: "creighton.edu", marquette: "marquette.edu",
+  pepperdine: "pepperdine.edu", tcu: "tcu.edu", baylor: "baylor.edu",
+  "university-of-miami": "miami.edu", babson: "babson.edu",
+  "worcester-poly": "wpi.edu", clarkson: "clarkson.edu", kettering: "kettering.edu",
+  "rose-hulman": "rose-hulman.edu", olin: "olin.edu",
+  juilliard: "juilliard.edu", berklee: "berklee.edu", risd: "risd.edu", "cooper-union": "cooper.edu",
   // Top public flagships
-  berkeley: "berkeley.edu", "uc-berkeley": "berkeley.edu", ucla: "ucla.edu", "umich": "umich.edu",
-  "u-michigan": "umich.edu", "michigan": "umich.edu", "unc": "unc.edu", "unc-chapel-hill": "unc.edu",
-  uva: "virginia.edu", "ut-austin": "utexas.edu", uiuc: "illinois.edu", "penn-state": "psu.edu",
+  berkeley: "berkeley.edu", "uc-berkeley": "berkeley.edu", ucla: "ucla.edu",
+  umich: "umich.edu", "u-michigan": "umich.edu", michigan: "umich.edu",
+  unc: "unc.edu", "unc-chapel-hill": "unc.edu",
+  uva: "virginia.edu", virginia: "virginia.edu", "ut-austin": "utexas.edu",
+  uiuc: "illinois.edu", "penn-state": "psu.edu",
   wisconsin: "wisc.edu", "uw-madison": "wisc.edu", "georgia-tech": "gatech.edu", gatech: "gatech.edu",
   "uc-san-diego": "ucsd.edu", ucsd: "ucsd.edu", "uc-davis": "ucdavis.edu", "uc-santa-barbara": "ucsb.edu",
-  ucsb: "ucsb.edu", "uc-irvine": "uci.edu", "florida": "ufl.edu", "uf": "ufl.edu",
-  "uga": "uga.edu", "ohio-state": "osu.edu", "purdue": "purdue.edu", "rutgers": "rutgers.edu",
-  "minnesota": "umn.edu", "umn": "umn.edu", "washington": "uw.edu", "uw": "uw.edu",
-  "maryland": "umd.edu", "umd": "umd.edu",
+  ucsb: "ucsb.edu", "uc-irvine": "uci.edu", uci: "uci.edu", "uc-davis-id": "ucdavis.edu", ucd: "ucdavis.edu",
+  ucr: "ucr.edu", ucsc: "ucsc.edu",
+  florida: "ufl.edu", uf: "ufl.edu",
+  uga: "uga.edu", "ohio-state": "osu.edu", purdue: "purdue.edu", rutgers: "rutgers.edu",
+  minnesota: "umn.edu", umn: "umn.edu", washington: "uw.edu", uw: "uw.edu",
+  maryland: "umd.edu", umd: "umd.edu",
+  indiana: "indiana.edu", iowa: "uiowa.edu", nebraska: "unl.edu",
+  "michigan-state": "msu.edu", "nc-state": "ncsu.edu", "virginia-tech": "vt.edu",
+  "florida-state": "fsu.edu", clemson: "clemson.edu", auburn: "auburn.edu",
+  tennessee: "utk.edu", alabama: "ua.edu", "arizona-state": "asu.edu",
+  colorado: "colorado.edu", utah: "utah.edu", oregon: "uoregon.edu", arizona: "arizona.edu",
+  kentucky: "uky.edu", missouri: "missouri.edu", "south-carolina": "sc.edu",
+  "texas-am": "tamu.edu", arkansas: "uark.edu", lsu: "lsu.edu", oklahoma: "ou.edu",
+  "iowa-state": "iastate.edu", kansas: "ku.edu", "west-virginia": "wvu.edu",
+  houston: "uh.edu", pittsburgh: "pitt.edu", cincinnati: "uc.edu",
+  connecticut: "uconn.edu", umass: "umass.edu", "stony-brook": "stonybrook.edu",
+  buffalo: "buffalo.edu", "cal-poly": "calpoly.edu", sdsu: "sdsu.edu",
+  "washington-state": "wsu.edu", "oregon-state": "oregonstate.edu",
+  "colorado-state": "colostate.edu", "nevada-reno": "unr.edu", unlv: "unlv.edu",
+  hawaii: "hawaii.edu", "new-mexico": "unm.edu", "boise-state": "boisestate.edu",
+  "william-mary": "wm.edu", "georgia-state": "gsu.edu",
   // Top LACs
   williams: "williams.edu", amherst: "amherst.edu", swarthmore: "swarthmore.edu", pomona: "pomona.edu",
   wellesley: "wellesley.edu", bowdoin: "bowdoin.edu", middlebury: "middlebury.edu",
-  "harvey-mudd": "hmc.edu", trinity: "trincoll.edu", "trinity-ct": "trincoll.edu",
+  carleton: "carleton.edu", vassar: "vassar.edu", barnard: "barnard.edu",
+  smith: "smith.edu", "mount-holyoke": "mtholyoke.edu", "bryn-mawr": "brynmawr.edu",
+  haverford: "haverford.edu", "claremont-mckenna": "cmc.edu", "harvey-mudd": "hmc.edu",
+  scripps: "scrippscollege.edu", pitzer: "pitzer.edu",
+  davidson: "davidson.edu", hamilton: "hamilton.edu", colgate: "colgate.edu",
+  colby: "colby.edu", bates: "bates.edu", oberlin: "oberlin.edu", grinnell: "grinnell.edu",
+  trinity: "trincoll.edu", "trinity-ct": "trincoll.edu", "holy-cross": "holycross.edu",
+  lafayette: "lafayette.edu", bucknell: "bucknell.edu", wesleyan: "wesleyan.edu",
+  kenyon: "kenyon.edu", macalester: "macalester.edu", whitman: "whitman.edu",
+  reed: "reed.edu", dickinson: "dickinson.edu",
   // Service academies + niche
-  "west-point": "westpoint.edu", "annapolis": "usna.edu", "navy": "usna.edu", minerva: "minerva.edu",
+  "west-point": "westpoint.edu", annapolis: "usna.edu", navy: "usna.edu",
+  usma: "westpoint.edu", usna: "usna.edu", usafa: "usafa.edu",
+  minerva: "minerva.edu",
+  // HBCUs
+  howard: "howard.edu", morehouse: "morehouse.edu", spelman: "spelman.edu",
+  hampton: "hamptonu.edu", fisk: "fisk.edu", tuskegee: "tuskegee.edu",
+  "florida-am": "famu.edu", "north-carolina-at": "ncat.edu",
   // International
   oxford: "ox.ac.uk", cambridge: "cam.ac.uk", imperial: "imperial.ac.uk", ucl: "ucl.ac.uk",
-  lse: "lse.ac.uk", edinburgh: "ed.ac.uk", "u-toronto": "utoronto.ca", toronto: "utoronto.ca",
-  mcgill: "mcgill.ca", ubc: "ubc.ca", melbourne: "unimelb.edu.au", sydney: "sydney.edu.au",
-  anu: "anu.edu.au",
+  lse: "lse.ac.uk", edinburgh: "ed.ac.uk", manchester: "manchester.ac.uk",
+  "kings-college": "kcl.ac.uk", warwick: "warwick.ac.uk", bristol: "bristol.ac.uk",
+  "u-toronto": "utoronto.ca", toronto: "utoronto.ca",
+  mcgill: "mcgill.ca", ubc: "ubc.ca", waterloo: "uwaterloo.ca",
+  queens: "queensu.ca", mcmaster: "mcmaster.ca", alberta: "ualberta.ca",
+  melbourne: "unimelb.edu.au", sydney: "sydney.edu.au", anu: "anu.edu.au",
+  queensland: "uq.edu.au", monash: "monash.edu", unsw: "unsw.edu.au",
+  "eth-zurich": "ethz.ch", "tu-munich": "tum.de", "lmu-munich": "lmu.de",
+  heidelberg: "uni-heidelberg.de", bocconi: "unibocconi.it",
+  "sciences-po": "sciencespo.fr", polytechnique: "polytechnique.edu",
+  // Trade schools
+  "uti-phoenix": "uti.edu", "lincoln-tech": "lincolntech.edu",
+  "penn-college": "pct.edu", "ferris-state": "ferris.edu",
+  "ivy-tech": "ivytech.edu", "alfred-state": "alfredstate.edu",
+  "oklahoma-state-tech": "osuit.edu", "milwaukee-area-tech": "matc.edu",
+  "central-piedmont": "cpcc.edu", "lansing-cc": "lcc.edu",
+  "miami-dade-cc": "mdc.edu", "houston-cc": "hccs.edu",
 
   // Law schools
   "yale-law": "law.yale.edu", "stanford-law": "law.stanford.edu", "harvard-law": "hls.harvard.edu",
@@ -55,6 +155,8 @@ export const SCHOOL_DOMAINS: Record<string, string> = {
   "penn-state-dickinson-law": "dickinsonlaw.psu.edu", "scalia-law": "law.gmu.edu", "gw-law": "law.gwu.edu",
   "villanova-law": "law.villanova.edu", "richmond-law": "law.richmond.edu",
   "denver-sturm-law": "law.du.edu", "temple-law": "law.temple.edu", "missouri-law": "law.missouri.edu",
+  "lewis-clark-law": "law.lclark.edu", "kentucky-law": "law.uky.edu",
+  "tennessee-law": "law.utk.edu", "miami-law": "law.miami.edu",
 
   // Med schools
   "harvard-med": "hms.harvard.edu", "jhu-med": "hopkinsmedicine.org", "ucsf-med": "medschool.ucsf.edu",
@@ -70,6 +172,11 @@ export const SCHOOL_DOMAINS: Record<string, string> = {
   "iowa-carver": "medicine.uiowa.edu", "minnesota-med": "med.umn.edu", "ohio-state-med": "medicine.osu.edu",
   "alpert-med": "medical.brown.edu", "keck-med": "keck.usc.edu", "uva-med": "med.virginia.edu",
   "maryland-med": "medschool.umaryland.edu", "ufl-med": "med.ufl.edu", "miller-med": "med.miami.edu",
+  "tulane-med": "tulane.edu", "georgetown-med": "som.georgetown.edu", "tufts-med": "medicine.tufts.edu",
+  "rochester-med": "urmc.rochester.edu", "einstein-med": "einsteinmed.edu",
+  "drexel-med": "drexel.edu", "rush-med": "rushu.rush.edu", "jefferson-med": "jefferson.edu",
+  "ohsu-med": "ohsu.edu", "anschutz-med": "medschool.cuanschutz.edu", "uw-med": "uwmedicine.org",
+  "ucdavis-med": "ucdavis.edu",
 
   // MBA programs
   "stanford-gsb": "gsb.stanford.edu", "wharton-mba": "wharton.upenn.edu", "chicago-booth": "chicagobooth.edu",
@@ -83,6 +190,13 @@ export const SCHOOL_DOMAINS: Record<string, string> = {
   "olin-mba": "olin.wustl.edu", "mcdonough-mba": "msb.georgetown.edu", "mendoza-mba": "mendoza.nd.edu",
   "owen-mba": "owen.vanderbilt.edu", "jones-mba": "business.rice.edu", "carlson-mba": "carlsonschool.umn.edu",
   "foster-mba": "foster.uw.edu", "fisher-mba": "fisher.osu.edu", "wisconsin-mba": "wsb.wisc.edu",
+  "wpcarey-mba": "wpcarey.asu.edu", "gies-mba": "giesbusiness.illinois.edu",
+  "questrom-mba": "questromworld.bu.edu", "smeal-mba": "smeal.psu.edu",
+  "katz-mba": "business.pitt.edu", "babson-mba": "babson.edu",
+  "freeman-mba": "freeman.tulane.edu", "cox-mba": "cox.smu.edu",
+  "tippie-mba": "tippie.uiowa.edu", "insead-mba": "insead.edu",
+  "lbs-mba": "london.edu", "hec-mba": "hec.edu", "rotman-mba": "rotman.utoronto.ca",
+  "ivey-mba": "ivey.uwo.ca",
 };
 
 // Wikimedia Commons campus photos via Special:FilePath (no hash needed, stable redirects).
@@ -215,9 +329,14 @@ export function getDomain(id: string): string | undefined {
   return SCHOOL_DOMAINS[id];
 }
 
+// Returns the best available logo URL for a school:
+//  1. Hand-curated Wikipedia PNG thumbnail (highest quality)
+//  2. Clearbit logo CDN (good coverage for .edu/.ac.uk domains)
+//  3. undefined → SchoolLogo will render a colored monogram fallback
 export function getLogoUrl(id: string): string | undefined {
+  if (LOGO_OVERRIDES[id]) return LOGO_OVERRIDES[id];
   const d = getDomain(id);
-  return d ? `https://www.google.com/s2/favicons?domain=${d}&sz=128` : undefined;
+  return d ? `https://logo.clearbit.com/${d}` : undefined;
 }
 
 export function getHeroPhoto(id: string): string {
@@ -232,4 +351,19 @@ export function getHeroPhoto(id: string): string {
 
 export function hasCuratedPhoto(id: string): boolean {
   return !!(HERO_PHOTOS[id] || (GRAD_TO_PARENT[id] && HERO_PHOTOS[GRAD_TO_PARENT[id]]));
+}
+
+/**
+ * Dev-only utility: given a list of school IDs, returns the ones that will
+ * render as a colored monogram (no override and no Clearbit domain available).
+ * Call this in the browser console to track logo coverage:
+ *   import { auditLogoFallbacks } from "@/lib/schoolPhotos";
+ *   console.table(auditLogoFallbacks(["harvard","iit-bombay","uti-phoenix",...]));
+ */
+export function auditLogoFallbacks(ids: string[]): { id: string; logoSource: "override" | "clearbit" | "monogram" }[] {
+  return ids.map(id => {
+    if (LOGO_OVERRIDES[id]) return { id, logoSource: "override" };
+    if (SCHOOL_DOMAINS[id]) return { id, logoSource: "clearbit" };
+    return { id, logoSource: "monogram" };
+  });
 }

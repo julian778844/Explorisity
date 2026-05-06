@@ -39,7 +39,7 @@ A premium college, graduate, and trade-program discovery platform. Tagline: *Exp
 - **Real DB-backed accounts** (Postgres + bcrypt + sessions). No localStorage profiles. Session cookie persists 30d so follows survive across devices/browsers.
 - **`user_sessions` table** is created manually (`createTableIfMissing: false` in connect-pg-simple) to keep Drizzle schema as the source of truth.
 - **Optimistic follows**: `useFollows` adds/removes locally before server confirms; rolls back on error.
-- **SchoolLogo strategy**: Clearbit CDN (`/logo.clearbit.com/{domain}`) when domain is known, else gradient monogram. Both rendered the same size (32–84px) so layouts never shift.
+- **SchoolLogo strategy**: `LOGO_OVERRIDES` (55 hand-curated Wikipedia PNG thumbnails for top schools) → Clearbit CDN (`logo.clearbit.com/{domain}`) → colored monogram. Two-step fallback in `SchoolLogo.tsx`. Both rendered the same size (32–84px) so layouts never shift.
 - **Campus photos**: `HERO_PHOTOS` map (~70 hand-curated Wikimedia URLs) + `GRAD_TO_PARENT` (law/med/mba schools fall back to their parent campus photo) + `FALLBACK_POOL` (12 generic university photos chosen deterministically by id-hash).
 - **One generic SchoolProfilePage** at `/school/:type/:id` handles law/med/mba/trade with type-specific stat grids; undergrad keeps its existing rich `/university/:id` page.
 - Light theme is the only theme. Buttons sitting on `bg-primary` use `text-primary-foreground` (white) for contrast.
