@@ -354,7 +354,7 @@ export default function ComparePage() {
                 <div key={uni.id} className="bg-card border border-border rounded-2xl p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: uni.color }} />
-                    <h3 className="font-bold">{uni.shortName} — AI Summary</h3>
+                    <h3 className="font-bold">{uni.shortName}</h3>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">{uni.aiSummary}</p>
                   <div className="mt-4 grid grid-cols-2 gap-3">

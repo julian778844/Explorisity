@@ -2,7 +2,7 @@ import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { universities } from "@/data/universities";
 import {
-  MapPin, Users, TrendingUp, Briefcase, BookOpen, Star, Globe, DollarSign, Microscope, Zap, ArrowLeft,
+  MapPin, Users, TrendingUp, Briefcase, BookOpen, Star, Globe, DollarSign, Microscope, ArrowLeft,
   GraduationCap, Trophy, Heart, Home, Shield, Award, FileText, PieChart, Landmark,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -139,7 +139,7 @@ export default function UniversityPage() {
             <div className="flex flex-col gap-3 min-w-[200px]">
               {[
                 { label: "Prestige Score", value: `${uni.prestigeScore}/100`, icon: Award },
-                { label: "Acceptance Rate", value: `${uni.acceptanceRate}%`, icon: Zap },
+                { label: "Acceptance Rate", value: `${uni.acceptanceRate}%`, icon: Users },
                 { label: "Enrollment", value: uni.enrollment.toLocaleString(), icon: Users },
                 { label: "Annual Tuition", value: `$${(uni.tuition / 1000).toFixed(0)}k`, icon: DollarSign },
               ].map(({ label, value, icon: Icon }) => (
@@ -443,10 +443,10 @@ export default function UniversityPage() {
         </div>
       </div>
 
-      {/* AI ASSESSMENT */}
+      {/* OVERVIEW */}
       <div className="bg-gradient-to-br from-primary/10 via-transparent to-accent/10 border border-border rounded-2xl p-6 mb-8">
         <h2 className="font-bold mb-3 flex items-center gap-2">
-          <Zap className="w-4 h-4 text-violet-500" /> The Bottom Line
+          <BookOpen className="w-4 h-4 text-violet-500" /> Overview
         </h2>
         <p className="text-muted-foreground leading-relaxed">{uni.aiSummary}</p>
       </div>

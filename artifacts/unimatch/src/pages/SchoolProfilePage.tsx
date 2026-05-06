@@ -208,7 +208,7 @@ function MbaProfile({ id }: { id: string }) {
 function TradeProfile({ id }: { id: string }) {
   const s = tradeSchools.find((x) => x.id === id);
   if (!s) return <NotFoundCard kind="Trade" listHref="/trade" listLabel="← Back to Trade Rankings" />;
-  const yearsToBreakEven = s.medianSalary > 0 ? (s.tuition / s.medianSalary).toFixed(1) : "—";
+  const paybackDisplay = s.tuition === 0 ? "Free" : s.paybackMonths ? `${s.paybackMonths} mo` : `${(s.tuition / s.medianSalary * 12).toFixed(0)} mo`;
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto">
       <Hero id={s.id} name={s.name} kind="Trade & Technical" color={s.color} loc={s.loc} icon={Wrench} backHref="/trade" backLabel="Back to Trade Rankings" type="trade" />
@@ -221,26 +221,78 @@ function TradeProfile({ id }: { id: string }) {
         <Stat label="Completion" value={`${s.completionPct}%`} />
         <Stat label="Job Placement" value={`${s.jobPlacementPct}%`} accent />
         <Stat label="Median Salary" value={`$${(s.medianSalary / 1000).toFixed(0)}k`} accent />
-        <Stat label="Years to Earn Back Cost" value={yearsToBreakEven} sub="tuition ÷ first-year salary" />
+        <Stat label="Payback Period" value={paybackDisplay} sub="months to earn back tuition" />
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <Section title="About">
+          <div className="space-y-3 text-sm">
+            {s.founded && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Founded</span>
+                <span className="font-mono font-bold">{s.founded}</span>
+              </div>
+            )}
+            {s.campuses && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Campuses</span>
+                <span className="font-mono font-bold">{s.campuses}</span>
+              </div>
+            )}
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">School Type</span>
+              <span className="font-mono font-bold">{s.type}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Accreditation</span>
+              <span className="font-mono font-bold text-right max-w-[160px]">{s.accreditation}</span>
+            </div>
+            {s.website && (
+              <div className="flex justify-between items-center pt-1">
+                <span className="text-muted-foreground">Website</span>
+                <a
+                  href={`https://${s.website}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-primary hover:underline flex items-center gap-1"
+                >
+                  <ExternalLink className="w-3 h-3" /> {s.website}
+                </a>
+              </div>
+            )}
+          </div>
+        </Section>
+
         <Section title="Programs Offered">
-          <div className="flex flex-wrap gap-2">
-            {s.programs.map((p) => (
-              <span key={p} className="px-3 py-1 rounded-full bg-muted text-sm font-medium">{p}</span>
+          <div className="space-y-3">
+            {s.programDetails.map((p) => (
+              <div key={p.name} className="p-3 rounded-xl bg-muted/40 border border-border/60">
+                <div className="font-bold text-sm mb-1">{p.name}</div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{p.description}</p>
+              </div>
             ))}
           </div>
           <div className="mt-4 text-xs text-muted-foreground">Industries: {s.industries.join(" · ")}</div>
         </Section>
+
         <Section title="Credentials Earned">
           <div className="flex flex-wrap gap-2">
             {s.certifications.map((c) => (
               <span key={c} className="px-3 py-1 rounded-full border border-border text-sm font-mono">{c}</span>
             ))}
           </div>
-          <div className="mt-4 text-xs text-muted-foreground">Accreditation: <span className="font-bold text-foreground">{s.accreditation}</span> · School type: <span className="font-bold text-foreground">{s.type}</span></div>
         </Section>
       </div>
+
+      {s.employerPartners && s.employerPartners.length > 0 && (
+        <Section title="Employer Partners">
+          <div className="flex flex-wrap gap-2">
+            {s.employerPartners.map((e) => (
+              <span key={e} className="px-3 py-1.5 rounded-full bg-primary/8 border border-primary/20 text-sm font-medium text-primary">{e}</span>
+            ))}
+          </div>
+        </Section>
+      )}
     </div>
   );
 }

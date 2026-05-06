@@ -1,6 +1,6 @@
 import { Mail, MessageSquare, Bug, Lightbulb } from "lucide-react";
 
-const CONTACT_EMAIL = "xjuju2k22@gmail.com";
+const CONTACT_EMAIL = "findyournext4@gmail.com";
 
 export default function ContactPage() {
   const channels = [

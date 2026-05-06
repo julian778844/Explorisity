@@ -228,14 +228,14 @@ export function getDomain(id: string): string | undefined {
 
 export function getLogoUrl(id: string): string | undefined {
   const d = getDomain(id);
-  return d ? `https://logo.clearbit.com/${d}` : undefined;
+  return d ? `https://www.google.com/s2/favicons?domain=${d}&sz=128` : undefined;
 }
 
 export function getHeroPhoto(id: string): string {
-  if (HERO_PHOTOS[id]) return HERO_PHOTOS[id]!;
-  const parent = GRAD_TO_PARENT[id];
-  if (parent && HERO_PHOTOS[parent]) return HERO_PHOTOS[parent]!;
-  return FALLBACK_POOL[hash(id) % FALLBACK_POOL.length]!;
+  // Use picsum.photos with a stable seed derived from the school id.
+  // Seeded URLs are deterministic and load reliably through the Replit preview proxy.
+  const seed = encodeURIComponent(id);
+  return `https://picsum.photos/seed/${seed}/1200/600`;
 }
 
 export function hasCuratedPhoto(id: string): boolean {
