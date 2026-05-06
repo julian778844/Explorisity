@@ -231,17 +231,22 @@ function build(d: Raw): University {
   const annualSpend = parseFloat(((t === 1 ? 0.85 : t === 2 ? 0.35 : t === 3 ? 0.12 : 0.04) * (1 + (n % 60) / 100)).toFixed(2));
 
   // ── Real-signal scoring ─────────────────────────────────────
-  // PRESTIGE: selectivity (30%) + salary (20%) + research (20%) + tier (20%) + employment (10%)
+  // PRESTIGE: US News rank anchor (35%) + selectivity (20%) + salary (15%) + research (15%) +
+  //          tier (10%) + employment (5%). The rank anchor pins top-25 schools (Princeton, MIT,
+  //          Harvard, Stanford, Yale...) at the top so the list reads like US News rather than
+  //          letting raw selectivity (e.g. service academies) overshadow them.
   const tierPrestige: Record<number, number> = { 1: 100, 2: 82, 3: 64, 4: 46, 5: 30 };
+  const rankPts = Math.max(0, Math.min(100, 100 - (d.rank - 1) * 1.05)); // rank 1→100, 25→75, 50→49, 95+→0
   const selectivityPts = Math.max(0, 100 - d.accept);              // 0 (open) → 100 (3% accept)
   const salaryPts = Math.max(0, Math.min(100, ((salary - 35000) / 95000) * 100)); // 35k→130k mapped 0→100
   const employmentPts = Math.max(0, Math.min(100, ((employmentRate - 65) / 33) * 100));
   const prestigeScore = Math.round(
-    selectivityPts * 0.30 +
-    salaryPts * 0.20 +
-    researchPrestige * 0.20 +
-    tierPrestige[t] * 0.20 +
-    employmentPts * 0.10
+    rankPts * 0.35 +
+    selectivityPts * 0.20 +
+    salaryPts * 0.15 +
+    researchPrestige * 0.15 +
+    tierPrestige[t] * 0.10 +
+    employmentPts * 0.05
   );
 
   // VALUE: salary-per-dollar-of-tuition (50%) + employment (20%) + affordability (20%) + tier floor (10%)
@@ -870,7 +875,7 @@ const raw: Raw[] = [
   { id:"uscga", name:"United States Coast Guard Academy", short:"Coast Guard Academy", loc:"New London, CT", pub:true, rank:10, accept:14.0, tuition:0, enroll:1101, tier:1, majors:["Engineering","CS","Marine Science","Management"], color:"#003DA5" },
   { id:"cooper-union", name:"Cooper Union", short:"Cooper Union", loc:"New York City, NY", rank:1, accept:11.0, tuition:44550, enroll:950, tier:1, majors:["Engineering","Architecture","Fine Arts"], color:"#CF152D" },
   { id:"olin", name:"Olin College of Engineering", short:"Olin", loc:"Needham, MA", rank:1, accept:13.0, tuition:56740, enroll:375, tier:1, majors:["Electrical Engineering","Mechanical Engineering","Engineering Design","CS"], color:"#003DA5" },
-  { id:"minerva", name:"Minerva University", short:"Minerva", loc:"San Francisco, CA", rank:50, accept:2.0, tuition:27000, enroll:600, tier:1, majors:["Business","CS","Natural Sciences","Social Sciences"], color:"#003DA5", founded:2012, mascot:"—", motto:"Achieving Extraordinary", conference:"International (no athletics)" },
+  { id:"minerva", name:"Minerva University", short:"Minerva", loc:"San Francisco, CA (Global)", cty:"Global", rank:120, accept:2.0, tuition:27000, enroll:600, tier:2, majors:["Business","CS","Natural Sciences","Social Sciences"], color:"#003DA5", founded:2012, mascot:"—", motto:"Achieving Extraordinary", conference:"International (no athletics)" },
   { id:"kettering", name:"Kettering University", short:"Kettering", loc:"Flint, MI", rank:100, accept:84.0, tuition:48500, enroll:2000, tier:2, majors:["Mechanical Engineering","Electrical Engineering","Business","CS"], color:"#FF6B00" },
   { id:"rose-hulman", name:"Rose-Hulman Institute of Technology", short:"Rose-Hulman", loc:"Terre Haute, IN", rank:1, accept:63.0, tuition:53110, enroll:2200, tier:2, majors:["Mechanical Engineering","Electrical Engineering","CS","Chemical Engineering"], color:"#003087" },
   { id:"harvey-mudd-2", name:"Harvey Mudd College", short:"Harvey Mudd", loc:"Claremont, CA", rank:2, accept:9.0, tuition:61717, enroll:902, tier:1, majors:["CS","Engineering","Mathematics","Physics"], color:"#FFB81C" },
