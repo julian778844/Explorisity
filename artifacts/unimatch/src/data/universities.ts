@@ -29,6 +29,74 @@ export interface University {
   annualROI: number;
   prestigeScore: number;
   valueScore: number;
+  // ── Extended depth ──────────────────────────────────────────
+  admissions: {
+    satRange: [number, number];
+    actRange: [number, number];
+    avgGPA: number;
+    testOptional: boolean;
+    earlyAction: boolean;
+    earlyDecision: boolean;
+    applicationFee: number;
+    applicationDeadline: string;
+    yieldRate: number;
+  };
+  financial: {
+    netPriceAvg: number;
+    aidPercent: number;
+    meetsFullNeed: boolean;
+    avgGrantAid: number;
+    pellGrantPct: number;
+    avgDebtAtGrad: number;
+    workStudyAvailable: boolean;
+  };
+  academicLife: {
+    studentFacultyRatio: string;
+    avgClassSize: number;
+    fourYearGradRate: number;
+    sixYearGradRate: number;
+    retentionRate: number;
+    classesUnder20Pct: number;
+    studyAbroadPct: number;
+  };
+  demographics: {
+    internationalPct: number;
+    outOfStatePct: number;
+    firstGenPct: number;
+    femalePct: number;
+    ethnicDiversityPct: number;
+  };
+  campus: {
+    founded: number;
+    acres: number;
+    setting: string;
+    religiousAffiliation: string | null;
+    motto: string;
+    nickname: string;
+  };
+  studentLife: {
+    greekLifePct: number;
+    varsityTeams: number;
+    clubsCount: number;
+    housingGuaranteed: boolean;
+    freshmenOnCampusPct: number;
+    safetyScore: number;
+  };
+  athletics: {
+    division: string;
+    conference: string;
+    mascot: string;
+    nationalTitles: number;
+    rivalNote: string;
+  };
+  outcomes: {
+    gradSchoolPct: number;
+    salaryAt10Year: number;
+    topGradSchools: string[];
+    topJobLocations: string[];
+    notableEmployersByMajor: string;
+  };
+  programs: { name: string; level: string; highlight: string }[];
 }
 
 interface Raw {
@@ -51,6 +119,11 @@ interface Raw {
   weaknesses?: string[];
   culture?: string[];
   industries?: string[];
+  founded?: number;
+  mascot?: string;
+  motto?: string;
+  conference?: string;
+  religious?: string;
 }
 
 function h(s: string): number {
