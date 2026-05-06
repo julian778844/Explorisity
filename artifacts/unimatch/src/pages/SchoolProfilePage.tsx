@@ -9,6 +9,7 @@ import { useFollows, type SchoolType } from "@/lib/follows";
 import SchoolLogo from "@/components/SchoolLogo";
 import { getDomain, getHeroPhotos } from "@/lib/schoolPhotos";
 import CampusCarousel from "@/components/CampusCarousel";
+import { Ref, LinkifiedText } from "@/components/Ref";
 
 const fmt$ = (n: number) => n === 0 ? "Free" : `$${(n / 1000).toFixed(0)}k`;
 
@@ -104,7 +105,7 @@ function LawProfile({ id }: { id: string }) {
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto">
       <Hero id={s.id} name={s.name} kind="Law School" color={s.color} loc={s.loc} icon={Scale} backHref="/law" backLabel="Back to Law Rankings" type="law" />
-      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic">{s.summary}</p>}
+      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic"><LinkifiedText text={s.summary} /></p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <Stat label="National Rank" value={`#${s.rank}`} accent />
         <Stat label="Acceptance" value={`${s.acceptRate}%`} />
@@ -139,7 +140,7 @@ function MedProfile({ id }: { id: string }) {
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto">
       <Hero id={s.id} name={s.name} kind="Medical School" color={s.color} loc={s.loc} icon={Stethoscope} backHref="/med" backLabel="Back to Med Rankings" type="med" />
-      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic">{s.summary}</p>}
+      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic"><LinkifiedText text={s.summary} /></p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <Stat label="National Rank" value={`#${s.rank}`} accent />
         <Stat label="Acceptance" value={`${s.acceptRate}%`} />
@@ -176,7 +177,7 @@ function MbaProfile({ id }: { id: string }) {
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto">
       <Hero id={s.id} name={s.name} kind="MBA Program" color={s.color} loc={s.loc} icon={Briefcase} backHref="/mba" backLabel="Back to MBA Rankings" type="mba" />
-      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic">{s.summary}</p>}
+      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic"><LinkifiedText text={s.summary} /></p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <Stat label={`Rank (${s.region})`} value={`#${s.rank}`} accent />
         <Stat label="Acceptance" value={`${s.acceptRate}%`} />
@@ -215,7 +216,7 @@ function TradeProfile({ id }: { id: string }) {
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto">
       <Hero id={s.id} name={s.name} kind="Trade & Technical" color={s.color} loc={s.loc} icon={Wrench} backHref="/trade" backLabel="Back to Trade Rankings" type="trade" />
-      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic">{s.summary}</p>}
+      {s.summary && <p className="text-base text-foreground/85 mb-6 leading-relaxed bg-card border border-border rounded-2xl p-5 italic"><LinkifiedText text={s.summary} /></p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <Stat label="National Rank" value={`#${s.rank}`} accent />
         <Stat label="Flagship Program" value={<span className="text-base">{s.topProgram}</span>} />
@@ -248,7 +249,7 @@ function TradeProfile({ id }: { id: string }) {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Accreditation</span>
-              <span className="font-mono font-bold text-right max-w-[160px]">{s.accreditation}</span>
+              <span className="font-mono font-bold text-right max-w-[160px]"><Ref name={s.accreditation} /></span>
             </div>
             {s.website && (
               <div className="flex justify-between items-center pt-1">
@@ -281,7 +282,7 @@ function TradeProfile({ id }: { id: string }) {
         <Section title="Credentials Earned">
           <div className="flex flex-wrap gap-2">
             {s.certifications.map((c) => (
-              <span key={c} className="px-3 py-1 rounded-full border border-border text-sm font-mono">{c}</span>
+              <span key={c} className="px-3 py-1 rounded-full border border-border text-sm font-mono"><Ref name={c} /></span>
             ))}
           </div>
         </Section>
@@ -291,7 +292,7 @@ function TradeProfile({ id }: { id: string }) {
         <Section title="Employer Partners">
           <div className="flex flex-wrap gap-2">
             {s.employerPartners.map((e) => (
-              <span key={e} className="px-3 py-1.5 rounded-full bg-primary/8 border border-primary/20 text-sm font-medium text-primary">{e}</span>
+              <span key={e} className="px-3 py-1.5 rounded-full bg-primary/8 border border-primary/20 text-sm font-medium text-primary"><Ref name={e} /></span>
             ))}
           </div>
         </Section>

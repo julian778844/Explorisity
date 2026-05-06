@@ -11,6 +11,7 @@ import { useFollows } from "@/lib/follows";
 import SchoolLogo from "@/components/SchoolLogo";
 import { getHeroPhotos } from "@/lib/schoolPhotos";
 import CampusCarousel from "@/components/CampusCarousel";
+import { Ref, LinkifiedText } from "@/components/Ref";
 
 function FollowButton({ id }: { id: string }) {
   const { isFollowing, toggle } = useFollows();
@@ -27,7 +28,7 @@ function FollowButton({ id }: { id: string }) {
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
+function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div className="p-3 rounded-xl bg-muted/40 border border-border/60">
       <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">{label}</div>
@@ -300,7 +301,7 @@ export default function UniversityPage() {
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Top Employers</div>
               <div className="flex flex-wrap gap-1.5">
                 {uni.careerOutcomes.topCompanies.map(co => (
-                  <Badge key={co} variant="outline" className="border-border text-xs">{co}</Badge>
+                  <Badge key={co} variant="outline" className="border-border text-xs"><Ref name={co} /></Badge>
                 ))}
               </div>
             </div>
@@ -321,7 +322,7 @@ export default function UniversityPage() {
               </div>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-4 italic">{oc.notableEmployersByMajor}</p>
+          <p className="text-xs text-muted-foreground mt-4 italic"><LinkifiedText text={oc.notableEmployersByMajor} /></p>
         </Section>
       </div>
 
@@ -352,7 +353,19 @@ export default function UniversityPage() {
 
         <Section icon={Trophy} title="Athletics" eyebrow={at.division}>
           <div className="grid grid-cols-2 gap-3 mb-4">
-            <Stat label="Conference" value={at.conference} />
+            <Stat
+              label="Conference"
+              value={
+                <span>
+                  {at.conference.split(/\s*\/\s*/).map((c, i, arr) => (
+                    <span key={`${c}-${i}`}>
+                      <Ref name={c} />
+                      {i < arr.length - 1 && <span className="text-muted-foreground"> / </span>}
+                    </span>
+                  ))}
+                </span>
+              }
+            />
             <Stat label="Mascot" value={at.mascot} />
             <Stat label="Varsity Teams" value={sl.varsityTeams} />
             <Stat label="Nat'l Titles" value={at.nationalTitles} />
